@@ -11,7 +11,7 @@ import SwiftUI
 struct GA5_Tire_and_Battery_IncApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView() // App shell: Home, Services, Request, Contact
         }
     }
 }

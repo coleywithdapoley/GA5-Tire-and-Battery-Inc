@@ -18,6 +18,14 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run build
 ```
 
+On macOS, if the default build fails locally, use `npm run build:webpack`.
+
+## Vercel
+
+- **Root Directory:** `web`
+- **Framework Preset:** Next.js
+- **Output Directory:** leave empty (do not set `.next` or `out`)
+
 ## Structure
 
 - `src/app/` — App Router pages

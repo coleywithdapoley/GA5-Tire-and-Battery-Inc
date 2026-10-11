@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #1c2836;
-  --primary-dark: #141e28;
-  --accent: #e85d04;
-  --accent-dark: #c44e03;
-  --muted: #5c6b7a;
-  --surface-muted: #f4f6f8;
+  /* Navy + red — mobile Detroit brand */
+  --primary: #0b1f3a;
+  --primary-dark: #061526;
+  --accent: #c8102e;
+  --accent-dark: #9e0c24;
+  --muted: #5a6b7d;
+  --surface-muted: #f3f5f8;
   --background: #ffffff;
-  --foreground: #1c2836;
+  --foreground: #0b1f3a;
 }
 
 @theme inline {

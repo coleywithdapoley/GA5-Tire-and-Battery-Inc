@@ -1,24 +1,20 @@
 import { requestCopy } from "@/content/request";
 import { site } from "@/content/site";
-import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 
 export function RequestHero() {
   return (
     <PageHero
-      eyebrow="Request service"
+      eyebrow="We come to you"
       title={requestCopy.heroTitle}
       subtitle={requestCopy.heroSubtitle}
     >
-      <Button href={site.phoneHref} variant="secondary">
-        {site.ctas.callNow}
-      </Button>
-      <Button href={site.smsHref} variant="ghost">
-        {site.ctas.textShop}
-      </Button>
-      <Button href="/contact" variant="ghost">
-        {site.ctas.contactUs}
-      </Button>
+      <a
+        href={site.phoneHref}
+        className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+      >
+        Call {site.phone}
+      </a>
     </PageHero>
   );
 }

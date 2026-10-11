@@ -1,66 +1,134 @@
 export const site = {
   name: "GA5 Tire and Battery Inc",
-  tagline: "Tires, batteries, and dependable auto service in North Georgia",
+  shortName: "GA5",
+  tagline: "Mobile tire and battery roadside assistance — we come to you",
   description:
-    "GA5 Tire and Battery Inc provides tire install, battery replacement, rotations, flat repair, and trusted local auto service in Duluth, GA.",
-  locationLabel: "Duluth, GA",
+    "GA5 Tire and Battery Inc provides mobile tire and battery roadside assistance across Detroit and Metro Detroit. Flat tires, batteries, jump starts, fuel delivery, and more — at home, work, or roadside.",
+  locationLabel: "Detroit & Metro Detroit",
+  baseCity: "Inkster",
+  baseZip: "48141",
   serviceArea:
-    "Duluth, Norcross, Peachtree Corners, Lawrenceville, Suwanee, and North Metro Atlanta",
+    "Detroit, Inkster, Dearborn, Westland, Livonia, Taylor, Allen Park, Southgate, Romulus, and surrounding Metro Detroit",
+  serviceAreaCities: [
+    "Detroit",
+    "Inkster",
+    "Dearborn",
+    "Westland",
+    "Livonia",
+    "Taylor",
+    "Allen Park",
+    "Southgate",
+    "Romulus",
+  ] as const,
+  responseNote: "Typically within 45 minutes from Inkster (48141)",
   url: "https://www.ga5tireandbattery.com",
-  phone: "(770) 555-0142",
-  phoneHref: "tel:+17705550142",
-  smsHref: "sms:+17705550142",
+  phone: "(248) 429-7615",
+  phoneHref: "tel:+12484297615",
+  smsHref: "sms:+12484297615",
   email: "service@ga5tireandbattery.com",
   emailHref: "mailto:service@ga5tireandbattery.com",
+  /**
+   * Fallback PayPal link when NEXT_PUBLIC_PAYPAL_URL is not set.
+   * Replace with the business PayPal.me or hosted button URL in Vercel env for production.
+   */
+  paypalHref: "https://www.paypal.com/paypalme",
+  paypalNote:
+    "For deposits or invoices as directed by GA5. Call us if you are unsure what to pay.",
   address: {
-    street: "2840 Peachtree Industrial Blvd",
-    city: "Duluth",
-    state: "GA",
-    postalCode: "30097",
-    full: "2840 Peachtree Industrial Blvd, Duluth, GA 30097",
+    street: "Inkster, MI",
+    city: "Inkster",
+    state: "MI",
+    postalCode: "48141",
+    full: "Inkster, MI 48141 — Mobile service across Metro Detroit",
     mapsHref:
-      "https://maps.google.com/?q=GA5+Tire+and+Battery+Inc,2840+Peachtree+Industrial+Blvd,Duluth,GA+30097",
+      "https://maps.google.com/?q=Inkster,+MI+48141",
   },
-  /** Approximate coordinates for Duluth shop — update when final address is confirmed */
   geo: {
-    latitude: 33.9634,
-    longitude: -84.1318,
+    latitude: 42.2942,
+    longitude: -83.3099,
   },
   hours: [
-    { days: "Mon – Fri", time: "8:00 AM – 6:00 PM" },
-    { days: "Saturday", time: "8:00 AM – 2:00 PM" },
-    { days: "Sunday", time: "Closed" },
+    { days: "Mon – Sat", time: "Same-day service in most areas" },
+    { days: "Sunday", time: "Call for availability" },
   ],
-  hoursSummary: "Mon–Fri 8:00 AM – 6:00 PM · Sat 8:00 AM – 2:00 PM · Sun closed",
+  hoursSummary: "Same-day mobile service in most Detroit-area locations",
+  mobileServiceFee: "$25",
   nav: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
+    { label: "Pricing", href: "/pricing" },
     { label: "Request", href: "/request" },
-    { label: "Contact", href: "/contact" },
+    { label: "Area", href: "/contact" },
   ],
-  mainRoutes: ["/", "/services", "/request", "/contact"] as const,
+  mainRoutes: ["/", "/services", "/pricing", "/request", "/contact"] as const,
   ctas: {
     requestService: "Request Service",
     callNow: "Call Now",
-    getDirections: "Get Directions",
-    viewServices: "View All Services",
-    textShop: "Text the Shop",
-    submitDemo: "Submit Request (Demo)",
-    sendMessageDemo: "Send Message (Demo)",
+    getDirections: "Service Area",
+    viewServices: "View Services",
+    textShop: "Text Us",
+    submitRequest: "Submit Request",
+    sendMessage: "Send Message",
+    payWithPaypal: "Pay with PayPal",
     contactUs: "Contact Us",
     fullRequestForm: "Full Request Form",
   },
-  demo: {
-    formNote:
-      "Demo mode: submissions stay on your device until live booking is connected. Call or text for immediate help.",
-    requestSuccess:
-      "Thank you. Your request was saved in demo mode only. Please call us to confirm your visit.",
-    messageSuccess:
-      "Thank you. Your message was saved in demo mode only. Call the shop if you need help today.",
+  forms: {
+    demoNote:
+      "Form delivery is not connected yet. Set NEXT_PUBLIC_FORMSPREE_ID in Vercel to email the shop. Call or text for immediate help.",
+    liveNote: "We will review your message during business hours and follow up by phone or text.",
+    requestSuccessDemo:
+      "Thank you. Your request was recorded on this device (demo). Please call us to confirm — we come to you.",
+    requestSuccessLive:
+      "Thank you. Your request was sent. We will call or text to confirm — we come to you.",
+    messageSuccessDemo:
+      "Thank you. Your message was recorded on this device (demo). Call us if you need help today.",
+    messageSuccessLive:
+      "Thank you. Your message was sent. We will follow up as soon as we can.",
   },
 } as const;
 
-/** Schema.org opening hours — keep in sync with `hours` display copy */
+/** Homepage quick services — keep short and scannable */
+export const homeServiceIcons = [
+  { id: "tires", label: "Tires", detail: "New & used", icon: "tire" },
+  { id: "batteries", label: "Batteries", detail: "Test & replace", icon: "battery" },
+  { id: "jumps", label: "Jump Starts", detail: "Get going", icon: "jump" },
+  { id: "fuel", label: "Fuel Delivery", detail: "Out of gas", icon: "fuel" },
+  { id: "lockouts", label: "Lockouts", detail: "Locked out", icon: "lockout" },
+  { id: "mount", label: "Mount & Balance", detail: "On-site", icon: "mount" },
+] as const;
+
+export const homeHowItWorks = [
+  {
+    step: "1",
+    title: "Request service",
+    description: "Tell us what you need and where you are.",
+  },
+  {
+    step: "2",
+    title: "We confirm",
+    description: "We call or text to confirm time and details.",
+  },
+  {
+    step: "3",
+    title: "We come to you",
+    description: "Our mobile truck meets you at home, work, or roadside.",
+  },
+  {
+    step: "4",
+    title: "Back on the road",
+    description: "No shop wait — we get you moving again.",
+  },
+] as const;
+
+export const homeTrustPoints = [
+  "Professional & reliable",
+  "Fair pricing",
+  "Fully equipped mobile truck",
+  "Detroit rooted",
+] as const;
+
+/** Schema.org opening hours — mobile business; refine when hours are finalized */
 export const openingHoursSpecification = [
   {
     dayOfWeek: [
@@ -69,13 +137,9 @@ export const openingHoursSpecification = [
       "Wednesday",
       "Thursday",
       "Friday",
+      "Saturday",
     ] as const,
     opens: "08:00",
-    closes: "18:00",
-  },
-  {
-    dayOfWeek: "Saturday" as const,
-    opens: "08:00",
-    closes: "14:00",
+    closes: "20:00",
   },
 ] as const;

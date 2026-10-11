@@ -5,17 +5,17 @@ import { PageHero } from "@/components/ui/PageHero";
 export function ServicesHero() {
   return (
     <PageHero
-      eyebrow="Services"
-      title="Tire and battery service you can understand"
-      subtitle={`${site.name} focuses on the work drivers need most — tires, batteries, and practical preventive care. We explain what we recommend and why, so you can choose what fits your vehicle and budget.`}
+      eyebrow="Mobile services"
+      title="Tap what you need — we come to you"
+      subtitle={`Roadside and mobile tire and battery help across ${site.locationLabel}. No shop wait. Tell us where you are and what went wrong.`}
     >
       <Button href="/request">{site.ctas.requestService}</Button>
-      <Button href={site.phoneHref} variant="secondary">
-        {site.ctas.callNow}
-      </Button>
-      <Button href="/contact" variant="ghost">
-        {site.ctas.contactUs}
-      </Button>
+      <a
+        href={site.phoneHref}
+        className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary/20 bg-white px-6 text-sm font-semibold text-primary transition-colors hover:bg-surface-muted"
+      >
+        {site.phone}
+      </a>
     </PageHero>
   );
 }

@@ -55,12 +55,15 @@ export function MobileNav() {
             </Link>
           ))}
         </nav>
-        <div className="mt-4 flex flex-col gap-2">
-          <Button href="/request" className="w-full">
+        <div className="mt-4 border-t border-primary/10 pt-4">
+          <a
+            href={site.phoneHref}
+            className="block text-center text-sm font-semibold text-primary"
+          >
+            {site.phone}
+          </a>
+          <Button href="/request" className="mt-3 w-full">
             {site.ctas.requestService}
-          </Button>
-          <Button href={site.phoneHref} variant="secondary" className="w-full">
-            {site.ctas.callNow}
           </Button>
         </div>
       </div>

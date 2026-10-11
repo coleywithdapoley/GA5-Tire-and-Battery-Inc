@@ -4,10 +4,10 @@ import { openingHoursSpecification, site } from "@/content/site";
 const businessId = `${site.url}#business`;
 
 const defaultKeywords = [
-  "tire shop Duluth GA",
-  "battery replacement Duluth",
-  "tire installation",
-  "auto repair Duluth GA",
+  "mobile tire service Detroit",
+  "roadside battery replacement Detroit",
+  "mobile tire change Metro Detroit",
+  "jump start Detroit",
   "GA5 Tire and Battery",
 ];
 
@@ -54,41 +54,53 @@ export function createPageMetadata({
 export const pageSeo = {
   home: {
     description:
-      "GA5 Tire and Battery Inc in Duluth, GA — tire sales, installation, rotation, flat repair, battery testing, and replacement. Call or request service online.",
+      "GA5 Tire and Battery Inc — mobile tire and battery roadside assistance in Detroit and Metro Detroit. We come to you at home, work, or roadside. Call (248) 429-7615.",
     path: "/",
   },
   services: {
     title: "Services",
     description:
-      "Tire sales, installation, rotation, balancing, flat repair, battery testing, replacement, and preventive checks at GA5 Tire and Battery Inc in Duluth, GA.",
+      "Mobile tire change, flat repair, battery testing and replacement, jump starts, fuel delivery, lockouts, and mounting in Detroit and Metro Detroit.",
     path: "/services",
     keywords: [
       ...defaultKeywords,
-      "tire rotation Duluth",
-      "flat tire repair",
-      "car battery replacement",
+      "flat tire roadside Detroit",
+      "mobile battery replacement",
+      "fuel delivery Detroit",
+    ],
+  },
+  pricing: {
+    title: "Pricing",
+    description:
+      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc in Detroit and Metro Detroit. $25 mobile service fee plus clear starting rates.",
+    path: "/pricing",
+    keywords: [
+      ...defaultKeywords,
+      "mobile tire service cost Detroit",
+      "jump start price Detroit",
     ],
   },
   request: {
     title: "Request Service",
     description:
-      "Request tire or battery service at GA5 Tire and Battery Inc in Duluth, GA. Share your vehicle details and preferred visit time — we will contact you to confirm.",
+      "Request mobile tire or battery service from GA5 Tire and Battery Inc. We come to you across Detroit and Metro Detroit — confirm by phone or text.",
     path: "/request",
     keywords: [
       ...defaultKeywords,
-      "schedule tire service",
-      "book battery replacement",
+      "request mobile tire service",
+      "roadside assistance Detroit",
     ],
   },
   contact: {
-    title: "Contact",
+    title: "Service Area & Contact",
     description:
-      "Contact GA5 Tire and Battery Inc in Duluth, GA — phone, address, hours, directions, and messages. Local tire and battery shop serving North Metro Atlanta.",
+      "GA5 Tire and Battery Inc service area: Detroit, Inkster, Dearborn, Westland, Livonia, and Metro Detroit. Call (248) 429-7615 — typically within 45 minutes from Inkster.",
     path: "/contact",
     keywords: [
       ...defaultKeywords,
-      "tire shop near me Duluth",
-      "GA5 hours and location",
+      "mobile tire service near me Detroit",
+      "Inkster roadside assistance",
+      "Metro Detroit tire service area",
     ],
   },
 } as const;

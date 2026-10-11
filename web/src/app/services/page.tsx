@@ -1,9 +1,11 @@
-import { PageCTA } from "@/components/sections/PageCTA";
+import { ServicesGrid } from "@/components/sections/services/ServicesGrid";
 import { ServicesHero } from "@/components/sections/services/ServicesHero";
 import { ServicesReassurance } from "@/components/sections/services/ServicesReassurance";
-import { ServiceCategoryBlock } from "@/components/sections/services/ServiceCategoryBlock";
-import { serviceCategories } from "@/content/services";
+import { mobileServices } from "@/content/services";
+import { site } from "@/content/site";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
+import Link from "next/link";
+import { Section } from "@/components/ui/Section";
 
 export const metadata = createPageMetadata({
   title: pageSeo.services.title,
@@ -16,19 +18,20 @@ export default function ServicesPage() {
   return (
     <>
       <ServicesHero />
-      {serviceCategories.map((category, index) => (
-        <ServiceCategoryBlock
-          key={category.id}
-          category={category}
-          muted={index % 2 === 1}
-        />
-      ))}
+      <ServicesGrid services={mobileServices} />
       <ServicesReassurance />
-      <PageCTA
-        title="Ready to schedule service?"
-        subtitle="Tell us what you need — new tires, a battery check, or a rotation before a road trip. We will help you book the right visit."
-        showContactLink
-      />
+      <Section className="pb-16 pt-0">
+        <p className="text-center text-base text-muted">
+          Ready for help?{" "}
+          <Link href="/request" className="font-semibold text-accent hover:underline">
+            {site.ctas.requestService}
+          </Link>
+          {" · "}
+          <a href={site.phoneHref} className="font-semibold text-primary hover:underline">
+            {site.phone}
+          </a>
+        </p>
+      </Section>
     </>
   );
 }

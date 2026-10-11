@@ -5,14 +5,21 @@ import { contactCopy } from "@/content/contact";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { FormField, inputClassName } from "@/components/ui/FormField";
+import { PayPalButton } from "@/components/ui/PayPalButton";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { formsAreLive } from "@/lib/integrations";
+import { submitLeadForm } from "@/lib/submitForm";
 
 type FormErrors = Partial<Record<string, string>>;
 
 export function ContactMessageForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [liveSubmit, setLiveSubmit] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
+  const live = formsAreLive();
 
   function validate(form: FormData): FormErrors {
     const next: FormErrors = {};
@@ -33,9 +40,10 @@ export function ContactMessageForm() {
     return next;
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
     const validationErrors = validate(form);
 
     if (Object.keys(validationErrors).length > 0) {
@@ -45,8 +53,28 @@ export function ContactMessageForm() {
     }
 
     setErrors({});
+    setSubmitError(null);
+    setSending(true);
+
+    const result = await submitLeadForm({
+      _subject: "GA5 website message",
+      formType: "contact-message",
+      name: String(form.get("name") ?? ""),
+      phone: String(form.get("phone") ?? ""),
+      email: String(form.get("email") ?? ""),
+      message: String(form.get("message") ?? ""),
+    });
+
+    setSending(false);
+
+    if (!result.ok) {
+      setSubmitError(result.error);
+      return;
+    }
+
+    setLiveSubmit(result.mode === "live");
     setSubmitted(true);
-    event.currentTarget.reset();
+    formEl.reset();
   }
 
   return (
@@ -60,7 +88,9 @@ export function ContactMessageForm() {
         />
 
         <div className="rounded-xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8">
-          <p className="text-xs text-muted">{contactCopy.formDemoNotice}</p>
+          <p className="text-xs text-muted">
+            {live ? site.forms.liveNote : site.forms.demoNote}
+          </p>
 
           {submitted ? (
             <div
@@ -68,11 +98,19 @@ export function ContactMessageForm() {
               role="status"
             >
               <p className="text-sm leading-relaxed text-primary">
-                {contactCopy.formSuccess}
+                {liveSubmit
+                  ? site.forms.messageSuccessLive
+                  : site.forms.messageSuccessDemo}
               </p>
-              <Button href={site.phoneHref} className="mt-4">
-                {site.ctas.callNow}
-              </Button>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a
+                  href={site.phoneHref}
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-dark"
+                >
+                  Call {site.phone}
+                </a>
+                <PayPalButton className="sm:min-w-[12rem]" />
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
@@ -132,7 +170,7 @@ export function ContactMessageForm() {
                 required
                 helper={
                   errors.message ??
-                  "Hours, services, tire size questions, or anything we should know."
+                  "Coverage, pricing, or anything we should know."
                 }
               >
                 <textarea
@@ -144,8 +182,13 @@ export function ContactMessageForm() {
                   aria-invalid={!!errors.message}
                 />
               </FormField>
-              <Button type="submit" className="w-full sm:w-auto">
-                {site.ctas.sendMessageDemo}
+              {submitError ? (
+                <p className="text-sm font-medium text-accent" role="alert">
+                  {submitError}
+                </p>
+              ) : null}
+              <Button type="submit" className="w-full sm:w-auto" disabled={sending}>
+                {sending ? "Sending…" : site.ctas.sendMessage}
               </Button>
             </form>
           )}

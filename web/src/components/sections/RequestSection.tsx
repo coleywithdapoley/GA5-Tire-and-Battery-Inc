@@ -53,14 +53,14 @@ export function RequestSection() {
           <p className="text-xs font-medium uppercase tracking-wide text-accent">
             Quick request
           </p>
-          <p className="mt-1 text-sm text-muted">{site.demo.formNote}</p>
+          <p className="mt-1 text-sm text-muted">{site.forms.demoNote}</p>
 
           {submitted ? (
             <p
               className="mt-6 rounded-lg border border-primary/15 bg-white p-4 text-sm text-primary"
               role="status"
             >
-              {site.demo.requestSuccess} Call{" "}
+              {site.forms.requestSuccessDemo} Call{" "}
               <a href={site.phoneHref} className="font-semibold text-accent hover:underline">
                 {site.phone}
               </a>{" "}
@@ -103,7 +103,7 @@ export function RequestSection() {
                 />
               </FormField>
               <Button type="submit" className="w-full sm:w-auto">
-                {site.ctas.submitDemo}
+                {site.ctas.submitRequest}
               </Button>
             </div>
           )}

@@ -9,17 +9,17 @@ export function SiteHeader() {
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3">
           <span
-            className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-sm font-bold italic text-white ring-2 ring-accent"
             aria-hidden
           >
             GA5
           </span>
           <span className="flex flex-col">
             <span className="text-sm font-bold leading-tight text-primary sm:text-base">
-              {site.name}
+              {site.shortName} Tire &amp; Battery
             </span>
             <span className="hidden text-xs text-muted sm:block">
-              Tire &amp; Battery
+              Mobile · {site.locationLabel}
             </span>
           </span>
         </Link>
@@ -39,10 +39,13 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Button href={site.phoneHref} variant="secondary">
-            {site.ctas.callNow}
-          </Button>
+        <div className="hidden items-center gap-4 lg:flex">
+          <a
+            href={site.phoneHref}
+            className="text-sm font-semibold text-primary hover:text-accent"
+          >
+            {site.phone}
+          </a>
           <Button href="/request">{site.ctas.requestService}</Button>
         </div>
 

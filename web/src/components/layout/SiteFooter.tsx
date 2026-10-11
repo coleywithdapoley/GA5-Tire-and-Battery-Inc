@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { site } from "@/content/site";
-import { Button } from "@/components/ui/Button";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -15,21 +14,6 @@ export function SiteFooter() {
               {site.tagline}
             </p>
             <p className="mt-3 text-sm text-white/70">{site.serviceArea}</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button
-                href="/request"
-                className="bg-accent text-white hover:bg-accent-dark"
-              >
-                {site.ctas.requestService}
-              </Button>
-              <Button
-                href={site.phoneHref}
-                variant="secondary"
-                className="border-white/25 bg-white/10 text-white hover:bg-white/20"
-              >
-                {site.ctas.callNow}
-              </Button>
-            </div>
           </div>
 
           <div>
@@ -52,12 +36,15 @@ export function SiteFooter() {
 
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-white/60">
-              Visit us
+              Contact
             </p>
             <address className="mt-4 space-y-2 text-sm not-italic text-white/85">
               <p>{site.address.full}</p>
               <p>
-                <a href={site.phoneHref} className="font-medium hover:text-white">
+                <a
+                  href={site.phoneHref}
+                  className="font-semibold text-white hover:text-red-200"
+                >
                   {site.phone}
                 </a>
               </p>
@@ -75,19 +62,11 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <a
-              href={site.address.mapsHref}
-              className="mt-4 inline-block text-sm font-semibold text-accent hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {site.ctas.getDirections} →
-            </a>
           </div>
         </div>
 
         <p className="mt-10 border-t border-white/15 pt-6 text-center text-xs text-white/60 sm:text-left">
-          © {year} {site.name}. Serving {site.locationLabel} and North Metro Atlanta.
+          © {year} {site.name}. Mobile service across {site.locationLabel}.
         </p>
       </div>
     </footer>

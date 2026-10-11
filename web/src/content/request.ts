@@ -1,54 +1,52 @@
-import { serviceCategories } from "@/content/services";
+import { mobileServices } from "@/content/services";
 import { site } from "@/content/site";
 
 export const serviceRequestOptions = [
-  ...serviceCategories.flatMap((category) =>
-    category.services.map((service) => ({
-      value: service.id,
-      label: service.name,
-    })),
-  ),
-  { value: "general", label: "General question / not sure yet" },
+  ...mobileServices.map((service) => ({
+    value: service.id,
+    label: service.name,
+  })),
+  { value: "general", label: "Not sure — call me" },
 ];
 
 export const preferredTimeOptions = [
-  { value: "morning", label: "Morning (8:00 AM – 11:00 AM)" },
-  { value: "midday", label: "Midday (11:00 AM – 2:00 PM)" },
-  { value: "afternoon", label: "Afternoon (2:00 PM – 6:00 PM)" },
-  { value: "flexible", label: "Flexible — shop will suggest a time" },
+  { value: "asap", label: "As soon as possible" },
+  { value: "morning", label: "Morning" },
+  { value: "afternoon", label: "Afternoon" },
+  { value: "evening", label: "Evening" },
+  { value: "flexible", label: "Flexible — you suggest a time" },
 ];
 
 export const whatHappensNext = [
   {
     step: "1",
-    title: "We review your request",
-    description:
-      "A team member looks at your vehicle details, service needed, and preferred timing.",
+    title: "Request service",
+    description: "Tell us what you need, your vehicle, and where you are.",
   },
   {
     step: "2",
-    title: "We contact you to confirm",
-    description:
-      "Expect a call or text to confirm availability and answer any quick questions.",
+    title: "We confirm",
+    description: "We call or text to confirm details and arrival window.",
   },
   {
     step: "3",
-    title: "You visit the shop",
-    description:
-      "Bring your vehicle in at the agreed time — we get to work and explain anything we find.",
+    title: "We come to you",
+    description: "Our mobile truck meets you at home, work, or roadside.",
+  },
+  {
+    step: "4",
+    title: "Back on the road",
+    description: "No shop wait — we get you moving again.",
   },
 ];
 
 export const requestCopy = {
-  heroTitle: "Request service",
+  heroTitle: "Request mobile service",
   heroSubtitle:
-    "Tell us what you need and when you would like to come in. We will contact you to confirm your appointment — no online payment or automated scheduling yet.",
-  formTitle: "Service request form",
-  formSubtitle:
-    "Fields marked with * are required. This form is demo-ready; submissions stay on your device until live booking is connected.",
+    "Tell us what you need and where you are. We come to you across Detroit and Metro Detroit — we will call or text to confirm.",
+  formTitle: "Service request",
+  formSubtitle: "Required fields are marked with *. Urgent? Call us now.",
   trustNote:
-    "We read every request during business hours. If something is urgent — a flat tire or a dead battery — call us directly for the fastest help.",
-  demoNotice: site.demo.formNote,
-  successMessage: site.demo.requestSuccess,
-  callPrompt: "Prefer to talk to someone now?",
+    "For flats, dead batteries, or lockouts that need help right away, call — it is faster than the form.",
+  callPrompt: "Need help right now?",
 } as const;

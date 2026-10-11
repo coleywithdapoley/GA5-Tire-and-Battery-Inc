@@ -6,6 +6,71 @@ export type Service = {
   icon: string;
 };
 
+/** Mobile roadside services — tap-what-you-need grid */
+export const mobileServices: Service[] = [
+  {
+    id: "flat-assistance",
+    name: "Flat Tire Assistance",
+    description:
+      "On-site help when you have a flat — at home, work, or roadside.",
+    benefit: "We come to you so you are not stuck waiting on a tow.",
+    icon: "repair",
+  },
+  {
+    id: "tire-change",
+    name: "Tire Change",
+    description:
+      "Swap a spare or mount a replacement tire where your vehicle is.",
+    benefit: "Get back moving without driving on a damaged tire.",
+    icon: "tire",
+  },
+  {
+    id: "tire-repair",
+    name: "Tire Repair",
+    description:
+      "Puncture assessment and repair when the tire can be safely fixed.",
+    benefit: "Honest call — repair when it makes sense, replace when it does not.",
+    icon: "repair",
+  },
+  {
+    id: "batteries",
+    name: "Batteries",
+    description:
+      "Testing and replacement so a weak battery does not leave you stranded.",
+    benefit: "Know if you need a new battery before you are stuck.",
+    icon: "battery",
+  },
+  {
+    id: "jump-starts",
+    name: "Jump Starts",
+    description: "Mobile jump start when your vehicle will not turn over.",
+    benefit: "Quick help when you just need to get going again.",
+    icon: "jump",
+  },
+  {
+    id: "fuel-delivery",
+    name: "Fuel Delivery",
+    description: "Emergency fuel when you run out away from a station.",
+    benefit: "We bring enough fuel to get you to a safe fill-up.",
+    icon: "fuel",
+  },
+  {
+    id: "lockouts",
+    name: "Lockout Service",
+    description: "Help when your keys are locked inside the vehicle.",
+    benefit: "Professional unlock service without unnecessary damage.",
+    icon: "lockout",
+  },
+  {
+    id: "mount-balance",
+    name: "Mounting & Balancing",
+    description: "On-site mounting and balancing with our mobile truck.",
+    benefit: "Shop-quality work brought to your location.",
+    icon: "mount",
+  },
+];
+
+/** Kept for request form options and any legacy imports */
 export type ServiceCategory = {
   id: string;
   title: string;
@@ -15,107 +80,16 @@ export type ServiceCategory = {
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    id: "tires",
-    title: "Tire services",
-    subtitle:
-      "From new tires to rotations and repairs — we help you stay safe and get more miles from every set.",
-    services: [
-      {
-        id: "tire-sales",
-        name: "Tire Sales",
-        description:
-          "Quality tire brands for cars, SUVs, and light trucks — sized and recommended for how you actually drive.",
-        benefit:
-          "You leave with tires that match your vehicle and budget, not a one-size-fits-all pitch.",
-        icon: "sales",
-      },
-      {
-        id: "tire-install",
-        name: "Tire Installation",
-        description:
-          "Professional mounting and installation with attention to torque specs and safety checks.",
-        benefit:
-          "Peace of mind knowing your new tires are on right before you hit the road.",
-        icon: "tire",
-      },
-      {
-        id: "tire-rotation",
-        name: "Tire Rotation",
-        description:
-          "Scheduled rotations following recommended patterns for your vehicle.",
-        benefit:
-          "More even tread wear, which helps your tires last longer and perform consistently.",
-        icon: "rotation",
-      },
-      {
-        id: "tire-balancing",
-        name: "Tire Balancing",
-        description:
-          "Precision balancing to reduce vibration and uneven wear after install or repair.",
-        benefit:
-          "A smoother ride and less strain on suspension parts over time.",
-        icon: "balance",
-      },
-      {
-        id: "flat-repair",
-        name: "Flat Tire Repair",
-        description:
-          "Puncture assessment and repair when the tire can be safely serviced.",
-        benefit:
-          "An honest answer fast — repair when it makes sense, replacement when it does not.",
-        icon: "repair",
-      },
-    ],
-  },
-  {
-    id: "batteries",
-    title: "Battery services",
-    subtitle:
-      "Testing, replacement, and charging system checks so you are not caught off guard by a dead battery.",
-    services: [
-      {
-        id: "battery-testing",
-        name: "Battery Testing",
-        description:
-          "Voltage and load testing to check battery health and charging performance.",
-        benefit:
-          "Know where you stand before a weak battery leaves you stranded.",
-        icon: "test",
-      },
-      {
-        id: "battery-replacement",
-        name: "Battery Replacement",
-        description:
-          "Replacement batteries installed with terminal cleaning and system verification.",
-        benefit:
-          "Reliable starts and confidence that your electrical system is supporting the battery.",
-        icon: "battery",
-      },
-    ],
-  },
-  {
-    id: "preventive",
-    title: "Seasonal & preventive checks",
-    subtitle:
-      "Practical inspections that catch small issues before they turn into bigger repair bills.",
-    services: [
-      {
-        id: "seasonal-checks",
-        name: "Seasonal & Preventive Checks",
-        description:
-          "Tire condition, pressure, battery health, and visual checks suited to the season ahead.",
-        benefit:
-          "Fewer surprises when weather changes — especially before summer heat and winter cold.",
-        icon: "preventive",
-      },
-    ],
+    id: "mobile",
+    title: "Mobile roadside services",
+    subtitle: "We come to you across Detroit and Metro Detroit.",
+    services: mobileServices,
   },
 ];
 
-/** Featured on the homepage */
 export const featuredServices: Service[] = [
-  serviceCategories[0].services[1], // install
-  serviceCategories[1].services[1], // battery replacement
-  serviceCategories[0].services[2], // rotation
-  serviceCategories[0].services[4], // flat repair
+  mobileServices[0],
+  mobileServices[3],
+  mobileServices[4],
+  mobileServices[5],
 ];

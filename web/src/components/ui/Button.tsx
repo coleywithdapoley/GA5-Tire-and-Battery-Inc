@@ -57,9 +57,14 @@ export function Button({
     );
   }
 
-  const { type = "button", ...buttonProps } = props as ButtonAsButton;
+  const { type = "button", disabled, ...buttonProps } = props as ButtonAsButton;
   return (
-    <button type={type} className={classes} {...buttonProps}>
+    <button
+      type={type}
+      disabled={disabled}
+      className={cn(classes, disabled && "cursor-not-allowed opacity-60")}
+      {...buttonProps}
+    >
       {children}
     </button>
   );

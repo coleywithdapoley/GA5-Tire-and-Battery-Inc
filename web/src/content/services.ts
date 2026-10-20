@@ -4,6 +4,8 @@ export type Service = {
   description: string;
   benefit: string;
   icon: string;
+  image: string;
+  imageAlt: string;
 };
 
 /** Mobile roadside services — tap-what-you-need grid */
@@ -15,6 +17,8 @@ export const mobileServices: Service[] = [
       "On-site help when you have a flat — at home, work, or roadside.",
     benefit: "We come to you so you are not stuck waiting on a tow.",
     icon: "repair",
+    image: "/images/service-flat-tire.jpg",
+    imageAlt: "Flat tire roadside assistance",
   },
   {
     id: "tire-change",
@@ -23,6 +27,8 @@ export const mobileServices: Service[] = [
       "Swap a spare or mount a replacement tire where your vehicle is.",
     benefit: "Get back moving without driving on a damaged tire.",
     icon: "tire",
+    image: "/images/service-tire-change-branded.jpg",
+    imageAlt: "On-site tire change service",
   },
   {
     id: "tire-repair",
@@ -31,6 +37,8 @@ export const mobileServices: Service[] = [
       "Puncture assessment and repair when the tire can be safely fixed.",
     benefit: "Honest call — repair when it makes sense, replace when it does not.",
     icon: "repair",
+    image: "/images/service-tire-repair.jpg",
+    imageAlt: "Professional tire puncture repair",
   },
   {
     id: "batteries",
@@ -39,6 +47,8 @@ export const mobileServices: Service[] = [
       "Testing and replacement so a weak battery does not leave you stranded.",
     benefit: "Know if you need a new battery before you are stuck.",
     icon: "battery",
+    image: "/images/service-batteries-branded.jpg",
+    imageAlt: "Mobile car battery testing and replacement",
   },
   {
     id: "jump-starts",
@@ -46,6 +56,8 @@ export const mobileServices: Service[] = [
     description: "Mobile jump start when your vehicle will not turn over.",
     benefit: "Quick help when you just need to get going again.",
     icon: "jump",
+    image: "/images/service-jump-start.jpg",
+    imageAlt: "Mobile jump start service",
   },
   {
     id: "fuel-delivery",
@@ -53,6 +65,8 @@ export const mobileServices: Service[] = [
     description: "Emergency fuel when you run out away from a station.",
     benefit: "We bring enough fuel to get you to a safe fill-up.",
     icon: "fuel",
+    image: "/images/service-fuel-branded.jpg",
+    imageAlt: "Emergency fuel delivery",
   },
   {
     id: "lockouts",
@@ -60,6 +74,8 @@ export const mobileServices: Service[] = [
     description: "Help when your keys are locked inside the vehicle.",
     benefit: "Professional unlock service without unnecessary damage.",
     icon: "lockout",
+    image: "/images/service-lockout-branded.jpg",
+    imageAlt: "Vehicle lockout unlock service",
   },
   {
     id: "mount-balance",
@@ -67,6 +83,8 @@ export const mobileServices: Service[] = [
     description: "On-site mounting and balancing with our mobile truck.",
     benefit: "Shop-quality work brought to your location.",
     icon: "mount",
+    image: "/images/service-mount-balance-branded.jpg",
+    imageAlt: "Mobile tire mounting and balancing",
   },
 ];
 

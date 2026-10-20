@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   preferredTimeOptions,
   requestCopy,
@@ -11,18 +11,51 @@ import { Button } from "@/components/ui/Button";
 import { FormField, inputClassName } from "@/components/ui/FormField";
 import { PayPalButton } from "@/components/ui/PayPalButton";
 import { formsAreLive } from "@/lib/integrations";
+import { isTireRelatedService } from "@/lib/requestLinks";
 import { submitLeadForm } from "@/lib/submitForm";
 
 type FormErrors = Partial<Record<string, string>>;
 
-export function RequestForm() {
+type RequestFormProps = {
+  initialService?: string;
+};
+
+function todayInputValue() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function isValidService(value: string) {
+  return serviceRequestOptions.some((option) => option.value === value);
+}
+
+export function RequestForm({ initialService = "" }: RequestFormProps) {
+  const startingService = isValidService(initialService) ? initialService : "";
   const [submitted, setSubmitted] = useState(false);
   const [liveSubmit, setLiveSubmit] = useState(false);
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [location, setLocation] = useState("");
+  const [service, setService] = useState(startingService);
+  const [preferredTime, setPreferredTime] = useState(
+    startingService ? "asap" : "",
+  );
+  const [preferredDate, setPreferredDate] = useState(todayInputValue());
   const live = formsAreLive();
+  const showTireSize = useMemo(
+    () => isTireRelatedService(service),
+    [service],
+  );
+  const asapSelected = preferredTime === "asap";
+
+  useEffect(() => {
+    if (asapSelected) {
+      setPreferredDate(todayInputValue());
+    }
+  }, [asapSelected]);
 
   function validate(form: FormData): FormErrors {
     const next: FormErrors = {};
@@ -33,9 +66,12 @@ export function RequestForm() {
       "vehicleModel",
       "location",
       "phone",
-      "preferredDate",
       "preferredTime",
     ];
+
+    if (!asapSelected) {
+      required.push("preferredDate");
+    }
 
     for (const field of required) {
       const value = String(form.get(field) ?? "").trim();
@@ -86,11 +122,20 @@ export function RequestForm() {
     event.preventDefault();
     const formEl = event.currentTarget;
     const form = new FormData(formEl);
+    if (asapSelected) {
+      form.set("preferredDate", todayInputValue());
+    }
     const validationErrors = validate(form);
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setSubmitted(false);
+      const firstKey = Object.keys(validationErrors)[0];
+      const el = firstKey
+        ? document.getElementById(firstKey)
+        : null;
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus();
       return;
     }
 
@@ -108,7 +153,9 @@ export function RequestForm() {
       tireSize: String(form.get("tireSize") ?? ""),
       location: String(form.get("location") ?? ""),
       phone: String(form.get("phone") ?? ""),
-      preferredDate: String(form.get("preferredDate") ?? ""),
+      preferredDate: asapSelected
+        ? todayInputValue()
+        : String(form.get("preferredDate") ?? ""),
       preferredTime: String(form.get("preferredTime") ?? ""),
       notes: String(form.get("notes") ?? ""),
     };
@@ -124,17 +171,24 @@ export function RequestForm() {
     setLiveSubmit(result.mode === "live");
     setSubmitted(true);
     setLocation("");
+    setService("");
+    setPreferredTime("");
+    setPreferredDate(todayInputValue());
     formEl.reset();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
-    <div className="rounded-xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8">
-      <div className="border-b border-primary/10 pb-6">
-        <h2 className="text-xl font-bold text-primary sm:text-2xl">
+    <div
+      id="request-form"
+      className="rounded-xl border border-primary/10 bg-white/95 p-5 shadow-sm sm:p-8"
+    >
+      <div className="border-b border-primary/10 pb-5">
+        <h2 className="font-display text-xl font-extrabold uppercase text-primary sm:text-2xl">
           {requestCopy.formTitle}
         </h2>
         <p className="mt-2 text-sm text-muted">{requestCopy.formSubtitle}</p>
-        <p className="mt-4 rounded-lg bg-accent/5 px-4 py-3 text-sm font-medium text-primary">
+        <p className="mt-4 rounded-lg bg-accent/10 px-4 py-3 text-sm font-medium text-primary">
           {requestCopy.trustNote}{" "}
           <a href={site.phoneHref} className="font-bold text-accent hover:underline">
             {site.phone}
@@ -156,14 +210,28 @@ export function RequestForm() {
               ? site.forms.requestSuccessLive
               : site.forms.requestSuccessDemo}
           </p>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <p className="mt-3 text-sm font-medium text-primary">
+            Best next step: call so we can confirm and roll out.
+          </p>
+          <div className="mt-5 flex flex-col gap-3">
             <a
               href={site.phoneHref}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-white hover:bg-accent-dark"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-6 text-sm font-bold text-white hover:bg-accent-dark"
             >
               Call {site.phone}
             </a>
-            <PayPalButton className="sm:min-w-[12rem]" />
+            <a
+              href={site.smsHref}
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-primary/20 bg-white px-6 text-sm font-bold text-primary hover:bg-surface-muted"
+            >
+              Text us instead
+            </a>
+            <div className="border-t border-primary/10 pt-4">
+              <p className="mb-2 text-xs text-muted">
+                Only if GA5 asked you to pay a deposit or invoice:
+              </p>
+              <PayPalButton className="w-full" />
+            </div>
           </div>
         </div>
       ) : (
@@ -178,7 +246,8 @@ export function RequestForm() {
               id="service"
               name="service"
               required
-              defaultValue=""
+              value={service}
+              onChange={(event) => setService(event.target.value)}
               className={inputClassName}
               aria-invalid={!!errors.service}
             >
@@ -245,19 +314,21 @@ export function RequestForm() {
             </FormField>
           </div>
 
-          <FormField
-            label="Tire size"
-            htmlFor="tireSize"
-            helper="Optional — check the sidewall or door sticker if you know it."
-          >
-            <input
-              id="tireSize"
-              name="tireSize"
-              type="text"
-              className={inputClassName}
-              placeholder="e.g. 225/65R17"
-            />
-          </FormField>
+          {showTireSize ? (
+            <FormField
+              label="Tire size"
+              htmlFor="tireSize"
+              helper="Optional — check the sidewall or door sticker if you know it."
+            >
+              <input
+                id="tireSize"
+                name="tireSize"
+                type="text"
+                className={inputClassName}
+                placeholder="e.g. 225/65R17"
+              />
+            </FormField>
+          ) : null}
 
           <FormField
             label="Your location"
@@ -283,7 +354,7 @@ export function RequestForm() {
           <button
             type="button"
             onClick={useMyLocation}
-            className="text-sm font-semibold text-accent hover:underline"
+            className="text-sm font-bold text-accent hover:underline"
           >
             Use my location
           </button>
@@ -301,12 +372,40 @@ export function RequestForm() {
               required
               autoComplete="tel"
               className={inputClassName}
-              placeholder={site.phone}
+              placeholder="(248) 555-1234"
               aria-invalid={!!errors.phone}
             />
           </FormField>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <FormField
+            label="When do you need help?"
+            htmlFor="preferredTime"
+            required
+            helper={errors.preferredTime}
+          >
+            <select
+              id="preferredTime"
+              name="preferredTime"
+              required
+              value={preferredTime}
+              onChange={(event) => setPreferredTime(event.target.value)}
+              className={inputClassName}
+              aria-invalid={!!errors.preferredTime}
+            >
+              <option value="" disabled>
+                Select timing
+              </option>
+              {preferredTimeOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </FormField>
+
+          {asapSelected ? (
+            <input type="hidden" name="preferredDate" value={preferredDate} />
+          ) : (
             <FormField
               label="Preferred date"
               htmlFor="preferredDate"
@@ -318,35 +417,14 @@ export function RequestForm() {
                 name="preferredDate"
                 type="date"
                 required
+                min={todayInputValue()}
+                value={preferredDate}
+                onChange={(event) => setPreferredDate(event.target.value)}
                 className={inputClassName}
                 aria-invalid={!!errors.preferredDate}
               />
             </FormField>
-            <FormField
-              label="Preferred time"
-              htmlFor="preferredTime"
-              required
-              helper={errors.preferredTime}
-            >
-              <select
-                id="preferredTime"
-                name="preferredTime"
-                required
-                defaultValue=""
-                className={inputClassName}
-                aria-invalid={!!errors.preferredTime}
-              >
-                <option value="" disabled>
-                  Select a time
-                </option>
-                {preferredTimeOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </FormField>
-          </div>
+          )}
 
           <FormField
             label="Additional details"
@@ -363,8 +441,7 @@ export function RequestForm() {
           </FormField>
 
           <p className="text-sm text-muted">
-            We will contact you to confirm. Submitting does not lock in a time
-            until we reach out.
+            Submitting does not lock a time until we call or text you back.
           </p>
 
           {submitError ? (

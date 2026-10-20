@@ -4,9 +4,9 @@ import { PricingList } from "@/components/sections/pricing/PricingList";
 import { PayPalButton } from "@/components/ui/PayPalButton";
 import { pricingCopy } from "@/content/pricing";
 import { site } from "@/content/site";
+import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { createPageMetadata } from "@/lib/seo";
-import Link from "next/link";
 
 export const metadata = createPageMetadata({
   title: "Pricing",
@@ -27,26 +27,30 @@ export default function PricingPage() {
       <PricingHero />
       <PricingFeeBanner />
       <PricingList />
-      <Section muted className="py-12 sm:py-14">
-        <div className="mx-auto flex max-w-md flex-col items-center text-center">
-          <h2 className="text-xl font-bold text-primary">Pay online</h2>
+      <Section className="py-8 sm:py-12">
+        <div className="mx-auto flex max-w-lg flex-col items-center text-center">
+          <h2 className="font-display text-xl font-extrabold uppercase text-primary">
+            Ready to book?
+          </h2>
           <p className="mt-2 text-sm text-muted">
-            Use PayPal for a deposit or invoice when GA5 asks you to.
+            Pick a price above to prefill a request, or call if you need help now.
           </p>
-          <PayPalButton className="mt-5 w-full max-w-xs items-center" />
+          <div className="mt-5 flex w-full flex-col gap-2.5 sm:flex-row sm:justify-center">
+            <Button href="/request">{site.ctas.requestService}</Button>
+            <Button href={site.phoneHref} variant="secondary">
+              Call {site.phone}
+            </Button>
+          </div>
         </div>
-        <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted">
+        <div className="mx-auto mt-10 max-w-md border-t border-primary/10 pt-8 text-center">
+          <h3 className="text-sm font-bold text-primary">Pay online</h3>
+          <p className="mt-2 text-xs text-muted sm:text-sm">
+            Only use PayPal when GA5 asks for a deposit or invoice.
+          </p>
+          <PayPalButton className="mt-4 w-full items-center" />
+        </div>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-muted sm:text-sm">
           {pricingCopy.disclaimer}
-        </p>
-        <p className="mt-8 text-center text-base text-primary">
-          Ready to book?{" "}
-          <Link href="/request" className="font-semibold text-accent hover:underline">
-            {site.ctas.requestService}
-          </Link>
-          {" · "}
-          <a href={site.phoneHref} className="font-semibold hover:underline">
-            {site.phone}
-          </a>
         </p>
       </Section>
     </>

@@ -9,16 +9,15 @@ export const contactCopy = {
     "Phone is fastest for urgent roadside help. Use the request form when you can wait for a callback.",
   mapTitle: "Service area map",
   mapSubtitle:
-    "Based in Inkster (48141). Map embed ready when you have a Google Maps listing.",
+    "Based in Inkster (48141). We come to you across Detroit and Metro Detroit.",
   mapPlaceholderLabel: "Metro Detroit service area",
-  mapPlaceholderHint:
-    "Replace this placeholder with a Google Maps embed when ready.",
+  mapPlaceholderHint: "Open the full map for directions to our base area.",
   citiesTitle: "Cities we serve",
   citiesIntro: "And surrounding Metro Detroit communities.",
   trustTitle: "Real people, mobile truck",
   trustBody:
     "You talk to our team — not a call center. We bring the truck to you so you do not have to wait at a shop.",
-  formTitle: "Send a quick message",
+  formTitle: "General question",
   formSubtitle:
-    "Questions about coverage or pricing? Leave a note — or call for faster help.",
+    "Not for emergency roadside help — use Request Service or call. This form is for coverage, pricing, or other questions.",
 } as const;

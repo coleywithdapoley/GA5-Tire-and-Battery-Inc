@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
+import { NavLinks } from "@/components/layout/NavLinks";
 import { cn } from "@/lib/cn";
 
 export function MobileNav() {
@@ -43,24 +43,17 @@ export function MobileNav() {
           open ? "block" : "hidden",
         )}
       >
-        <nav className="flex flex-col gap-1" aria-label="Mobile">
-          {site.nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-sm font-medium text-primary hover:bg-surface-muted"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <NavLinks
+          className="flex flex-col gap-1"
+          linkClassName="rounded-lg px-3 py-2.5"
+          onNavigate={() => setOpen(false)}
+        />
         <div className="mt-4 border-t border-primary/10 pt-4">
           <a
             href={site.phoneHref}
-            className="block text-center text-sm font-semibold text-primary"
+            className="block text-center text-sm font-bold text-primary"
           >
-            {site.phone}
+            Call {site.phone}
           </a>
           <Button href="/request" className="mt-3 w-full">
             {site.ctas.requestService}

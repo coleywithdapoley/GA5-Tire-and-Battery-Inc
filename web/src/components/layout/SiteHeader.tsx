@@ -1,52 +1,48 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { NavLinks } from "@/components/layout/NavLinks";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-primary/10 bg-white/95 backdrop-blur">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex items-center gap-3">
-          <span
-            className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-sm font-bold italic text-white ring-2 ring-accent"
-            aria-hidden
-          >
-            GA5
-          </span>
-          <span className="flex flex-col">
-            <span className="text-sm font-bold leading-tight text-primary sm:text-base">
-              {site.shortName} Tire &amp; Battery
+    <header className="sticky top-0 z-50 border-b border-primary/15 bg-white/95 shadow-sm backdrop-blur">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:gap-4 sm:px-6 sm:py-2.5 lg:px-8">
+        <Link href="/" className="group flex min-w-0 items-center gap-2.5">
+          <Image
+            src="/images/ga5-logo-official.png"
+            alt={`${site.name} logo`}
+            width={160}
+            height={64}
+            className="h-9 w-auto rounded-md bg-black object-contain sm:h-11"
+            priority
+          />
+          <span className="hidden min-w-0 flex-col sm:flex">
+            <span className="font-display text-sm font-extrabold uppercase leading-tight tracking-wide text-primary">
+              Mobile Service
             </span>
-            <span className="hidden text-xs text-muted sm:block">
-              Mobile · {site.locationLabel}
+            <span className="truncate text-[11px] font-medium text-muted">
+              {site.locationLabel}
             </span>
           </span>
         </Link>
 
-        <nav
-          className="hidden items-center gap-8 lg:flex"
-          aria-label="Main"
-        >
-          {site.nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-primary/80 transition-colors hover:text-primary"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <NavLinks className="hidden items-center gap-6 lg:flex" />
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={site.phoneHref}
-            className="text-sm font-semibold text-primary hover:text-accent"
+            className="text-sm font-bold text-primary hover:text-accent"
           >
             {site.phone}
           </a>
-          <Button href="/request">{site.ctas.requestService}</Button>
+          <Button
+            href="/request"
+            className="min-h-10 px-4 text-xs uppercase tracking-wide"
+          >
+            {site.ctas.requestService}
+          </Button>
         </div>
 
         <MobileNav />

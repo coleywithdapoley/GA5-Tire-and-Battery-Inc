@@ -25,6 +25,7 @@ export const pricingItems = [
     price: "$25",
     note: "When the tire can be safely repaired",
     icon: "repair",
+    requestServiceId: "tire-repair",
   },
   {
     id: "tire-change",
@@ -32,6 +33,7 @@ export const pricingItems = [
     price: "$35",
     note: "Spare swap or on-site change",
     icon: "tire",
+    requestServiceId: "tire-change",
   },
   {
     id: "jump-start",
@@ -39,6 +41,7 @@ export const pricingItems = [
     price: "$35",
     note: "Get your vehicle started again",
     icon: "jump",
+    requestServiceId: "jump-starts",
   },
   {
     id: "battery-test",
@@ -46,6 +49,7 @@ export const pricingItems = [
     price: "$35",
     note: "Health check before you replace",
     icon: "test",
+    requestServiceId: "batteries",
   },
   {
     id: "battery-replace",
@@ -53,6 +57,7 @@ export const pricingItems = [
     price: "$49+",
     note: "Labor starting price — battery cost separate",
     icon: "battery",
+    requestServiceId: "batteries",
   },
   {
     id: "fuel",
@@ -60,6 +65,7 @@ export const pricingItems = [
     price: "$45",
     note: "Enough fuel to reach a station",
     icon: "fuel",
+    requestServiceId: "fuel-delivery",
   },
   {
     id: "lockout",
@@ -67,6 +73,7 @@ export const pricingItems = [
     price: "$45",
     note: "Unlock when keys are locked inside",
     icon: "lockout",
+    requestServiceId: "lockouts",
   },
   {
     id: "mount-balance",
@@ -74,5 +81,6 @@ export const pricingItems = [
     price: "Call",
     note: "Quoted for your tire size and job",
     icon: "mount",
+    requestServiceId: "mount-balance",
   },
 ] as const;

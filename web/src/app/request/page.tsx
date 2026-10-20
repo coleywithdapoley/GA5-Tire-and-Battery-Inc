@@ -12,25 +12,33 @@ export const metadata = createPageMetadata({
   keywords: [...pageSeo.request.keywords],
 });
 
-export default function RequestPage() {
+type RequestPageProps = {
+  searchParams: Promise<{ service?: string }>;
+};
+
+export default async function RequestPage({ searchParams }: RequestPageProps) {
+  const params = await searchParams;
+  const initialService = params.service?.trim() ?? "";
+
   return (
     <>
       <RequestHero />
       <Section className="pt-4 sm:pt-6">
         <div className="mx-auto max-w-xl">
-          <RequestForm />
+          <RequestForm initialService={initialService} />
         </div>
       </Section>
       <RequestWhatNext />
       <Section className="pb-16 pt-0">
-        <p className="text-center text-base text-muted">
-          Urgent? Call{" "}
+        <p className="text-center text-sm text-muted sm:text-base">
+          Stuck or urgent? Call{" "}
           <a
             href={site.phoneHref}
-            className="font-semibold text-primary hover:underline"
+            className="font-bold text-primary hover:underline"
           >
             {site.phone}
-          </a>
+          </a>{" "}
+          — faster than waiting on the form.
         </p>
       </Section>
     </>

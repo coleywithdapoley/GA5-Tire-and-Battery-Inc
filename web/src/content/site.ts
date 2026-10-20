@@ -58,7 +58,7 @@ export const site = {
     { label: "Services", href: "/services" },
     { label: "Pricing", href: "/pricing" },
     { label: "Request", href: "/request" },
-    { label: "Area", href: "/contact" },
+    { label: "Service Area", href: "/contact" },
   ],
   mainRoutes: ["/", "/services", "/pricing", "/request", "/contact"] as const,
   ctas: {
@@ -90,12 +90,61 @@ export const site = {
 
 /** Homepage quick services — keep short and scannable */
 export const homeServiceIcons = [
-  { id: "tires", label: "Tires", detail: "New & used", icon: "tire" },
-  { id: "batteries", label: "Batteries", detail: "Test & replace", icon: "battery" },
-  { id: "jumps", label: "Jump Starts", detail: "Get going", icon: "jump" },
-  { id: "fuel", label: "Fuel Delivery", detail: "Out of gas", icon: "fuel" },
-  { id: "lockouts", label: "Lockouts", detail: "Locked out", icon: "lockout" },
-  { id: "mount", label: "Mount & Balance", detail: "On-site", icon: "mount" },
+  {
+    id: "tires",
+    label: "Tires",
+    detail: "New & used",
+    icon: "tire",
+    /** Prefills the request form */
+    requestServiceId: "tire-change",
+    image: "/images/service-tire-change-branded.jpg",
+    imageAlt: "On-site tire service",
+  },
+  {
+    id: "batteries",
+    label: "Batteries",
+    detail: "Test & replace",
+    icon: "battery",
+    requestServiceId: "batteries",
+    image: "/images/service-batteries-branded.jpg",
+    imageAlt: "Mobile battery service",
+  },
+  {
+    id: "jumps",
+    label: "Jump Starts",
+    detail: "Get going",
+    icon: "jump",
+    requestServiceId: "jump-starts",
+    image: "/images/service-jump-start.jpg",
+    imageAlt: "Mobile jump start",
+  },
+  {
+    id: "fuel",
+    label: "Fuel Delivery",
+    detail: "Out of gas",
+    icon: "fuel",
+    requestServiceId: "fuel-delivery",
+    image: "/images/service-fuel-branded.jpg",
+    imageAlt: "Emergency fuel delivery",
+  },
+  {
+    id: "lockouts",
+    label: "Lockouts",
+    detail: "Locked out",
+    icon: "lockout",
+    requestServiceId: "lockouts",
+    image: "/images/service-lockout-branded.jpg",
+    imageAlt: "Vehicle lockout service",
+  },
+  {
+    id: "mount",
+    label: "Mount & Balance",
+    detail: "On-site",
+    icon: "mount",
+    requestServiceId: "mount-balance",
+    image: "/images/service-mount-balance-branded.jpg",
+    imageAlt: "Mobile mount and balance",
+  },
 ] as const;
 
 export const homeHowItWorks = [
@@ -107,17 +156,17 @@ export const homeHowItWorks = [
   {
     step: "2",
     title: "We confirm",
-    description: "We call or text to confirm time and details.",
+    description: "We confirm availability, pricing, and arrival time.",
   },
   {
     step: "3",
     title: "We come to you",
-    description: "Our mobile truck meets you at home, work, or roadside.",
+    description: "Fully equipped truck comes to your location.",
   },
   {
     step: "4",
     title: "Back on the road",
-    description: "No shop wait — we get you moving again.",
+    description: "No towing, no unnecessary trips — we get you moving.",
   },
 ] as const;
 

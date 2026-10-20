@@ -5,7 +5,6 @@ import { contactCopy } from "@/content/contact";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { FormField, inputClassName } from "@/components/ui/FormField";
-import { PayPalButton } from "@/components/ui/PayPalButton";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { formsAreLive } from "@/lib/integrations";
@@ -109,7 +108,12 @@ export function ContactMessageForm() {
                 >
                   Call {site.phone}
                 </a>
-                <PayPalButton className="sm:min-w-[12rem]" />
+                <a
+                  href="/request"
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary/20 bg-white px-6 text-sm font-semibold text-primary hover:bg-surface-muted"
+                >
+                  {site.ctas.requestService}
+                </a>
               </div>
             </div>
           ) : (

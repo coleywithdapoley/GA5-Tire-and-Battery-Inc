@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import { EngravedLogoBackdrop } from "@/components/layout/EngravedLogoBackdrop";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -8,9 +9,16 @@ import { site } from "@/content/site";
 import { createPageMetadata } from "@/lib/seo";
 import "./globals.css";
 
-const inter = Inter({
+const body = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body",
+  display: "swap",
+});
+
+const display = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow",
   display: "swap",
 });
 
@@ -31,13 +39,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
-      <body className="flex min-h-full flex-col antialiased">
+    <html lang="en" className={`${body.variable} ${display.variable} h-full`}>
+      <body className="relative flex min-h-full flex-col antialiased">
         <StructuredData />
-        <SiteHeader />
-        <main className="flex-1 pb-[4.75rem] lg:pb-0">{children}</main>
-        <SiteFooter />
-        <MobileActionBar />
+        <EngravedLogoBackdrop />
+        <div className="relative z-10 flex min-h-full flex-1 flex-col">
+          <SiteHeader />
+          <main className="flex-1 pb-[4.5rem] lg:pb-0">{children}</main>
+          <SiteFooter />
+          <MobileActionBar />
+        </div>
       </body>
     </html>
   );

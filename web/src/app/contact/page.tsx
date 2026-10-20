@@ -3,11 +3,10 @@ import { ContactInfo } from "@/components/sections/contact/ContactInfo";
 import { ContactMap } from "@/components/sections/contact/ContactMap";
 import { ContactMessageForm } from "@/components/sections/contact/ContactMessageForm";
 import { ServiceAreaSection } from "@/components/sections/contact/ServiceAreaSection";
-import { PayPalButton } from "@/components/ui/PayPalButton";
 import { site } from "@/content/site";
+import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
-import Link from "next/link";
 
 export const metadata = createPageMetadata({
   title: "Service Area & Contact",
@@ -23,22 +22,25 @@ export default function ContactPage() {
       <ServiceAreaSection />
       <ContactMap />
       <ContactInfo />
-      <ContactMessageForm />
-      <Section className="pb-16 pt-0">
-        <div className="mx-auto flex max-w-sm flex-col items-center gap-4 text-center">
-          <p className="text-base text-muted">
-            Need service now?{" "}
-            <Link href="/request" className="font-semibold text-accent hover:underline">
-              {site.ctas.requestService}
-            </Link>
-            {" · "}
-            <a href={site.phoneHref} className="font-semibold text-primary hover:underline">
-              {site.phone}
-            </a>
+
+      <Section className="py-8 sm:py-10">
+        <div className="mx-auto max-w-lg rounded-xl border border-primary/10 bg-white/95 p-5 text-center shadow-sm sm:p-8">
+          <h2 className="font-display text-xl font-extrabold uppercase text-primary sm:text-2xl">
+            Need service in this area?
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            Start a request or call — we come to you across {site.locationLabel}.
           </p>
-          <PayPalButton className="w-full items-center" />
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+            <Button href="/request">{site.ctas.requestService}</Button>
+            <Button href={site.phoneHref} variant="secondary">
+              Call {site.phone}
+            </Button>
+          </div>
         </div>
       </Section>
+
+      <ContactMessageForm />
     </>
   );
 }

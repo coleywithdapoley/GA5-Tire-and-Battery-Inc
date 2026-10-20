@@ -19,22 +19,30 @@ export function PageHero({
   return (
     <Section
       className={cn(
-        "bg-gradient-to-b from-surface-muted to-white pt-12 sm:pt-16",
+        "relative overflow-hidden border-b border-primary/10 bg-gradient-to-br from-primary via-primary to-primary-dark py-8 text-white sm:py-12",
         className,
       )}
     >
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-accent">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 80% 60% at 90% 20%, rgba(200,16,46,0.35), transparent 55%), radial-gradient(ellipse 50% 40% at 10% 80%, rgba(255,255,255,0.08), transparent 50%)",
+        }}
+        aria-hidden
+      />
+      <div className="relative max-w-3xl">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
           {eyebrow}
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+        <h1 className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
           {subtitle}
         </p>
         {children ? (
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap">
             {children}
           </div>
         ) : null}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pricingItems } from "@/content/pricing";
+import { pricingCopy, pricingItems } from "@/content/pricing";
 import { ServiceIcon } from "@/components/sections/ServiceIcon";
 import { requestHref } from "@/lib/requestLinks";
 import { Section } from "@/components/ui/Section";
@@ -13,6 +13,19 @@ export function PricingList() {
       <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
         Plus the mobile service fee when we come to you. Tap a row to request
         that service.
+      </p>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-primary">
+        {pricingCopy.partsNote}{" "}
+        <Link href="/shop/tires" className="font-bold text-accent hover:underline">
+          Shop tires
+        </Link>
+        {" · "}
+        <Link
+          href="/shop/batteries"
+          className="font-bold text-accent hover:underline"
+        >
+          Shop batteries
+        </Link>
       </p>
 
       <ul className="mt-5 divide-y divide-primary/10 overflow-hidden rounded-xl border border-primary/10 bg-white/90 shadow-sm sm:mt-8">

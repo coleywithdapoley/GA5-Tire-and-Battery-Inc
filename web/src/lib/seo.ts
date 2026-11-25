@@ -54,8 +54,31 @@ export function createPageMetadata({
 export const pageSeo = {
   home: {
     description:
-      "GA5 Tire and Battery Inc — mobile tire and battery roadside assistance in Detroit and Metro Detroit. We come to you at home, work, or roadside. Call (248) 429-7615.",
+      "Shop tires and batteries from GA5 Tire and Battery Inc in Detroit and Metro Detroit. We confirm the part within 24 hours, then install it where you are. Roadside help still available. Call (248) 429-7615.",
     path: "/",
+  },
+  shopTires: {
+    title: "Shop Tires",
+    description:
+      "Request tires with mobile installation from GA5 Tire and Battery Inc. Enter your vehicle and tire size. We confirm availability within 24 hours before you pay.",
+    path: "/shop/tires",
+    keywords: [
+      ...defaultKeywords,
+      "buy tires Detroit",
+      "mobile tire installation Detroit",
+      "order tires Metro Detroit",
+    ],
+  },
+  shopBatteries: {
+    title: "Shop Batteries",
+    description:
+      "Request a car battery with mobile installation from GA5 Tire and Battery Inc in Detroit and Metro Detroit. We confirm the battery within 24 hours before you pay.",
+    path: "/shop/batteries",
+    keywords: [
+      ...defaultKeywords,
+      "buy car battery Detroit",
+      "mobile battery installation Detroit",
+    ],
   },
   services: {
     title: "Services",
@@ -94,7 +117,7 @@ export const pageSeo = {
   contact: {
     title: "Service Area & Contact",
     description:
-      "GA5 Tire and Battery Inc service area: Detroit, Inkster, Dearborn, Westland, Livonia, and Metro Detroit. Call (248) 429-7615 — typically within 45 minutes from Inkster.",
+      "GA5 Tire and Battery Inc serves The Box: I-275 on the west, I-94 on the south, M-39 on the east, north through Garden City and Dearborn Heights. Call (248) 429-7615 — typically within 45 minutes from Inkster.",
     path: "/contact",
     keywords: [
       ...defaultKeywords,

@@ -1,24 +1,28 @@
 export const site = {
   name: "GA5 Tire and Battery Inc",
   shortName: "GA5",
-  tagline: "Mobile tire and battery roadside assistance — we come to you",
+  tagline:
+    "Shop tires and batteries. We install them where you are — plus roadside help across Detroit.",
   description:
-    "GA5 Tire and Battery Inc provides mobile tire and battery roadside assistance across Detroit and Metro Detroit. Flat tires, batteries, jump starts, fuel delivery, and more — at home, work, or roadside.",
+    "GA5 Tire and Battery Inc sells tires and batteries with mobile installation across Detroit and Metro Detroit. Order a tire or battery, we confirm it within 24 hours, then we come to you. Flat tires, jump starts, fuel delivery, and lockouts stay available.",
   locationLabel: "Detroit & Metro Detroit",
   baseCity: "Inkster",
   baseZip: "48141",
   serviceArea:
-    "Detroit, Inkster, Dearborn, Westland, Livonia, Taylor, Allen Park, Southgate, Romulus, and surrounding Metro Detroit",
+    "The Box: I-275 on the west, I-94 on the south, M-39 on the east, north through Garden City and Dearborn Heights",
   serviceAreaCities: [
-    "Detroit",
     "Inkster",
     "Dearborn",
+    "Dearborn Heights",
     "Westland",
-    "Livonia",
+    "Garden City",
+    "Wayne",
+    "Romulus",
     "Taylor",
     "Allen Park",
-    "Southgate",
-    "Romulus",
+    "Melvindale",
+    "Lincoln Park",
+    "West Detroit",
   ] as const,
   responseNote: "Typically within 45 minutes from Inkster (48141)",
   url: "https://www.ga5tireandbattery.com",
@@ -55,19 +59,33 @@ export const site = {
   mobileServiceFee: "$25",
   nav: [
     { label: "Home", href: "/" },
+    { label: "Tires", href: "/shop/tires" },
+    { label: "Batteries", href: "/shop/batteries" },
     { label: "Services", href: "/services" },
     { label: "Pricing", href: "/pricing" },
     { label: "Request", href: "/request" },
     { label: "Service Area", href: "/contact" },
   ],
-  mainRoutes: ["/", "/services", "/pricing", "/request", "/contact"] as const,
+  mainRoutes: [
+    "/",
+    "/shop/tires",
+    "/shop/batteries",
+    "/services",
+    "/pricing",
+    "/request",
+    "/contact",
+  ] as const,
   ctas: {
+    shopTires: "Shop Tires",
+    shopBatteries: "Shop Batteries",
+    roadsideHelp: "Roadside help",
     requestService: "Request Service",
     callNow: "Call Now",
     getDirections: "Service Area",
     viewServices: "View Services",
     textShop: "Text Us",
     submitRequest: "Submit Request",
+    submitOrder: "Submit order request",
     sendMessage: "Send Message",
     payWithPaypal: "Pay with PayPal",
     contactUs: "Contact Us",
@@ -85,6 +103,10 @@ export const site = {
       "Thank you. Your message was recorded on this device (demo). Call us if you need help today.",
     messageSuccessLive:
       "Thank you. Your message was sent. We will follow up as soon as we can.",
+    orderSuccessDemo:
+      "Thank you. Your order request was recorded on this device (demo). Please call us so we can confirm. We do not charge until we confirm we can get the part.",
+    orderSuccessLive:
+      "Thank you. Your order request was sent. We will reply within 24 hours. We do not charge until we confirm we can get the part.",
   },
 } as const;
 
@@ -93,7 +115,7 @@ export const homeServiceIcons = [
   {
     id: "tires",
     label: "Tires",
-    detail: "New & used",
+    detail: "Order & install",
     icon: "tire",
     /** Prefills the request form */
     requestServiceId: "tire-change",
@@ -103,7 +125,7 @@ export const homeServiceIcons = [
   {
     id: "batteries",
     label: "Batteries",
-    detail: "Test & replace",
+    detail: "Order & install",
     icon: "battery",
     requestServiceId: "batteries",
     image: "/images/service-batteries-branded.jpg",
@@ -150,23 +172,25 @@ export const homeServiceIcons = [
 export const homeHowItWorks = [
   {
     step: "1",
-    title: "Request service",
-    description: "Tell us what you need and where you are.",
+    title: "Choose a path",
+    description: "Shop tires, shop batteries, or request roadside help.",
   },
   {
     step: "2",
     title: "We confirm",
-    description: "We confirm availability, pricing, and arrival time.",
+    description:
+      "For tires and batteries we check our wholesaler within about 24 hours, then confirm your install time.",
   },
   {
     step: "3",
-    title: "We come to you",
-    description: "Fully equipped truck comes to your location.",
+    title: "You pay after",
+    description:
+      "We do not charge for a tire or battery until the part is confirmed. Roadside jobs are confirmed before we roll.",
   },
   {
     step: "4",
-    title: "Back on the road",
-    description: "No towing, no unnecessary trips — we get you moving.",
+    title: "We come to you",
+    description: "The truck meets you at home, work, or roadside.",
   },
 ] as const;
 

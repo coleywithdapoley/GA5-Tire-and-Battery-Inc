@@ -9,13 +9,15 @@ export const pricingCopy = {
   eyebrow: "Pricing",
   title: "Affordable. Transparent. No surprises.",
   subtitle:
-    "Clear mobile pricing for Detroit and Metro Detroit. A mobile service fee covers the truck coming to you — then you pay for the job you need.",
+    "Clear mobile pricing for Detroit and Metro Detroit. A mobile service fee covers the truck coming to you — then you pay for the job you need. Tire and battery part prices are starting prices and are confirmed before payment.",
   feeLabel: "Mobile service fee",
   feeAmount: site.mobileServiceFee,
   feeNote:
     "Added to most services when we come to your location. Confirmed when we call you back.",
   disclaimer:
-    "Prices shown are starting rates for common jobs. Parts, tire cost, and unusual situations may change the total — we confirm before we start. Pay online with PayPal when GA5 asks for a deposit or invoice payment.",
+    "Prices shown are starting rates for common jobs. Tire and battery part prices are confirmed after we check availability — we do not charge until then. Labor below stays separate. Pay online with PayPal only when GA5 asks for a deposit or invoice payment.",
+  partsNote:
+    "Tire and battery prices on the shop pages are starting prices. We confirm the part with our wholesaler before you pay. Labor below is separate.",
 } as const;
 
 export const pricingItems = [

@@ -10,7 +10,7 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -55,8 +55,11 @@ export function MobileNav() {
           >
             Call {site.phone}
           </a>
-          <Button href="/request" className="mt-3 w-full">
-            {site.ctas.requestService}
+          <Button href="/shop/tires" className="mt-3 w-full">
+            {site.ctas.shopTires}
+          </Button>
+          <Button href="/request" variant="secondary" className="mt-2 w-full">
+            {site.ctas.roadsideHelp}
           </Button>
         </div>
       </div>

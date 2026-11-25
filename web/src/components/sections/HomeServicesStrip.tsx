@@ -12,13 +12,13 @@ export function HomeServicesStrip() {
         <div className="flex flex-col gap-2 border-b border-primary/10 pb-5 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
-              Mobile roadside
+              Shop and roadside
             </p>
             <h2 className="mt-1 font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-              What we handle
+              Start here
             </h2>
             <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-muted">
-              Tap a job to start a request — or browse all services.
+              Order tires or batteries with mobile installation, or tap a roadside job.
             </p>
           </div>
           <Link
@@ -31,12 +31,45 @@ export function HomeServicesStrip() {
         </div>
       </FadeIn>
 
+      <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+        <li>
+          <Link
+            href="/shop/tires"
+            className="flex min-h-12 items-center justify-center rounded-lg bg-accent px-4 text-sm font-bold text-white hover:bg-accent-dark"
+          >
+            {site.ctas.shopTires}
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/shop/batteries"
+            className="flex min-h-12 items-center justify-center rounded-lg border border-primary/20 bg-white px-4 text-sm font-bold text-primary hover:bg-surface-muted"
+          >
+            {site.ctas.shopBatteries}
+          </Link>
+        </li>
+        <li>
+          <Link
+            href="/request"
+            className="flex min-h-12 items-center justify-center rounded-lg border border-primary/20 bg-white px-4 text-sm font-bold text-primary hover:bg-surface-muted"
+          >
+            {site.ctas.roadsideHelp}
+          </Link>
+        </li>
+      </ul>
+
       <ul className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
         {homeServiceIcons.map((item, index) => (
           <li key={item.id}>
             <FadeIn delay={Math.min(index * 0.05, 0.25)} y={12}>
               <Link
-                href={requestHref(item.requestServiceId)}
+                href={
+                  item.id === "tires"
+                    ? "/shop/tires"
+                    : item.id === "batteries"
+                      ? "/shop/batteries"
+                      : requestHref(item.requestServiceId)
+                }
                 className="group flex h-full flex-col overflow-hidden rounded-lg border border-primary/10 bg-white/90 shadow-sm transition-colors hover:border-accent/40"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface-muted">

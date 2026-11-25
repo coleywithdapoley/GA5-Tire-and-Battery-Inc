@@ -66,6 +66,7 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
       "vehicleModel",
       "location",
       "phone",
+      "email",
       "preferredTime",
     ];
 
@@ -83,6 +84,11 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
     const phone = String(form.get("phone") ?? "").trim();
     if (phone && phone.replace(/\D/g, "").length < 10) {
       next.phone = "Enter a valid phone number.";
+    }
+
+    const email = String(form.get("email") ?? "").trim();
+    if (email && !email.includes("@")) {
+      next.email = "Enter a valid email address.";
     }
 
     return next;
@@ -153,6 +159,7 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
       tireSize: String(form.get("tireSize") ?? ""),
       location: String(form.get("location") ?? ""),
       phone: String(form.get("phone") ?? ""),
+      email: String(form.get("email") ?? "").trim(),
       preferredDate: asapSelected
         ? todayInputValue()
         : String(form.get("preferredDate") ?? ""),
@@ -374,6 +381,24 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
               className={inputClassName}
               placeholder="(248) 555-1234"
               aria-invalid={!!errors.phone}
+            />
+          </FormField>
+
+          <FormField
+            label="Email"
+            htmlFor="email"
+            required
+            helper={errors.email ?? "We email you when the request is confirmed."}
+          >
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              className={inputClassName}
+              placeholder="you@email.com"
+              aria-invalid={!!errors.email}
             />
           </FormField>
 

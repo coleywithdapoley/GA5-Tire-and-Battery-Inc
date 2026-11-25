@@ -13,7 +13,8 @@ export const contactCopy = {
   mapPlaceholderLabel: "Metro Detroit service area",
   mapPlaceholderHint: "Open the full map for directions to our base area.",
   citiesTitle: "Cities we serve",
-  citiesIntro: "And surrounding Metro Detroit communities.",
+  citiesIntro:
+    "I-275 on the west, I-94 on the south, M-39 on the east, and north through Garden City and Dearborn Heights.",
   trustTitle: "Real people, mobile truck",
   trustBody:
     "You talk to our team — not a call center. We bring the truck to you so you do not have to wait at a shop.",

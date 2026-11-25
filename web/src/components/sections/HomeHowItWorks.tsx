@@ -12,7 +12,7 @@ export function HomeHowItWorks() {
           How it works
         </h2>
         <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
-          Four simple steps. No shop wait.
+          Order a tire or battery, or request roadside help. We come to you.
         </p>
       </FadeIn>
 
@@ -37,10 +37,13 @@ export function HomeHowItWorks() {
       </ol>
 
       <FadeIn delay={0.12}>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button href="/request">{site.ctas.requestService}</Button>
-          <Button href={site.phoneHref} variant="secondary">
-            Call {site.phone}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <Button href="/shop/tires">{site.ctas.shopTires}</Button>
+          <Button href="/shop/batteries" variant="secondary">
+            {site.ctas.shopBatteries}
+          </Button>
+          <Button href="/request" variant="secondary">
+            {site.ctas.roadsideHelp}
           </Button>
           <Link
             href="/pricing"

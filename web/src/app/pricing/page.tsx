@@ -35,8 +35,14 @@ export default function PricingPage() {
           <p className="mt-2 text-sm text-muted">
             Pick a price above to prefill a request, or call if you need help now.
           </p>
-          <div className="mt-5 flex w-full flex-col gap-2.5 sm:flex-row sm:justify-center">
-            <Button href="/request">{site.ctas.requestService}</Button>
+          <div className="mt-5 flex w-full flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center">
+            <Button href="/shop/tires">{site.ctas.shopTires}</Button>
+            <Button href="/shop/batteries" variant="secondary">
+              {site.ctas.shopBatteries}
+            </Button>
+            <Button href="/request" variant="secondary">
+              {site.ctas.roadsideHelp}
+            </Button>
             <Button href={site.phoneHref} variant="secondary">
               Call {site.phone}
             </Button>

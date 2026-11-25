@@ -20,7 +20,7 @@ export function SiteHeader() {
           />
           <span className="hidden min-w-0 flex-col sm:flex">
             <span className="font-display text-sm font-extrabold uppercase leading-tight tracking-wide text-primary">
-              Mobile Service
+              Shop &amp; roadside
             </span>
             <span className="truncate text-[11px] font-medium text-muted">
               {site.locationLabel}
@@ -28,9 +28,9 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <NavLinks className="hidden items-center gap-6 lg:flex" />
+        <NavLinks className="hidden items-center gap-4 xl:flex" />
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <a
             href={site.phoneHref}
             className="text-sm font-bold text-primary hover:text-accent"
@@ -38,10 +38,10 @@ export function SiteHeader() {
             {site.phone}
           </a>
           <Button
-            href="/request"
+            href="/shop/tires"
             className="min-h-10 px-4 text-xs uppercase tracking-wide"
           >
-            {site.ctas.requestService}
+            {site.ctas.shopTires}
           </Button>
         </div>
 

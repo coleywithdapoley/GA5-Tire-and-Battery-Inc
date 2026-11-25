@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
@@ -41,9 +42,9 @@ export function HeroSection() {
 
           <StaggerItem>
             <h1 className="mt-3 max-w-3xl font-display text-[1.85rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
-              <span className="block text-white">Mobile</span>
-              <span className="block text-accent italic">Tire &amp; Battery</span>
-              <span className="block text-white">Roadside Assistance</span>
+              <span className="block text-white">Shop tires</span>
+              <span className="block text-accent italic">&amp; batteries</span>
+              <span className="block text-white">We install them where you are</span>
             </h1>
           </StaggerItem>
 
@@ -51,27 +52,39 @@ export function HeroSection() {
             <p className="mt-4 inline-flex max-w-fit items-center rounded bg-accent px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wide text-white sm:px-4 sm:py-2 sm:text-sm">
               We come to you
             </p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/85 sm:text-sm">
-              Home · Work · Roadside
+            <p className="mt-2 max-w-xl text-xs font-semibold uppercase tracking-[0.12em] text-white/85 sm:text-sm">
+              Roadside help stays — flats, jumps, fuel, and lockouts
             </p>
           </StaggerItem>
 
           <StaggerItem>
-            <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center">
+            <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
               <Button
-                href="/request"
-                className="w-full bg-accent hover:bg-accent-dark sm:w-auto"
+                href="/shop/tires"
+                className="w-full sm:w-auto"
               >
-                {site.ctas.requestService}
+                {site.ctas.shopTires}
               </Button>
-              <a
-                href={site.phoneHref}
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-5 text-sm font-bold text-primary transition-colors hover:bg-red-50 sm:min-h-12 sm:w-auto"
+              <Button
+                href="/shop/batteries"
+                variant="secondary"
+                className="w-full sm:w-auto"
               >
+                {site.ctas.shopBatteries}
+              </Button>
+              <Link
+                href="/request"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-white/40 px-5 text-sm font-bold text-white transition-colors hover:bg-white/10 sm:min-h-12 sm:w-auto sm:px-6"
+              >
+                {site.ctas.roadsideHelp}
+              </Link>
+            </div>
+            <p className="mt-4 text-sm font-bold text-white">
+              <a href={site.phoneHref} className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
                 {site.ctas.callNow} {site.phone}
               </a>
-            </div>
-            <p className="mt-4 text-xs text-white/80 sm:text-sm">
+            </p>
+            <p className="mt-2 text-xs text-white/80 sm:text-sm">
               {site.hoursSummary}
             </p>
           </StaggerItem>

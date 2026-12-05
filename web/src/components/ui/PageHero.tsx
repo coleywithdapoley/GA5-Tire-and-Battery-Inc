@@ -19,15 +19,15 @@ export function PageHero({
   return (
     <Section
       className={cn(
-        "relative overflow-hidden border-b border-primary/10 bg-gradient-to-br from-primary via-primary to-primary-dark py-8 text-white sm:py-12",
+        "relative overflow-hidden border-b border-primary/10 bg-white py-8 text-primary sm:py-12",
         className,
       )}
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 80% 60% at 90% 20%, rgba(200,16,46,0.35), transparent 55%), radial-gradient(ellipse 50% 40% at 10% 80%, rgba(255,255,255,0.08), transparent 50%)",
+            "radial-gradient(ellipse 70% 50% at 95% 0%, rgba(200,16,46,0.08), transparent 50%), radial-gradient(ellipse 50% 40% at 0% 100%, rgba(11,31,58,0.04), transparent 45%)",
         }}
         aria-hidden
       />
@@ -35,10 +35,10 @@ export function PageHero({
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
           {eyebrow}
         </p>
-        <h1 className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight sm:text-4xl">
+        <h1 className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-primary sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           {subtitle}
         </p>
         {children ? (

@@ -5,19 +5,19 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-primary/10 bg-primary text-white">
+    <footer className="border-t border-primary/10 bg-surface-muted text-primary">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <p className="text-lg font-bold">{site.name}</p>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
               {site.tagline}
             </p>
-            <p className="mt-3 text-sm text-white/70">{site.serviceArea}</p>
+            <p className="mt-3 text-sm text-muted">{site.serviceArea}</p>
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-white/60">
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted">
               Pages
             </p>
             <ul className="mt-4 space-y-2 text-sm">
@@ -25,7 +25,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-white/85 hover:text-white"
+                    className="text-primary/85 hover:text-accent"
                   >
                     {item.label}
                   </Link>
@@ -35,29 +35,29 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-white/60">
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted">
               Contact
             </p>
-            <address className="mt-4 space-y-2 text-sm not-italic text-white/85">
+            <address className="mt-4 space-y-2 text-sm not-italic text-primary/85">
               <p>{site.address.full}</p>
               <p>
                 <a
                   href={site.phoneHref}
-                  className="font-semibold text-white hover:text-red-200"
+                  className="font-semibold text-primary hover:text-accent"
                 >
                   {site.phone}
                 </a>
               </p>
               <p>
-                <a href={site.emailHref} className="hover:text-white">
+                <a href={site.emailHref} className="hover:text-accent">
                   {site.email}
                 </a>
               </p>
             </address>
-            <ul className="mt-4 space-y-1.5 text-sm text-white/75">
+            <ul className="mt-4 space-y-1.5 text-sm text-muted">
               {site.hours.map((row) => (
                 <li key={row.days}>
-                  <span className="font-medium text-white/90">{row.days}:</span>{" "}
+                  <span className="font-medium text-primary">{row.days}:</span>{" "}
                   {row.time}
                 </li>
               ))}
@@ -65,7 +65,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-10 border-t border-white/15 pt-6 text-center text-xs text-white/60 sm:text-left">
+        <p className="mt-10 border-t border-primary/10 pt-6 text-center text-xs text-muted sm:text-left">
           © {year} {site.name}. Mobile service across {site.locationLabel}.
         </p>
       </div>

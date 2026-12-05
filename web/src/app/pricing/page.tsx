@@ -11,7 +11,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Pricing",
   description:
-    "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc in Detroit and Metro Detroit. $25 mobile service fee plus clear starting rates.",
+    "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc in The Box around Inkster. $25 mobile service fee plus clear starting rates.",
   path: "/pricing",
   keywords: [
     "mobile tire service cost Detroit",

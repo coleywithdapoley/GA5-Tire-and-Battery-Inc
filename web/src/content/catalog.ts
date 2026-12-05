@@ -27,7 +27,7 @@ export const shopCopy = {
     eyebrow: "Order request",
     title: "Shop tires",
     subtitle:
-      "Enter your vehicle and tire size. Add mobile installation and a preferred time. We check our wholesaler and reply within 24 hours. You do not pay until we confirm we can get the tire.",
+      "Enter your vehicle and tire size. Add mobile installation and a preferred time. We check our wholesaler and reply within 24 hours. You do not pay until we confirm we can get the tire. This request form stays available even when tire search is added — use it if your size is not listed or you need a custom note.",
     sizeLabel: "Tire size",
     sizePlaceholder: "225/45R17",
     sizeHelper: "On the sidewall or the driver door sticker. This is the size we look up.",

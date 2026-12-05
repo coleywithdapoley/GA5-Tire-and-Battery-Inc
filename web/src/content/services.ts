@@ -100,7 +100,7 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "mobile",
     title: "Mobile roadside services",
-    subtitle: "We come to you across Detroit and Metro Detroit.",
+    subtitle: "We come to you in The Box around Inkster.",
     services: mobileServices,
   },
 ];

@@ -9,7 +9,7 @@ export const pricingCopy = {
   eyebrow: "Pricing",
   title: "Affordable. Transparent. No surprises.",
   subtitle:
-    "Clear mobile pricing for Detroit and Metro Detroit. A mobile service fee covers the truck coming to you — then you pay for the job you need. Tire and battery part prices are starting prices and are confirmed before payment.",
+    "Clear mobile pricing for The Box around Inkster. A mobile service fee covers the truck coming to you — then you pay for the job you need. Tire and battery part prices are starting prices and are confirmed before payment.",
   feeLabel: "Mobile service fee",
   feeAmount: site.mobileServiceFee,
   feeNote:

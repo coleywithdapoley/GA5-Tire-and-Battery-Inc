@@ -43,7 +43,7 @@ export const whatHappensNext = [
 export const requestCopy = {
   heroTitle: "Request mobile service",
   heroSubtitle:
-    "Tell us what you need and where you are. We come to you across Detroit and Metro Detroit — we will call or text to confirm.",
+    "Tell us what you need and where you are. We come to you in The Box around Inkster — we will call or text to confirm.",
   formTitle: "Service request",
   formSubtitle: "Required fields are marked with *. Urgent? Call us now.",
   trustNote:

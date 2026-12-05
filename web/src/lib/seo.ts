@@ -54,7 +54,7 @@ export function createPageMetadata({
 export const pageSeo = {
   home: {
     description:
-      "Shop tires and batteries from GA5 Tire and Battery Inc in Detroit and Metro Detroit. We confirm the part within 24 hours, then install it where you are. Roadside help still available. Call (248) 429-7615.",
+      "Shop tires and batteries from GA5 Tire and Battery Inc in The Box around Inkster. We confirm the part within 24 hours, then install it where you are. Roadside help still available. Call (248) 429-7615.",
     path: "/",
   },
   shopTires: {
@@ -72,7 +72,7 @@ export const pageSeo = {
   shopBatteries: {
     title: "Shop Batteries",
     description:
-      "Request a car battery with mobile installation from GA5 Tire and Battery Inc in Detroit and Metro Detroit. We confirm the battery within 24 hours before you pay.",
+      "Request a car battery with mobile installation from GA5 Tire and Battery Inc in The Box around Inkster. We confirm the battery within 24 hours before you pay.",
     path: "/shop/batteries",
     keywords: [
       ...defaultKeywords,
@@ -83,7 +83,7 @@ export const pageSeo = {
   services: {
     title: "Services",
     description:
-      "Mobile tire change, flat repair, battery testing and replacement, jump starts, fuel delivery, lockouts, and mounting in Detroit and Metro Detroit.",
+      "Mobile tire change, flat repair, battery testing and replacement, jump starts, fuel delivery, lockouts, and mounting in The Box around Inkster.",
     path: "/services",
     keywords: [
       ...defaultKeywords,
@@ -95,7 +95,7 @@ export const pageSeo = {
   pricing: {
     title: "Pricing",
     description:
-      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc in Detroit and Metro Detroit. $25 mobile service fee plus clear starting rates.",
+      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc in The Box around Inkster. $25 mobile service fee plus clear starting rates.",
     path: "/pricing",
     keywords: [
       ...defaultKeywords,
@@ -106,7 +106,7 @@ export const pageSeo = {
   request: {
     title: "Request Service",
     description:
-      "Request mobile tire or battery service from GA5 Tire and Battery Inc. We come to you across Detroit and Metro Detroit — confirm by phone or text.",
+      "Request mobile tire or battery service from GA5 Tire and Battery Inc. We come to you in The Box around Inkster — confirm by phone or text.",
     path: "/request",
     keywords: [
       ...defaultKeywords,
@@ -117,13 +117,13 @@ export const pageSeo = {
   contact: {
     title: "Service Area & Contact",
     description:
-      "GA5 Tire and Battery Inc serves The Box: I-275 on the west, I-94 on the south, M-39 on the east, north through Garden City and Dearborn Heights. Call (248) 429-7615 — typically within 45 minutes from Inkster.",
+      "GA5 Tire and Battery Inc serves The Box: I-275 on the west, I-94 on the south, M-39 on the east, I-96 on the north. Call (248) 429-7615 — typically within 45 minutes from Inkster.",
     path: "/contact",
     keywords: [
       ...defaultKeywords,
       "mobile tire service near me Detroit",
       "Inkster roadside assistance",
-      "Metro Detroit tire service area",
+      "The Box tire service area Inkster",
     ],
   },
 } as const;

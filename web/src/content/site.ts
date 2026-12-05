@@ -2,27 +2,27 @@ export const site = {
   name: "GA5 Tire and Battery Inc",
   shortName: "GA5",
   tagline:
-    "Shop tires and batteries. We install them where you are — plus roadside help across Detroit.",
+    "Shop tires and batteries. We install them where you are — plus roadside help in The Box around Inkster.",
   description:
-    "GA5 Tire and Battery Inc sells tires and batteries with mobile installation across Detroit and Metro Detroit. Order a tire or battery, we confirm it within 24 hours, then we come to you. Flat tires, jump starts, fuel delivery, and lockouts stay available.",
-  locationLabel: "Detroit & Metro Detroit",
+    "GA5 Tire and Battery Inc sells tires and batteries with mobile installation in The Box around Inkster. Order a tire or battery, we confirm it within 24 hours, then we come to you. Flat tires, jump starts, fuel delivery, and lockouts stay available.",
+  locationLabel: "Inkster & The Box",
   baseCity: "Inkster",
   baseZip: "48141",
   serviceArea:
-    "The Box: I-275 on the west, I-94 on the south, M-39 on the east, north through Garden City and Dearborn Heights",
+    "The Box: I-275 on the west, I-94 on the south, M-39 on the east, I-96 on the north",
+  serviceAreaNote:
+    "Outside The Box is still available. An additional travel fee may apply.",
+  /** Cities inside The Box radius from granddad’s map, plus edge communities on the flyer list. */
   serviceAreaCities: [
-    "Inkster",
-    "Dearborn",
-    "Dearborn Heights",
     "Westland",
     "Garden City",
+    "Inkster",
     "Wayne",
-    "Romulus",
-    "Taylor",
-    "Allen Park",
-    "Melvindale",
-    "Lincoln Park",
-    "West Detroit",
+    "Livonia",
+    "Dearborn Heights",
+    "Redford Twp",
+    "Canton (east side)",
+    "Detroit (west side)",
   ] as const,
   responseNote: "Typically within 45 minutes from Inkster (48141)",
   url: "https://www.ga5tireandbattery.com",
@@ -43,7 +43,7 @@ export const site = {
     city: "Inkster",
     state: "MI",
     postalCode: "48141",
-    full: "Inkster, MI 48141 — Mobile service across Metro Detroit",
+    full: "Inkster, MI 48141 — Mobile service in The Box",
     mapsHref:
       "https://maps.google.com/?q=Inkster,+MI+48141",
   },
@@ -55,7 +55,7 @@ export const site = {
     { days: "Mon – Sat", time: "Same-day service in most areas" },
     { days: "Sunday", time: "Call for availability" },
   ],
-  hoursSummary: "Same-day mobile service in most Detroit-area locations",
+  hoursSummary: "Same-day mobile service in most of The Box",
   mobileServiceFee: "$25",
   nav: [
     { label: "Home", href: "/" },

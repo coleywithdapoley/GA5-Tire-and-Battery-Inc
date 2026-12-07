@@ -9,7 +9,7 @@ import {
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { FormField, inputClassName } from "@/components/ui/FormField";
-import { PayPalButton } from "@/components/ui/PayPalButton";
+import { StripePayButton } from "@/components/ui/StripePayButton";
 import { formsAreLive } from "@/lib/integrations";
 import { isTireRelatedService } from "@/lib/requestLinks";
 import { submitLeadForm } from "@/lib/submitForm";
@@ -237,7 +237,7 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
               <p className="mb-2 text-xs text-muted">
                 Only if GA5 asked you to pay a deposit or invoice:
               </p>
-              <PayPalButton className="w-full" />
+              <StripePayButton className="w-full" />
             </div>
           </div>
         </div>

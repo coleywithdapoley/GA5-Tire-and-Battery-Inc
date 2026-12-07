@@ -4,7 +4,7 @@ export const site = {
   tagline:
     "Shop tires and batteries. We install them where you are — plus roadside help in The Box around Inkster.",
   description:
-    "GA5 Tire and Battery Inc sells tires and batteries with mobile installation in The Box around Inkster. Order a tire or battery, we confirm it within 24 hours, then we come to you. Flat tires, jump starts, fuel delivery, and lockouts stay available.",
+    "GA5 Tire and Battery Inc sells tires and batteries with mobile installation in The Box around Inkster. Order a tire or battery — we do not charge your credit card until your product ships — then we come to you. Flat tires, jump starts, fuel delivery, and lockouts stay available.",
   locationLabel: "Inkster & The Box",
   baseCity: "Inkster",
   baseZip: "48141",
@@ -31,12 +31,7 @@ export const site = {
   smsHref: "sms:+12484297615",
   email: "service@ga5tireandbattery.com",
   emailHref: "mailto:service@ga5tireandbattery.com",
-  /**
-   * Fallback PayPal link when NEXT_PUBLIC_PAYPAL_URL is not set.
-   * Replace with the business PayPal.me or hosted button URL in Vercel env for production.
-   */
-  paypalHref: "https://www.paypal.com/paypalme",
-  paypalNote:
+  stripeNote:
     "For deposits or invoices as directed by GA5. Call us if you are unsure what to pay.",
   address: {
     street: "Inkster, MI",
@@ -65,6 +60,7 @@ export const site = {
     { label: "Pricing", href: "/pricing" },
     { label: "Request", href: "/request" },
     { label: "Service Area", href: "/contact" },
+    { label: "Partners", href: "/partners" },
   ],
   mainRoutes: [
     "/",
@@ -74,6 +70,7 @@ export const site = {
     "/pricing",
     "/request",
     "/contact",
+    "/partners",
   ] as const,
   ctas: {
     shopTires: "Shop Tires",
@@ -87,7 +84,7 @@ export const site = {
     submitRequest: "Submit Request",
     submitOrder: "Submit order request",
     sendMessage: "Send Message",
-    payWithPaypal: "Pay with PayPal",
+    payWithStripe: "Pay with card",
     contactUs: "Contact Us",
     fullRequestForm: "Full Request Form",
   },
@@ -104,9 +101,9 @@ export const site = {
     messageSuccessLive:
       "Thank you. Your message was sent. We will follow up as soon as we can.",
     orderSuccessDemo:
-      "Thank you. Your order request was recorded on this device (demo). Please call us so we can confirm. We do not charge until we confirm we can get the part.",
+      "Thank you. Your order request was recorded on this device (demo). Please call us so we can confirm. We do not charge your credit card until your product ships.",
     orderSuccessLive:
-      "Thank you. Your order request was sent. We will reply within 24 hours. We do not charge until we confirm we can get the part.",
+      "Thank you. Your order request was sent. We will reply within 24 hours. We do not charge your credit card until your product ships.",
   },
 } as const;
 
@@ -179,18 +176,19 @@ export const homeHowItWorks = [
     step: "2",
     title: "We confirm",
     description:
-      "For tires and batteries we check our wholesaler within about 24 hours, then confirm your install time.",
+      "For tires and batteries we confirm fitment and availability within about 24 hours, then set your install time.",
   },
   {
     step: "3",
-    title: "You pay after",
+    title: "You pay when it ships",
     description:
-      "We do not charge for a tire or battery until the part is confirmed. Roadside jobs are confirmed before we roll.",
+      "We do not charge your credit card until your product ships. Roadside jobs are confirmed before we roll.",
   },
   {
     step: "4",
     title: "We come to you",
-    description: "The truck meets you at home, work, or roadside.",
+    description:
+      "The truck meets you at home, work, or roadside. Installation is free in The Box when you buy with GA5.",
   },
 ] as const;
 

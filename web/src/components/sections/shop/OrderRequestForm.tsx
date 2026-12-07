@@ -15,7 +15,7 @@ import { preferredTimeOptions } from "@/content/request";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { FormField, inputClassName } from "@/components/ui/FormField";
-import { PayPalButton } from "@/components/ui/PayPalButton";
+import { StripePayButton } from "@/components/ui/StripePayButton";
 import { formsAreLive } from "@/lib/integrations";
 import { submitLeadForm } from "@/lib/submitForm";
 import { cn } from "@/lib/cn";
@@ -224,7 +224,7 @@ export function OrderRequestForm({ kind }: OrderRequestFormProps) {
         </h2>
         <ol className="mt-4 space-y-2 text-sm text-muted">
           <li>1. Tell us the vehicle, size, and whether you want installation.</li>
-          <li>2. We check our wholesaler and reply within 24 hours.</li>
+          <li>2. We confirm availability and reply within 24 hours.</li>
           <li>3. You pay only after we confirm the part. Then we schedule the visit.</li>
         </ol>
         <p className="mt-4 text-xs text-muted">
@@ -246,7 +246,7 @@ export function OrderRequestForm({ kind }: OrderRequestFormProps) {
               : site.forms.orderSuccessDemo}
           </p>
           <p className="mt-3 text-sm font-medium text-primary">
-            We do not charge until we confirm we can get the part.
+            We do not charge your credit card until your product ships.
           </p>
           <div className="mt-5 flex flex-col gap-3">
             <a
@@ -264,9 +264,9 @@ export function OrderRequestForm({ kind }: OrderRequestFormProps) {
             <div className="border-t border-primary/10 pt-4">
               <p className="mb-2 text-xs leading-relaxed text-muted">
                 Do not pay yet unless GA5 already asked you to. After we confirm
-                the part, we will text or email a PayPal link.
+                the part, we will text or email a card payment link.
               </p>
-              <PayPalButton className="w-full" note={false} />
+              <StripePayButton className="w-full" note={false} />
             </div>
           </div>
         </div>
@@ -614,8 +614,8 @@ export function OrderRequestForm({ kind }: OrderRequestFormProps) {
           </FormField>
 
           <p className="text-sm text-muted">
-            Submitting does not reserve the part or the time. We confirm both
-            before you pay.
+            Submitting does not reserve the part or the time. We confirm both,
+            and we do not charge your credit card until your product ships.
           </p>
 
           {submitError ? (

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterSignup } from "@/components/sections/NewsletterSignup";
 import { site } from "@/content/site";
 
 export function SiteFooter() {
@@ -14,6 +15,9 @@ export function SiteFooter() {
               {site.tagline}
             </p>
             <p className="mt-3 text-sm text-muted">{site.serviceArea}</p>
+            <div className="mt-6 max-w-md">
+              <NewsletterSignup />
+            </div>
           </div>
 
           <div>

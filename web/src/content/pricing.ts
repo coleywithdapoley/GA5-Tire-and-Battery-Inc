@@ -2,87 +2,118 @@ import { site } from "@/content/site";
 
 /**
  * Published starting rates (from GA5 mockups / client brief).
- * Mobile service fee is added to the service price unless noted otherwise.
+ * Mobile / call-out fee is added when we come to your location unless a promo says otherwise.
  * Update amounts here when the business confirms changes.
  */
 export const pricingCopy = {
   eyebrow: "Pricing",
-  title: "Affordable. Transparent. No surprises.",
+  title: "Affordable. Transparent. No Surprises.",
   subtitle:
-    "Clear mobile pricing for The Box around Inkster. A mobile service fee covers the truck coming to you — then you pay for the job you need. Tire and battery part prices are starting prices and are confirmed before payment.",
-  feeLabel: "Mobile service fee",
+    "Clear mobile pricing for The Box around Inkster. Buy tires or batteries with us in The Box and installation is free. Outside The Box, ask about travel incentives. We do not charge your credit card until your product ships.",
+  feeLabel: "Road Service Charge / Call-Out Fee",
   feeAmount: site.mobileServiceFee,
   feeNote:
-    "Added to most services when we come to your location. Confirmed when we call you back.",
+    "Added when we come to you in The Box for roadside or call-out jobs. Confirmed when we call you back.",
+  boxPromoTitle: "Free Installation In The Box",
+  boxPromoBody:
+    "Purchase tires or batteries with GA5 for service inside The Box and installation is free. Outside The Box is still available — a travel fee may apply, and we can quote incentives when you call.",
   disclaimer:
-    "Prices shown are starting rates for common jobs. Tire and battery part prices are confirmed after we check availability — we do not charge until then. Labor below stays separate. Pay online with PayPal only when GA5 asks for a deposit or invoice payment.",
+    "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Labor below stays separate unless a promo applies. Pay online with card only when GA5 asks for a deposit or invoice payment.",
   partsNote:
-    "Tire and battery prices on the shop pages are starting prices. We confirm the part with our wholesaler before you pay. Labor below is separate.",
+    "Tire and battery prices on the shop pages are starting prices. We do not charge your credit card until your product ships. Labor below is separate unless Free Installation In The Box applies.",
+  mountTitle: "Mount · Balance · Install",
+  mountIntro:
+    "Labor by vehicle class. Free when you buy tires or batteries with GA5 for service inside The Box. Otherwise these rates apply, plus the Road Service Charge when we come to you.",
 } as const;
 
+/** Common roadside / service prices — Title Case per client request. */
 export const pricingItems = [
   {
     id: "flat-repair",
-    name: "Flat tire repair",
+    name: "Flat Tire Repair",
     price: "$25",
-    note: "When the tire can be safely repaired",
+    note: "When The Tire Can Be Safely Repaired",
     icon: "repair",
     requestServiceId: "tire-repair",
   },
   {
     id: "tire-change",
-    name: "Tire change",
+    name: "Tire Change",
     price: "$35",
-    note: "Spare swap or on-site change",
+    note: "Spare Swap Or On-Site Change",
     icon: "tire",
     requestServiceId: "tire-change",
   },
   {
     id: "jump-start",
-    name: "Jump start",
+    name: "Jump Start",
     price: "$35",
-    note: "Get your vehicle started again",
+    note: "Get Your Vehicle Started Again",
     icon: "jump",
     requestServiceId: "jump-starts",
   },
   {
     id: "battery-test",
-    name: "Battery testing",
+    name: "Battery Testing",
     price: "$35",
-    note: "Health check before you replace",
+    note: "Health Check Before You Replace",
     icon: "test",
     requestServiceId: "batteries",
   },
   {
     id: "battery-replace",
-    name: "Battery replacement",
+    name: "Battery Replacement",
     price: "$49+",
-    note: "Labor starting price — battery cost separate",
+    note: "Labor Starting Price — Battery Cost Separate",
     icon: "battery",
     requestServiceId: "batteries",
   },
   {
     id: "fuel",
-    name: "Fuel delivery",
+    name: "Fuel Delivery",
     price: "$45",
-    note: "Enough fuel to reach a station",
+    note: "Enough Fuel To Reach A Station",
     icon: "fuel",
     requestServiceId: "fuel-delivery",
   },
   {
     id: "lockout",
-    name: "Lockout service",
+    name: "Lockout Service",
     price: "$45",
-    note: "Unlock when keys are locked inside",
+    note: "Unlock When Keys Are Locked Inside",
     icon: "lockout",
     requestServiceId: "lockouts",
   },
+] as const;
+
+/** Mount / balance / install by vehicle class (client schedule). */
+export const mountBalanceTiers = [
   {
-    id: "mount-balance",
-    name: "Mounting & balancing",
-    price: "Call",
-    note: "Quoted for your tire size and job",
-    icon: "mount",
-    requestServiceId: "mount-balance",
+    id: "class-a",
+    classLabel: "Class A",
+    name: "Compacts",
+    example: "Honda Civic And Similar",
+    price: "$18",
+  },
+  {
+    id: "class-b",
+    classLabel: "Class B",
+    name: "Sedans And Larger Two-Door Vehicles",
+    example: "Camry, Accord, Coupes",
+    price: "$20",
+  },
+  {
+    id: "class-c",
+    classLabel: "Class C",
+    name: "Smaller SUVs",
+    example: "Equinox LT And Similar",
+    price: "$22",
+  },
+  {
+    id: "class-d",
+    classLabel: "Class D",
+    name: "Larger SUVs And Trucks",
+    example: "Tahoe, Escalade, Navigator",
+    price: "$25",
   },
 ] as const;

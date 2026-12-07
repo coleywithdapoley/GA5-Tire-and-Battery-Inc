@@ -1,24 +1,18 @@
 import { PricingFeeBanner } from "@/components/sections/pricing/PricingFeeBanner";
 import { PricingHero } from "@/components/sections/pricing/PricingHero";
 import { PricingList } from "@/components/sections/pricing/PricingList";
-import { PayPalButton } from "@/components/ui/PayPalButton";
+import { StripePayButton } from "@/components/ui/StripePayButton";
 import { pricingCopy } from "@/content/pricing";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, pageSeo } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Pricing",
-  description:
-    "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc in The Box around Inkster. $25 mobile service fee plus clear starting rates.",
-  path: "/pricing",
-  keywords: [
-    "mobile tire service cost Detroit",
-    "roadside assistance prices Metro Detroit",
-    "jump start price Detroit",
-    "GA5 Tire and Battery pricing",
-  ],
+  title: pageSeo.pricing.title,
+  description: pageSeo.pricing.description,
+  path: pageSeo.pricing.path,
+  keywords: [...pageSeo.pricing.keywords],
 });
 
 export default function PricingPage() {
@@ -51,9 +45,9 @@ export default function PricingPage() {
         <div className="mx-auto mt-10 max-w-md border-t border-primary/10 pt-8 text-center">
           <h3 className="text-sm font-bold text-primary">Pay online</h3>
           <p className="mt-2 text-xs text-muted sm:text-sm">
-            Only use PayPal when GA5 asks for a deposit or invoice.
+            Only pay by card when GA5 asks for a deposit or invoice.
           </p>
-          <PayPalButton className="mt-4 w-full items-center" />
+          <StripePayButton className="mt-4 w-full items-center" />
         </div>
         <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-muted sm:text-sm">
           {pricingCopy.disclaimer}

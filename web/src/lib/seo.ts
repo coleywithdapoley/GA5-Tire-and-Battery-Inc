@@ -54,13 +54,13 @@ export function createPageMetadata({
 export const pageSeo = {
   home: {
     description:
-      "Shop tires and batteries from GA5 Tire and Battery Inc in The Box around Inkster. We confirm the part within 24 hours, then install it where you are. Roadside help still available. Call (248) 429-7615.",
+      "Shop tires and batteries from GA5 Tire and Battery Inc in The Box around Inkster. Free installation in The Box when you buy with us. We do not charge your credit card until your product ships. Call (248) 429-7615.",
     path: "/",
   },
   shopTires: {
     title: "Shop Tires",
     description:
-      "Request tires with mobile installation from GA5 Tire and Battery Inc. Enter your vehicle and tire size. We confirm availability within 24 hours before you pay.",
+      "Request tires with mobile installation from GA5 Tire and Battery Inc. Enter your vehicle and tire size. We do not charge your credit card until your product ships.",
     path: "/shop/tires",
     keywords: [
       ...defaultKeywords,
@@ -72,7 +72,7 @@ export const pageSeo = {
   shopBatteries: {
     title: "Shop Batteries",
     description:
-      "Request a car battery with mobile installation from GA5 Tire and Battery Inc in The Box around Inkster. We confirm the battery within 24 hours before you pay.",
+      "Request a car battery with mobile installation from GA5 Tire and Battery Inc in The Box around Inkster. We do not charge your credit card until your product ships.",
     path: "/shop/batteries",
     keywords: [
       ...defaultKeywords,
@@ -95,7 +95,7 @@ export const pageSeo = {
   pricing: {
     title: "Pricing",
     description:
-      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc in The Box around Inkster. $25 mobile service fee plus clear starting rates.",
+      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc. Free installation in The Box, $25 road service charge, and Mount Balance Install by vehicle class.",
     path: "/pricing",
     keywords: [
       ...defaultKeywords,
@@ -124,6 +124,17 @@ export const pageSeo = {
       "mobile tire service near me Detroit",
       "Inkster roadside assistance",
       "The Box tire service area Inkster",
+    ],
+  },
+  partners: {
+    title: "Installer Partners",
+    description:
+      "Apply to become a GA5 Tire and Battery Inc installer partner. Short application for mobile install partners in and around The Box.",
+    path: "/partners",
+    keywords: [
+      ...defaultKeywords,
+      "tire installer partner Detroit",
+      "mobile tire installer application",
     ],
   },
 } as const;

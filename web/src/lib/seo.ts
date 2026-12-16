@@ -126,6 +126,18 @@ export const pageSeo = {
       "The Box tire service area Inkster",
     ],
   },
+  faq: {
+    title: "FAQ",
+    description:
+      "Answers on GA5 mobile service in The Box, free installation when you buy from us, the $25 call-out, warranties, and when we charge your card.",
+    path: "/faq",
+    keywords: [
+      ...defaultKeywords,
+      "GA5 tire FAQ",
+      "mobile tire installation cost The Box",
+      "GA5 battery warranty",
+    ],
+  },
   partners: {
     title: "Installer Partners",
     description:

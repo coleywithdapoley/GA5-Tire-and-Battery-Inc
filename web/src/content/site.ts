@@ -24,6 +24,8 @@ export const site = {
     "Canton (east side)",
     "Detroit (west side)",
   ] as const,
+  serviceAreaCitiesPlain:
+    "Westland, Garden City, Inkster, Wayne, Livonia, Dearborn Heights, Redford Twp, Canton (east side), and Detroit (west side)",
   responseNote: "Typically within 45 minutes from Inkster (48141)",
   url: "https://www.ga5tireandbattery.com",
   phone: "(248) 429-7615",
@@ -71,6 +73,7 @@ export const site = {
     "/request",
     "/contact",
     "/partners",
+    "/faq",
   ] as const,
   ctas: {
     shopTires: "Shop Tires",

@@ -1,4 +1,5 @@
 import { pricingCopy } from "@/content/pricing";
+import { site } from "@/content/site";
 import { Section } from "@/components/ui/Section";
 
 export function PricingFeeBanner() {
@@ -13,6 +14,9 @@ export function PricingFeeBanner() {
         </p>
         <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-muted sm:mt-3 sm:text-base">
           {pricingCopy.boxPromoBody}
+        </p>
+        <p className="mx-auto mt-3 max-w-xl text-xs font-semibold leading-relaxed text-primary sm:text-sm">
+          Inside The Box: {site.serviceAreaCitiesPlain}.
         </p>
       </div>
       <div className="rounded-xl bg-accent px-4 py-5 text-center text-white shadow-md sm:px-10 sm:py-8">

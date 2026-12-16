@@ -36,6 +36,13 @@ export function HomeHowItWorks() {
         ))}
       </ol>
 
+      <FadeIn delay={0.1}>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-primary sm:mt-8 sm:text-base">
+          Free installation in The Box when you buy tires or batteries from GA5.
+          The Box includes {site.serviceAreaCitiesPlain}.
+        </p>
+      </FadeIn>
+
       <FadeIn delay={0.12}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <Button href="/shop/tires">{site.ctas.shopTires}</Button>

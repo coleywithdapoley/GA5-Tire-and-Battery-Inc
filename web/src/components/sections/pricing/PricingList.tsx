@@ -16,8 +16,9 @@ export function PricingList() {
           Common Service Prices
         </h2>
         <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
-          Plus The Road Service Charge When We Come To You. Tap A Row To Request
-          That Service.
+          The price on the right is what it costs for us to come out. The{" "}
+          {pricingCopy.feeAmount} road service charge is already included. Tap a
+          row to request that service.
         </p>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-primary">
           {pricingCopy.partsNote}{" "}
@@ -49,10 +50,13 @@ export function PricingList() {
                     {item.name}
                   </p>
                   <p className="mt-0.5 text-xs text-muted sm:text-sm">{item.note}</p>
+                  <p className="mt-1 text-xs leading-snug text-primary/80 sm:text-sm">
+                    {item.priceDetail}
+                  </p>
                 </div>
                 <div className="shrink-0 text-right">
                   <p className="font-display text-base font-extrabold text-accent sm:text-lg">
-                    {item.price}
+                    {item.comeOut}
                   </p>
                   <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-primary/60">
                     Request →
@@ -92,9 +96,10 @@ export function PricingList() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-muted">
-          Plus The {pricingCopy.feeAmount} Road Service Charge / Call-Out Fee When
-          We Come To You In The Box.
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-primary">
+          These are per-tire labor prices. They do not include the{" "}
+          {pricingCopy.feeAmount} road service charge. Add that charge once per
+          visit when Free Installation In The Box does not apply.
         </p>
         <p className="mt-3">
           <Link

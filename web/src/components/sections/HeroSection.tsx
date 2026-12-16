@@ -38,6 +38,9 @@ export function HeroSection() {
               />
               {site.locationLabel}
             </p>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-primary/80">
+              The Box includes {site.serviceAreaCitiesPlain}.
+            </p>
           </StaggerItem>
 
           <StaggerItem>

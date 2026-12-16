@@ -35,6 +35,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/faq" className="text-primary/85 hover:text-accent">
+                  FAQ
+                </Link>
+              </li>
             </ul>
           </div>
 

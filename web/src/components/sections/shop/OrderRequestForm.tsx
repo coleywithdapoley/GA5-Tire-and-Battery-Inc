@@ -264,7 +264,7 @@ export function OrderRequestForm({ kind }: OrderRequestFormProps) {
             <div className="border-t border-primary/10 pt-4">
               <p className="mb-2 text-xs leading-relaxed text-muted">
                 Do not pay yet unless GA5 already asked you to. After we confirm
-                the part, we will text or email a card payment link.
+                the part, we will text or email a Stripe payment link.
               </p>
               <StripePayButton className="w-full" note={false} />
             </div>

@@ -18,7 +18,7 @@ export const pricingCopy = {
   boxPromoBody:
     "Purchase tires or batteries with GA5 for service inside The Box and installation is free. Outside The Box is still available — a travel fee may apply, and we can quote incentives when you call.",
   disclaimer:
-    "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Labor below stays separate unless a promo applies. Pay online with card only when GA5 asks for a deposit or invoice payment.",
+    "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Labor below stays separate unless a promo applies. Pay with Stripe only when GA5 asks for a deposit or invoice payment.",
   partsNote:
     "Tire and battery prices on the shop pages are starting prices. We do not charge your credit card until your product ships. Labor below is separate unless Free Installation In The Box applies.",
   mountTitle: "Mount · Balance · Install",

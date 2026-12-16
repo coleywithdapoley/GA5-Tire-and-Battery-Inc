@@ -45,7 +45,7 @@ export default function PricingPage() {
         <div className="mx-auto mt-10 max-w-md border-t border-primary/10 pt-8 text-center">
           <h3 className="text-sm font-bold text-primary">Pay online</h3>
           <p className="mt-2 text-xs text-muted sm:text-sm">
-            Only pay by card when GA5 asks for a deposit or invoice.
+            Only pay with Stripe when GA5 asks for a deposit or invoice.
           </p>
           <StripePayButton className="mt-4 w-full items-center" />
         </div>

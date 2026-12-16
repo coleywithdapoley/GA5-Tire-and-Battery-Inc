@@ -87,7 +87,7 @@ export const site = {
     submitRequest: "Submit Request",
     submitOrder: "Submit order request",
     sendMessage: "Send Message",
-    payWithStripe: "Pay with card",
+    payWithStripe: "Pay with Stripe",
     contactUs: "Contact Us",
     fullRequestForm: "Full Request Form",
   },

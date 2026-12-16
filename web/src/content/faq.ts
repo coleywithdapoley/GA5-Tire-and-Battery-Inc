@@ -86,12 +86,12 @@ export const faqSections: readonly {
       {
         question: "What payment methods do you accept?",
         answer:
-          "Major credit and debit cards, through the card link GA5 sends for a deposit or invoice. We do not charge your card until your product ships. Roadside jobs are confirmed before we roll.",
+          "Major credit and debit cards through Stripe. GA5 sends a Stripe payment link for a deposit or invoice. We do not charge your card until your product ships. Roadside jobs are confirmed before we roll.",
       },
       {
         question: "When do you charge my card?",
         answer:
-          "On a tire or battery order, we do not charge your credit card until your product ships. On roadside help, we confirm the job with you before we come out. Pay by card only when GA5 asks for a deposit or invoice payment.",
+          "On a tire or battery order, we do not charge your credit card until your product ships. On roadside help, we confirm the job with you before we come out. Pay with Stripe only when GA5 asks for a deposit or invoice payment.",
       },
       {
         question: "How fast can you get to me?",

@@ -95,7 +95,7 @@ export const pageSeo = {
   pricing: {
     title: "Pricing",
     description:
-      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc. Free battery installation in The Box, tire install by vehicle class. Tire discounts and rebates are shown in the tire search.",
+      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc. Free battery installation in The Box, tire install by vehicle class. Manufacturer rebates are listed as separate offers on Deals.",
     path: "/pricing",
     keywords: [
       ...defaultKeywords,
@@ -129,7 +129,7 @@ export const pageSeo = {
   deals: {
     title: "Deals",
     description:
-      "Tire discounts and manufacturer rebates from GA5 Tire and Battery Inc are shown in the tire search. They are not listed as a separate coupon on this site.",
+      "Separate tire rebate offers from GA5 Tire and Battery Inc: $100 back by mail on select Dunlop tires through December 20, 2026, and up to $200 back on Continental SecureContact AW through January 31, 2027.",
     path: "/deals",
     keywords: [
       ...defaultKeywords,

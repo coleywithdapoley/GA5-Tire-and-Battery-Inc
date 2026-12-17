@@ -39,8 +39,8 @@ export function HomeHowItWorks() {
       <FadeIn delay={0.1}>
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-primary sm:mt-8 sm:text-base">
           Battery installation is free in The Box when you buy the battery from
-          GA5. Tire installation is $18 to $25 per tire. Tire discounts and
-          manufacturer rebates are shown in the tire search. The Box includes{" "}
+          GA5. Tire installation is $18 to $25 per tire. Manufacturer rebates
+          are listed as separate offers on Deals. The Box includes{" "}
           {site.serviceAreaCitiesPlain}.
         </p>
       </FadeIn>

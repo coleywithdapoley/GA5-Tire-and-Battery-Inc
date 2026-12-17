@@ -20,7 +20,7 @@ export const pricingCopy = {
   tireOffersEyebrow: "Tire search",
   tireOffersTitle: "Discounts and rebates",
   tireOffersBody:
-    "Current tire discounts and manufacturer rebates are shown on the matching tires in the search. They are not listed as a separate offer on this page.",
+    "Each manufacturer rebate is listed on its own on Deals. The tire search shows that same offer on the matching tire.",
   disclaimer:
     "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Tire installation is charged by vehicle class. Battery installation is free in The Box when you buy the battery from GA5. Pay with Stripe only when GA5 asks for a deposit or invoice payment.",
   partsNote:

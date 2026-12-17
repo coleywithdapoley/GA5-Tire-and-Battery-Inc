@@ -56,7 +56,7 @@ export const faqSections: readonly {
       {
         question: "Do you charge extra to install tires I bought somewhere else?",
         answer:
-          "Mount, balance, and install is the same rate whether you buy the tires from GA5 or bring your own: $18, $20, $22, or $25 per tire by vehicle class. Tire discounts and manufacturer rebates are shown in the tire search, not as a separate coupon on this site.",
+          "Mount, balance, and install is the same rate whether you buy the tires from GA5 or bring your own: $18, $20, $22, or $25 per tire by vehicle class. Manufacturer rebates are listed as separate offers on the Deals page, and the tire search shows the same offer on the matching tire.",
       },
       {
         question: "Do your used tires come with a warranty?",

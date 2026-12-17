@@ -24,10 +24,10 @@ export const availabilityNote =
 
 export const shopCopy = {
   tire: {
-    eyebrow: "Order request",
+    eyebrow: "Buy tires",
     title: "Shop tires",
     subtitle:
-      "Enter your vehicle and tire size. Add mobile installation and a preferred time. We reply within 24 hours. We do not charge your credit card until your product ships. This request form stays available even when tire search is added — use it if your size is not listed or you need a custom note.",
+      "Search by vehicle or tire size, choose a tire, and add it to the cart. Checkout is inside the tire search. Send a request only if your size is not listed.",
     sizeLabel: "Tire size",
     sizePlaceholder: "225/45R17",
     sizeHelper: "On the sidewall or the driver door sticker. This is the size we look up.",

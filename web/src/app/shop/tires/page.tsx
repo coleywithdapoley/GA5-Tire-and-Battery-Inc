@@ -29,10 +29,9 @@ export default function ShopTiresPage() {
             Find your tire size
           </h2>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-            Search tires by size below. Each manufacturer rebate is listed on
-            Deals, and the matching tire in this search shows that same offer.
-            Need help choosing, or can&apos;t find your size? Send a request and
-            we will confirm your tires and install time.
+            Search below, then choose Add To Cart on the tire you want. Use Cart
+            in the header to return to checkout. If your size is not listed,
+            send a request under the search.
           </p>
           <div className="mt-6">
             <TireSearchWidget />

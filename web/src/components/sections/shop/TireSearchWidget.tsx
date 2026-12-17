@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { tireWidgetContainerId, tireWidgetScriptUrl } from "@/content/tireweb";
+import { OPEN_CART_KEY, openTireCart } from "@/lib/tireCart";
 
 // If the Tireweb widget has not rendered after this long, show the fallback.
 const LOAD_TIMEOUT_MS = 15000;
@@ -19,9 +20,13 @@ export function TireSearchWidget() {
 
     // The widget injects its UI into the container; mark it loaded once it has content.
     const observer = new MutationObserver(() => {
-      if (el.childElementCount > 0) {
+        if (el.childElementCount > 0) {
         setLoaded(true);
         observer.disconnect();
+        if (sessionStorage.getItem(OPEN_CART_KEY) === "1") {
+          sessionStorage.removeItem(OPEN_CART_KEY);
+          window.setTimeout(() => openTireCart(), 300);
+        }
       }
     });
     observer.observe(el, { childList: true, subtree: true });
@@ -46,7 +51,7 @@ export function TireSearchWidget() {
         onError={() => setFailed(true)}
       />
 
-      <div className="rounded-xl border border-primary/10 bg-white p-4 shadow-md sm:p-6">
+      <div id="tire-search" className="scroll-mt-24 rounded-xl border border-primary/10 bg-white p-4 shadow-md sm:p-6">
         <div className="relative min-h-[32rem]">
           {showLoading ? (
             <p

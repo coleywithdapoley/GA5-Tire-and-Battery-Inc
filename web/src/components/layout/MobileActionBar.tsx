@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
+import { TireCartButton } from "@/components/layout/TireCartButton";
 import { Button } from "@/components/ui/Button";
 
 const localServicePaths = ["/services", "/pricing", "/request"];
@@ -33,9 +34,7 @@ export function MobileActionBar() {
             <Button href="/shop/tires" className="min-h-11 flex-1 text-sm">
               {site.ctas.shopTires}
             </Button>
-            <Button href="/contact" variant="secondary" className="min-h-11 flex-1 text-sm">
-              {site.ctas.contactUs}
-            </Button>
+            <TireCartButton fullWidth />
           </>
         )}
       </div>

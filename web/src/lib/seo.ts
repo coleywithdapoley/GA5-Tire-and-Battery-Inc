@@ -60,7 +60,7 @@ export const pageSeo = {
   shopTires: {
     title: "Shop Tires",
     description:
-      "Request tires with mobile installation from GA5 Tire and Battery Inc. Enter your vehicle and tire size. We do not charge your credit card until your product ships.",
+      "Buy tires from GA5 Tire and Battery Inc. Search by vehicle or size, add a tire to the cart, and check out in the tire search.",
     path: "/shop/tires",
     keywords: [
       ...defaultKeywords,

@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { NavLinks } from "@/components/layout/NavLinks";
+import { TireCartButton } from "@/components/layout/TireCartButton";
 
 export function SiteHeader() {
   return (
@@ -30,22 +31,22 @@ export function SiteHeader() {
 
         <NavLinks className="hidden items-center gap-3 text-[13px] xl:flex" />
 
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={site.phoneHref}
-            className="text-sm font-bold text-primary hover:text-accent"
+            className="hidden text-sm font-bold text-primary hover:text-accent xl:inline"
           >
             {site.phone}
           </a>
+          <TireCartButton className="min-h-10 px-3" />
           <Button
             href="/shop/tires"
-            className="min-h-10 px-4 text-xs uppercase tracking-wide"
+            className="hidden min-h-10 px-4 text-xs uppercase tracking-wide xl:inline-flex"
           >
             {site.ctas.shopTires}
           </Button>
+          <MobileNav />
         </div>
-
-        <MobileNav />
       </div>
     </header>
   );

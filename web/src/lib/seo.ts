@@ -54,7 +54,7 @@ export function createPageMetadata({
 export const pageSeo = {
   home: {
     description:
-      "Shop tires and batteries from GA5 Tire and Battery Inc in The Box around Inkster. Free installation in The Box when you buy with us. We do not charge your credit card until your product ships. Call (248) 429-7615.",
+      "Shop tires and batteries from GA5 Tire and Battery Inc in The Box around Inkster. Free battery installation in The Box when you buy the battery from us. Tire installation is $18 to $25 per tire. Call (248) 429-7615.",
     path: "/",
   },
   shopTires: {
@@ -95,7 +95,7 @@ export const pageSeo = {
   pricing: {
     title: "Pricing",
     description:
-      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc. Free installation in The Box, $25 road service charge, and Mount Balance Install by vehicle class.",
+      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc. Free battery installation in The Box, tire install by vehicle class, and a set-of-4 tire coupon.",
     path: "/pricing",
     keywords: [
       ...defaultKeywords,
@@ -129,7 +129,7 @@ export const pageSeo = {
   faq: {
     title: "FAQ",
     description:
-      "Answers on GA5 mobile service in The Box, free installation when you buy from us, the $25 call-out, warranties, and when we charge your card.",
+      "Answers on GA5 mobile service in The Box, free battery installation inside The Box, tire installation rates, the $25 call-out, and when we charge your card.",
     path: "/faq",
     keywords: [
       ...defaultKeywords,

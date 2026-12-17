@@ -19,6 +19,17 @@ export function PricingFeeBanner() {
           Inside The Box: {site.serviceAreaCitiesPlain}.
         </p>
       </div>
+      <div className="rounded-xl border border-primary/10 bg-white px-4 py-5 text-center shadow-sm sm:px-10 sm:py-8">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
+          {pricingCopy.tireCouponEyebrow}
+        </p>
+        <p className="mt-1 font-display text-2xl font-extrabold tracking-tight text-primary sm:mt-2 sm:text-4xl">
+          {pricingCopy.tireCouponTitle}
+        </p>
+        <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-muted sm:mt-3 sm:text-base">
+          {pricingCopy.tireCouponBody}
+        </p>
+      </div>
       <div className="rounded-xl bg-accent px-4 py-5 text-center text-white shadow-md sm:px-10 sm:py-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 sm:text-xs">
           {pricingCopy.feeLabel}

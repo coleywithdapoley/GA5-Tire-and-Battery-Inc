@@ -1,10 +1,9 @@
 import { site } from "@/content/site";
 
 /**
- * Published answers follow the live price rule:
- * installation is free in The Box when the customer buys the tire or battery from GA5.
- * The $18 / $20 / $22 / $25 schedule is the labor price when that promo does not apply.
- * Grandad's draft asked to charge those rates on every tire job. That change is not live.
+ * Free installation is only a battery bought from GA5 and installed inside The Box.
+ * Tire mount, balance, and install stays $18 / $20 / $22 / $25 per tire.
+ * A set of 4 tires is $50 off from $450 to $749, or $100 off at $750 or more.
  */
 export type FaqItem = {
   question: string;
@@ -15,7 +14,7 @@ export const faqCopy = {
   eyebrow: "FAQ",
   title: "Frequently Asked Questions",
   subtitle:
-    "Mobile tires, batteries, and roadside help inside The Box. Installation is free in The Box when you buy from GA5.",
+    "Mobile tires, batteries, and roadside help inside The Box. Battery installation is free in The Box when you buy the battery from GA5.",
 } as const;
 
 export const faqSections: readonly {
@@ -57,7 +56,7 @@ export const faqSections: readonly {
       {
         question: "Do you charge extra to install tires I bought somewhere else?",
         answer:
-          "Installation is free in The Box when you buy the tires from GA5. If you bring tires you bought somewhere else, you pay the published mount, balance, and install rate for your vehicle: $18, $20, $22, or $25 per tire, plus the $25 road service charge when we come to you.",
+          "Mount, balance, and install is the same rate whether you buy the tires from GA5 or bring your own: $18, $20, $22, or $25 per tire by vehicle class. A set of 4 tires priced from $450 to $749 is $50 off the tires. A set of 4 priced at $750 or more is $100 off the tires. Installation is still charged.",
       },
       {
         question: "Do your used tires come with a warranty?",
@@ -81,7 +80,7 @@ export const faqSections: readonly {
       {
         question: "How much does installation cost?",
         answer:
-          "Battery installation is free in The Box when you buy the battery from us. We bring the battery, install it, and take the old one. Tire installation is free in The Box when you buy the tires from us. If that promo does not apply, mount, balance, and install is $18 per tire on small compacts, $20 on sedans and mid-size two-door vehicles, $22 on smaller SUVs, and $25 on large SUVs, pickup trucks, and cargo vans. Roadside prices on the Pricing page already include the $25 road service charge.",
+          "Battery installation is free in The Box when you buy the battery from us. We bring the battery, install it, and take the old one. If you bought the battery somewhere else, or we install it outside The Box, the price is the $25 call-out, plus installation from $49, plus the battery. Tire mount, balance, and install is $18 per tire on small compacts, $20 on sedans and mid-size two-door vehicles, $22 on smaller SUVs, and $25 on large SUVs, pickup trucks, and cargo vans. Roadside prices on the Pricing page already include the $25 road service charge.",
       },
       {
         question: "What payment methods do you accept?",

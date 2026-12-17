@@ -191,7 +191,7 @@ export const homeHowItWorks = [
     step: "4",
     title: "We come to you",
     description:
-      "The truck meets you at home, work, or roadside. Installation is free in The Box when you buy with GA5.",
+      "The truck meets you at home, work, or roadside. Battery installation is free in The Box when you buy the battery from GA5. Tire installation is charged by vehicle class.",
   },
 ] as const;
 

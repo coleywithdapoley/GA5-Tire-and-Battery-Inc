@@ -97,9 +97,9 @@ export function PricingList() {
           ))}
         </ul>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-primary">
-          These are per-tire labor prices. They do not include the{" "}
-          {pricingCopy.feeAmount} road service charge. Add that charge once per
-          visit when Free Installation In The Box does not apply.
+          These per-tire rates are the installation charge, including tires you
+          buy from GA5. The {pricingCopy.feeAmount} call-out is not added on top
+          inside The Box.
         </p>
         <p className="mt-3">
           <Link

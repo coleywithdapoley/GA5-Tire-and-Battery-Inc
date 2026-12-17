@@ -9,21 +9,25 @@ export const pricingCopy = {
   eyebrow: "Pricing",
   title: "Affordable. Transparent. No Surprises.",
   subtitle:
-    "Clear mobile pricing for The Box around Inkster. Buy tires or batteries with us in The Box and installation is free. Outside The Box, ask about travel incentives. We do not charge your credit card until your product ships.",
+    "Clear mobile pricing for The Box around Inkster. Battery installation is free inside The Box when you buy the battery from GA5. Tire installation is $18 to $25 per tire. We do not charge your credit card until your product ships.",
   feeLabel: "Road Service Charge / Call-Out Fee",
   feeAmount: site.mobileServiceFee,
   feeNote:
-    "Included in every Common Service Price below. On mount and balance, it is added once per visit when Free Installation In The Box does not apply.",
-  boxPromoTitle: "Free Installation In The Box",
+    "Included in every Common Service Price below. For a battery bought somewhere else, or installed outside The Box, add this call-out once, plus installation and the battery.",
+  boxPromoTitle: "Free Battery Installation In The Box",
   boxPromoBody:
-    "Purchase tires or batteries with GA5 for service inside The Box and installation is free. Outside The Box is still available — a travel fee may apply, and we can quote incentives when you call.",
+    "Buy the battery from GA5 and we install it free inside The Box. A battery bought somewhere else, or installed outside The Box, is the $25 call-out, plus installation from $49, plus the battery.",
+  tireCouponEyebrow: "Tire Set Coupon",
+  tireCouponTitle: "$50 or $100 Off a Set of 4",
+  tireCouponBody:
+    "$50 off a set of 4 tires priced from $450 to $749. $100 off a set of 4 tires priced at $750 or more. Mount, balance, and install is still $18, $20, $22, or $25 per tire by vehicle class.",
   disclaimer:
-    "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Labor below stays separate unless a promo applies. Pay with Stripe only when GA5 asks for a deposit or invoice payment.",
+    "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Tire installation is charged by vehicle class. Battery installation is free in The Box when you buy the battery from GA5. Pay with Stripe only when GA5 asks for a deposit or invoice payment.",
   partsNote:
-    "Tire and battery prices on the shop pages are starting prices. We do not charge your credit card until your product ships. Labor below is separate unless Free Installation In The Box applies.",
+    "Tire and battery prices on the shop pages are starting prices. We do not charge your credit card until your product ships. Tire installation is $18 to $25 per tire. Battery installation is free in The Box when you buy the battery from GA5.",
   mountTitle: "Mount · Balance · Install",
   mountIntro:
-    "Labor by vehicle class. Free when you buy tires or batteries with GA5 for service inside The Box. Otherwise these rates apply, plus the Road Service Charge when we come to you.",
+    "Labor by vehicle class, per tire. These rates apply when we mount and balance, including tires you buy from GA5. The $25 call-out is not added on top of these rates inside The Box.",
 } as const;
 
 /** Common roadside / service prices — Title Case per client request. */

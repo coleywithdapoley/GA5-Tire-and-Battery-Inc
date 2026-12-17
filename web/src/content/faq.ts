@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 /**
  * Free installation is only a battery bought from GA5 and installed inside The Box.
  * Tire mount, balance, and install stays $18 / $20 / $22 / $25 per tire.
- * A set of 4 tires is $50 off from $450 to $749, or $100 off at $750 or more.
+ * Tire discounts and manufacturer rebates are shown in the tire search.
  */
 export type FaqItem = {
   question: string;
@@ -56,7 +56,7 @@ export const faqSections: readonly {
       {
         question: "Do you charge extra to install tires I bought somewhere else?",
         answer:
-          "Mount, balance, and install is the same rate whether you buy the tires from GA5 or bring your own: $18, $20, $22, or $25 per tire by vehicle class. A set of 4 tires priced from $450 to $749 is $50 off the tires. A set of 4 priced at $750 or more is $100 off the tires. Installation is still charged.",
+          "Mount, balance, and install is the same rate whether you buy the tires from GA5 or bring your own: $18, $20, $22, or $25 per tire by vehicle class. Tire discounts and manufacturer rebates are shown in the tire search, not as a separate coupon on this site.",
       },
       {
         question: "Do your used tires come with a warranty?",

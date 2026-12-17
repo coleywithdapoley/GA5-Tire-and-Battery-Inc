@@ -36,7 +36,7 @@ export const shopCopy = {
     productLegend: "Choose a tire",
     customProduct: "My size is not listed — request it",
     installLabel: "Add mobile installation (mount and balance)",
-    installNote: `Mount, balance, and install is $18 to $25 per tire by vehicle class, including tires you buy from GA5. A set of 4 priced from $450 to $749 is $50 off the tires. A set of 4 priced at $750 or more is $100 off. The ${site.mobileServiceFee} call-out is not added on top of tire installation inside The Box.`,
+    installNote: `Mount, balance, and install is $18 to $25 per tire by vehicle class, including tires you buy from GA5. Tire discounts and manufacturer rebates are shown in the tire search. The ${site.mobileServiceFee} call-out is not added on top of tire installation inside The Box.`,
     quantityLabel: "How many tires",
     subject: "GA5 tire order request",
     formType: "tire-order",

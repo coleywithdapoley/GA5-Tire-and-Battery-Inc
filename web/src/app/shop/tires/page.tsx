@@ -29,8 +29,10 @@ export default function ShopTiresPage() {
             Find your tire size
           </h2>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
-            Search tires by size below. Need help choosing, or can&apos;t find your
-            size? Send a request and we will confirm your tires and install time.
+            Search tires by size below. Discounts and manufacturer rebates show on
+            the matching tires in that search. Need help choosing, or can&apos;t
+            find your size? Send a request and we will confirm your tires and
+            install time.
           </p>
           <div className="mt-6">
             <TireSearchWidget />

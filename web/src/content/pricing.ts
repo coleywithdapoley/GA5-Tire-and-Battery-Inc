@@ -17,10 +17,10 @@ export const pricingCopy = {
   boxPromoTitle: "Free Battery Installation In The Box",
   boxPromoBody:
     "Buy the battery from GA5 and we install it free inside The Box. A battery bought somewhere else, or installed outside The Box, is the $25 call-out, plus installation from $49, plus the battery.",
-  tireCouponEyebrow: "Tire Set Coupon",
-  tireCouponTitle: "$50 or $100 Off a Set of 4",
-  tireCouponBody:
-    "$50 off a set of 4 tires priced from $450 to $749. $100 off a set of 4 tires priced at $750 or more. Mount, balance, and install is still $18, $20, $22, or $25 per tire by vehicle class.",
+  tireOffersEyebrow: "Tire search",
+  tireOffersTitle: "Discounts and rebates",
+  tireOffersBody:
+    "Current tire discounts and manufacturer rebates are shown on the matching tires in the search. They are not listed as a separate offer on this page.",
   disclaimer:
     "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Tire installation is charged by vehicle class. Battery installation is free in The Box when you buy the battery from GA5. Pay with Stripe only when GA5 asks for a deposit or invoice payment.",
   partsNote:

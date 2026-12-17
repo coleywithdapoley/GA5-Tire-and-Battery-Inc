@@ -95,7 +95,7 @@ export const pageSeo = {
   pricing: {
     title: "Pricing",
     description:
-      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc. Free battery installation in The Box, tire install by vehicle class, and a set-of-4 tire coupon.",
+      "Transparent mobile tire and battery pricing from GA5 Tire and Battery Inc. Free battery installation in The Box, tire install by vehicle class. Tire discounts and rebates are shown in the tire search.",
     path: "/pricing",
     keywords: [
       ...defaultKeywords,
@@ -129,11 +129,11 @@ export const pageSeo = {
   deals: {
     title: "Deals",
     description:
-      "GA5 tire set coupon: $50 off a set of 4 priced from $450 to $749, and $100 off a set of 4 priced at $750 or more. Installation is still charged by vehicle class.",
+      "Tire discounts and manufacturer rebates from GA5 Tire and Battery Inc are shown in the tire search. They are not listed as a separate coupon on this site.",
     path: "/deals",
     keywords: [
       ...defaultKeywords,
-      "GA5 tire coupon",
+      "tire discounts Detroit",
       "tire rebate Detroit",
     ],
   },

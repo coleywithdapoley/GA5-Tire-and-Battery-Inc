@@ -70,7 +70,11 @@ export function TireSearchWidget() {
                 <a href={site.phoneHref} className="font-semibold text-accent underline">
                   {site.phone}
                 </a>{" "}
-                or send a request below and we will confirm your tires.
+                or{" "}
+                <a href="/shop/tires#tire-request" className="font-semibold text-accent underline">
+                  send a request
+                </a>{" "}
+                and we will confirm your tires.
               </p>
             </div>
           ) : null}

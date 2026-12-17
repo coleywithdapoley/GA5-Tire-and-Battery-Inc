@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -33,10 +34,14 @@ export default function DealsPage() {
                 key={offer.id}
                 className="rounded-xl border-2 border-accent bg-white px-4 py-5 shadow-sm sm:px-6 sm:py-6"
               >
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-                  {offer.brand}
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-primary">
+                <Image
+                  src={offer.logo}
+                  alt={`${offer.brand} logo`}
+                  width={250}
+                  height={40}
+                  className="h-8 w-auto max-w-[11rem] object-contain object-left"
+                />
+                <h2 className="mt-4 font-display text-2xl font-extrabold uppercase tracking-tight text-primary">
                   {offer.title}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">

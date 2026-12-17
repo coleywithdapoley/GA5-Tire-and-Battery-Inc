@@ -14,6 +14,7 @@ export const tireOffers = [
   {
     id: "dunlop-100",
     brand: "Dunlop",
+    logo: "/images/brands/dunlop.png",
     title: "$100 back by mail",
     detail:
       "On four select Dunlop tires, including Blue Response A/S.",
@@ -22,6 +23,7 @@ export const tireOffers = [
   {
     id: "continental-200",
     brand: "Continental",
+    logo: "/images/brands/continental.png",
     title: "Up to $200 back",
     detail:
       "On four Continental SecureContact AW tires. $110 back, plus $90 more if you pay with a Continental Tire Credit Card.",

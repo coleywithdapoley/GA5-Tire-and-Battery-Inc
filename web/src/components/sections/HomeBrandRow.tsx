@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { stockedBrands } from "@/content/brands";
-import { Section } from "@/components/ui/Section";
-
 export function HomeBrandRow() {
   return (
-    <Section className="py-4 sm:py-6">
-      <div className="mx-auto max-w-5xl">
+    <section className="bg-white pb-6 pt-2 sm:pb-8">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
           Tire brands
         </p>
@@ -40,7 +39,8 @@ export function HomeBrandRow() {
             More brands
           </Link>
         </p>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

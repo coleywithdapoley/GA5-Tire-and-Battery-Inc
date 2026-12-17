@@ -15,10 +15,10 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <HomeTrustBar />
-      <HomeServicesStrip />
       <HomeBrandRow />
       <HomeTireSearch />
+      <HomeTrustBar />
+      <HomeServicesStrip />
       <HomeHowItWorks />
     </>
   );

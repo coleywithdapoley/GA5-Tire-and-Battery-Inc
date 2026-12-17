@@ -1,10 +1,9 @@
 import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
-import { Section } from "@/components/ui/Section";
-
 export function HomeTireSearch() {
   return (
-    <Section className="py-8 sm:py-12" muted>
-      <div className="mx-auto max-w-4xl">
+    <section className="bg-primary/[0.04] py-8 sm:py-10">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
           Tire search
         </p>
@@ -18,7 +17,8 @@ export function HomeTireSearch() {
         <div className="mt-6">
           <TireSearchWidget />
         </div>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

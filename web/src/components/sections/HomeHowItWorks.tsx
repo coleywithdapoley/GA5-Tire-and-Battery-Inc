@@ -9,10 +9,10 @@ export function HomeHowItWorks() {
     <Section muted className="py-10 sm:py-14">
       <FadeIn>
         <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-          How it works
+          How online ordering works
         </h2>
         <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
-          Order a tire or battery, or request roadside help. We come to you.
+          Find a product, then choose delivery or installation where GA5 covers you.
         </p>
       </FadeIn>
 
@@ -51,14 +51,14 @@ export function HomeHowItWorks() {
           <Button href="/shop/batteries" variant="secondary">
             {site.ctas.shopBatteries}
           </Button>
-          <Button href="/request" variant="secondary">
-            {site.ctas.roadsideHelp}
+          <Button href="/deals" variant="secondary">
+            View tire offers
           </Button>
           <Link
-            href="/pricing"
+            href="/faq"
             className="text-sm font-bold text-accent hover:underline sm:ml-2"
           >
-            See pricing first →
+            Common questions →
           </Link>
         </div>
       </FadeIn>

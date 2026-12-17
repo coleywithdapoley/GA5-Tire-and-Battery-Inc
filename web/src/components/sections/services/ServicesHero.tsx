@@ -6,8 +6,8 @@ export function ServicesHero() {
   return (
     <PageHero
       eyebrow="Our services"
-      title="Tap what you need — we come to you"
-      subtitle={`Roadside and mobile tire & battery help across ${site.locationLabel}. No shop wait.`}
+      title="Mobile installation in The Box"
+      subtitle={`The GA5 truck comes to you in ${site.locationLabel}: ${site.serviceAreaCitiesPlain}. Flat repair, jump starts, fuel, and lockouts stay on this page.`}
     >
       <Button href="/request">{site.ctas.requestService}</Button>
       <a

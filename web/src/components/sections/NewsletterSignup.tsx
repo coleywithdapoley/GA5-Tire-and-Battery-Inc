@@ -50,7 +50,7 @@ export function NewsletterSignup() {
   return (
     <form onSubmit={onSubmit} className="space-y-2" noValidate>
       <label htmlFor="newsletter-email" className="block text-sm font-medium text-primary">
-        Email for deals &amp; updates
+        Tire deals, battery offers, and seasonal promotions
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input

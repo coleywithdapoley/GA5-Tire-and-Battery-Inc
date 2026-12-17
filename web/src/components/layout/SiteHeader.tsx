@@ -20,15 +20,15 @@ export function SiteHeader() {
           />
           <span className="hidden min-w-0 flex-col sm:flex">
             <span className="font-display text-sm font-extrabold uppercase leading-tight tracking-wide text-primary">
-              Shop &amp; roadside
+              Tires &amp; batteries
             </span>
             <span className="truncate text-[11px] font-medium text-muted">
-              {site.locationLabel}
+              Shop online
             </span>
           </span>
         </Link>
 
-        <NavLinks className="hidden items-center gap-4 xl:flex" />
+        <NavLinks className="hidden items-center gap-3 text-[13px] xl:flex" />
 
         <div className="hidden items-center gap-3 xl:flex">
           <a

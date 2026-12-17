@@ -56,18 +56,18 @@ export const site = {
   mobileServiceFee: "$25",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Tires", href: "/shop/tires" },
-    { label: "Batteries", href: "/shop/batteries" },
-    { label: "Services", href: "/services" },
-    { label: "Pricing", href: "/pricing" },
-    { label: "Request", href: "/request" },
-    { label: "Service Area", href: "/contact" },
-    { label: "Partners", href: "/partners" },
+    { label: "Shop Tires", href: "/shop/tires" },
+    { label: "Shop Batteries", href: "/shop/batteries" },
+    { label: "Deals", href: "/deals" },
+    { label: "Mobile Installation", href: "/services" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Contact", href: "/contact" },
   ],
   mainRoutes: [
     "/",
     "/shop/tires",
     "/shop/batteries",
+    "/deals",
     "/services",
     "/pricing",
     "/request",
@@ -110,88 +110,28 @@ export const site = {
   },
 } as const;
 
-/** Homepage quick services — keep short and scannable */
-export const homeServiceIcons = [
-  {
-    id: "tires",
-    label: "Tires",
-    detail: "Order & install",
-    icon: "tire",
-    /** Prefills the request form */
-    requestServiceId: "tire-change",
-    image: "/images/service-tire-change-branded.jpg",
-    imageAlt: "On-site tire service",
-  },
-  {
-    id: "batteries",
-    label: "Batteries",
-    detail: "Order & install",
-    icon: "battery",
-    requestServiceId: "batteries",
-    image: "/images/service-batteries-branded.jpg",
-    imageAlt: "Mobile battery service",
-  },
-  {
-    id: "jumps",
-    label: "Jump Starts",
-    detail: "Get going",
-    icon: "jump",
-    requestServiceId: "jump-starts",
-    image: "/images/service-jump-start.jpg",
-    imageAlt: "Mobile jump start",
-  },
-  {
-    id: "fuel",
-    label: "Fuel Delivery",
-    detail: "Out of gas",
-    icon: "fuel",
-    requestServiceId: "fuel-delivery",
-    image: "/images/service-fuel-branded.jpg",
-    imageAlt: "Emergency fuel delivery",
-  },
-  {
-    id: "lockouts",
-    label: "Lockouts",
-    detail: "Locked out",
-    icon: "lockout",
-    requestServiceId: "lockouts",
-    image: "/images/service-lockout-branded.jpg",
-    imageAlt: "Vehicle lockout service",
-  },
-  {
-    id: "mount",
-    label: "Mount & Balance",
-    detail: "On-site",
-    icon: "mount",
-    requestServiceId: "mount-balance",
-    image: "/images/service-mount-balance-branded.jpg",
-    imageAlt: "Mobile mount and balance",
-  },
-] as const;
-
 export const homeHowItWorks = [
   {
     step: "1",
-    title: "Choose a path",
-    description: "Shop tires, shop batteries, or request roadside help.",
+    title: "Find your tires",
+    description: "Search by vehicle or tire size.",
   },
   {
     step: "2",
-    title: "We confirm",
-    description:
-      "For tires and batteries we confirm fitment and availability within about 24 hours, then set your install time.",
+    title: "Select products",
+    description: "Review fitment and price. We confirm availability within about 24 hours.",
   },
   {
     step: "3",
-    title: "You pay when it ships",
+    title: "Choose fulfillment",
     description:
-      "We do not charge your credit card until your product ships. Roadside jobs are confirmed before we roll.",
+      "Delivery where we can ship, or mobile installation in The Box. Tire installation is charged by vehicle class.",
   },
   {
     step: "4",
-    title: "We come to you",
+    title: "Complete the order",
     description:
-      "The truck meets you at home, work, or roadside. Battery installation is free in The Box when you buy the battery from GA5. Tire installation is charged by vehicle class.",
+      "We do not charge your credit card until your product ships. Battery installation is free in The Box when you buy the battery from GA5.",
   },
 ] as const;
 

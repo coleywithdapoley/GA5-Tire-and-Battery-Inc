@@ -1,5 +1,4 @@
 import { HeroSection } from "@/components/sections/HeroSection";
-import { HomeBrandStrip } from "@/components/sections/HomeBrandStrip";
 import { HomeHowItWorks } from "@/components/sections/HomeHowItWorks";
 import { HomeServicesStrip } from "@/components/sections/HomeServicesStrip";
 import { HomeTrustBar } from "@/components/sections/HomeTrustBar";
@@ -16,7 +15,6 @@ export default function HomePage() {
       <HeroSection />
       <HomeTrustBar />
       <HomeServicesStrip />
-      <HomeBrandStrip />
       <HomeHowItWorks />
     </>
   );

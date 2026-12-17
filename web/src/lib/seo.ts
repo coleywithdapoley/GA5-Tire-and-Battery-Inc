@@ -126,6 +126,17 @@ export const pageSeo = {
       "The Box tire service area Inkster",
     ],
   },
+  deals: {
+    title: "Deals",
+    description:
+      "GA5 tire set coupon: $50 off a set of 4 priced from $450 to $749, and $100 off a set of 4 priced at $750 or more. Installation is still charged by vehicle class.",
+    path: "/deals",
+    keywords: [
+      ...defaultKeywords,
+      "GA5 tire coupon",
+      "tire rebate Detroit",
+    ],
+  },
   faq: {
     title: "FAQ",
     description:

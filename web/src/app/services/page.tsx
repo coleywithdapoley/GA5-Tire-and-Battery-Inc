@@ -1,3 +1,4 @@
+import { HomeBrandStrip } from "@/components/sections/HomeBrandStrip";
 import { ServicesGrid } from "@/components/sections/services/ServicesGrid";
 import { ServicesHero } from "@/components/sections/services/ServicesHero";
 import { ServicesReassurance } from "@/components/sections/services/ServicesReassurance";
@@ -18,6 +19,7 @@ export default function ServicesPage() {
   return (
     <>
       <ServicesHero />
+      <HomeBrandStrip />
       <ServicesGrid services={mobileServices} />
       <ServicesReassurance />
       <Section className="pb-16 pt-0">

@@ -4,10 +4,14 @@ import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 
-/** Sticky actions on small screens — context changes on the request page */
+const localServicePaths = ["/services", "/pricing", "/request"];
+
+/** Shop actions on retail pages. Call and request only on local service pages. */
 export function MobileActionBar() {
   const pathname = usePathname();
-  const onRequest = pathname === "/request";
+  const localService = localServicePaths.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
 
   return (
     <div
@@ -15,25 +19,24 @@ export function MobileActionBar() {
       aria-label="Quick actions"
     >
       <div className="mx-auto flex max-w-6xl gap-2">
-        <Button
-          href={site.phoneHref}
-          className="min-h-11 flex-1 text-sm"
-          variant={onRequest ? "primary" : "secondary"}
-        >
-          {site.ctas.callNow}
-        </Button>
-        {onRequest ? (
-          <Button
-            href={site.smsHref}
-            variant="secondary"
-            className="min-h-11 flex-1 text-sm"
-          >
-            {site.ctas.textShop}
-          </Button>
+        {localService ? (
+          <>
+            <Button href={site.phoneHref} variant="secondary" className="min-h-11 flex-1 text-sm">
+              {site.ctas.callNow}
+            </Button>
+            <Button href="/request" className="min-h-11 flex-1 text-sm">
+              {site.ctas.requestService}
+            </Button>
+          </>
         ) : (
-          <Button href="/request" className="min-h-11 flex-1 text-sm">
-            {site.ctas.requestService}
-          </Button>
+          <>
+            <Button href="/shop/tires" className="min-h-11 flex-1 text-sm">
+              {site.ctas.shopTires}
+            </Button>
+            <Button href="/contact" variant="secondary" className="min-h-11 flex-1 text-sm">
+              {site.ctas.contactUs}
+            </Button>
+          </>
         )}
       </div>
     </div>

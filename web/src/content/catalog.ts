@@ -45,7 +45,7 @@ export const shopCopy = {
     eyebrow: "Order request",
     title: "Shop batteries",
     subtitle:
-      "Enter your vehicle and battery group if you know it. Add mobile installation and a preferred time. We reply within 24 hours. We do not charge your credit card until your product ships.",
+      "Request a battery by vehicle or group size. Installation coverage is separate: check your area before you count on a visit. We reply within 24 hours. We do not charge your credit card until your product ships.",
     sizeLabel: "Battery group",
     sizePlaceholder: "Group 35 or H6",
     sizeHelper:

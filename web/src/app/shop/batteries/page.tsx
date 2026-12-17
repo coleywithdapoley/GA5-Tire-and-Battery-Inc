@@ -1,4 +1,5 @@
 import { OrderRequestForm } from "@/components/sections/shop/OrderRequestForm";
+import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { shopCopy } from "@/content/catalog";
@@ -18,7 +19,11 @@ export default function ShopBatteriesPage() {
         eyebrow={shopCopy.battery.eyebrow}
         title={shopCopy.battery.title}
         subtitle={shopCopy.battery.subtitle}
-      />
+      >
+        <Button href="/contact" variant="secondary">
+          Check your area
+        </Button>
+      </PageHero>
       <Section className="pt-4 pb-16 sm:pt-6">
         <div className="mx-auto max-w-xl">
           <OrderRequestForm kind="battery" />

@@ -1,12 +1,23 @@
 import Link from "next/link";
+import { faqItems } from "@/content/faq";
 import { homeHowItWorks, site } from "@/content/site";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
+
+const homeQuestionTitles = [
+  "Where do you offer mobile service?",
+  "How fast can you get to me?",
+  "When do you charge my card?",
+] as const;
+
+const homeQuestions = homeQuestionTitles.flatMap((title) => {
+  const match = faqItems.find((item) => item.question === title);
+  return match ? [match] : [];
+});
 
 export function HomeHowItWorks() {
   return (
-    <Section muted className="py-10 sm:py-14">
+    <Section className="py-10 sm:py-14">
       <FadeIn>
         <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
           How online ordering works
@@ -46,21 +57,29 @@ export function HomeHowItWorks() {
       </FadeIn>
 
       <FadeIn delay={0.12}>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <Button href="/shop/tires">{site.ctas.shopTires}</Button>
-          <Button href="/shop/batteries" variant="secondary">
-            {site.ctas.shopBatteries}
-          </Button>
-          <Button href="/deals" variant="secondary">
-            View tire offers
-          </Button>
-          <Link
-            href="/faq"
-            className="text-sm font-bold text-accent hover:underline sm:ml-2"
-          >
-            Common questions →
-          </Link>
+        <div className="mt-8 divide-y divide-primary/10 overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm">
+          {homeQuestions.map((item) => (
+            <details key={item.question} className="group px-4 py-1 sm:px-6">
+              <summary className="cursor-pointer list-none py-3 text-sm font-bold text-primary marker:content-none sm:py-4 sm:text-base [&::-webkit-details-marker]:hidden">
+                <span className="flex items-start justify-between gap-4">
+                  {item.question}
+                  <span
+                    aria-hidden
+                    className="mt-0.5 shrink-0 text-accent transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </span>
+              </summary>
+              <p className="pb-4 text-sm leading-relaxed text-muted">{item.answer}</p>
+            </details>
+          ))}
         </div>
+        <p className="mt-4">
+          <Link href="/faq" className="text-sm font-bold text-accent hover:underline">
+            View all FAQs
+          </Link>
+        </p>
       </FadeIn>
     </Section>
   );

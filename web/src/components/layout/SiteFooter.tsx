@@ -8,7 +8,7 @@ const footerColumns = [
     links: [
       { label: "Shop Tires", href: "/shop/tires" },
       { label: "Shop Batteries", href: "/shop/batteries" },
-      { label: "Deals", href: "/deals" },
+      { label: "Deals & Rebates", href: "/deals" },
     ],
   },
   {
@@ -24,6 +24,7 @@ const footerColumns = [
       { label: "Mobile Installation", href: "/services" },
       { label: "The Box", href: "/contact" },
       { label: "Service Pricing", href: "/pricing" },
+      { label: "Roadside Assistance", href: "/services" },
       { label: "Request Service", href: "/request" },
     ],
   },

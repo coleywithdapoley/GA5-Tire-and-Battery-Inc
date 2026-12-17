@@ -136,10 +136,10 @@ export const homeHowItWorks = [
 ] as const;
 
 export const homeTrustPoints = [
-  "Professional & reliable",
-  "Fair pricing",
-  "Fully equipped mobile truck",
-  "Detroit rooted",
+  "Delivery where we can ship",
+  "Installation in The Box",
+  "Batteries by request",
+  "Call or text for help",
 ] as const;
 
 /** Schema.org opening hours — mobile business; refine when hours are finalized */

@@ -76,11 +76,11 @@ function TrustLink({
       className={
         compact
           ? "flex min-w-0 items-center gap-1.5 text-[10px] font-bold leading-tight text-primary"
-          : "flex shrink-0 items-center gap-2 text-xs font-bold leading-tight text-primary"
+          : "flex shrink-0 items-center gap-2 whitespace-nowrap border-l border-primary/15 px-4 text-[11px] font-bold leading-tight text-primary first:border-l-0"
       }
     >
       <span className="shrink-0 text-accent">{icon}</span>
-      <span className={compact ? "min-w-0" : "max-w-[8.5rem]"}>{label}</span>
+      <span className={compact ? "min-w-0" : undefined}>{label}</span>
     </Link>
   );
 }
@@ -105,13 +105,13 @@ export function SiteHeader() {
             />
           </Link>
 
-          <div className="hidden min-w-0 flex-1 items-center justify-center gap-5 lg:flex">
+          <div className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
             <TrustLink href="/shop/tires" icon={<TruckIcon />} label="Nationwide Tire Shipping" />
             <TrustLink href="/services#installation" icon={<WrenchIcon />} label="Mobile Installation (Select Areas)" />
-            <TrustLink href="/shop/tires" icon={<ShieldIcon />} label="Quality Tires" />
+            <TrustLink href="/shop/tires" icon={<ShieldIcon />} label="Quality Tires & Batteries" />
           </div>
 
-          <div className="flex items-center justify-end gap-1 sm:gap-3">
+          <div className="flex items-center justify-end gap-1 sm:gap-3 lg:border-l lg:border-primary/15 lg:pl-4">
             <a href={site.phoneHref} className="hidden items-center gap-2 text-primary lg:flex">
               <span className="text-accent">
                 <PhoneIcon />
@@ -135,7 +135,8 @@ export function SiteHeader() {
 
       <div className="hidden bg-primary lg:block">
         <NavLinks
-          className="mx-auto flex max-w-6xl items-stretch overflow-x-auto px-4 sm:px-6 lg:px-8"
+          menus
+          className="mx-auto flex max-w-6xl items-stretch overflow-visible px-4 sm:px-6 lg:px-8"
           linkClassName="shrink-0 px-3 py-3 text-[13px]"
           activeClassName="bg-accent text-white"
           inactiveClassName="text-white hover:bg-white/10"

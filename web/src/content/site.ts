@@ -56,9 +56,28 @@ export const site = {
   mobileServiceFee: "$25",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Shop Tires", href: "/shop/tires" },
-    { label: "Shop Batteries", href: "/shop/batteries" },
-    { label: "Services", href: "/services" },
+    {
+      label: "Shop Tires",
+      href: "/shop/tires",
+      children: [
+        { label: "Find your tires", href: "/shop/tires" },
+        { label: "Deals & Rebates", href: "/deals" },
+      ],
+    },
+    {
+      label: "Shop Batteries",
+      href: "/shop/batteries",
+      children: [{ label: "Request a battery", href: "/shop/batteries" }],
+    },
+    {
+      label: "Services",
+      href: "/services",
+      children: [
+        { label: "Mobile installation", href: "/services" },
+        { label: "Service pricing", href: "/pricing" },
+        { label: "Request service", href: "/request" },
+      ],
+    },
     { label: "Deals & Rebates", href: "/deals" },
     { label: "Installation", href: "/services#installation" },
     { label: "FAQ", href: "/faq" },

@@ -45,7 +45,9 @@ export function TireCartButton({
         "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg text-sm font-bold",
         tone === "navy"
           ? "border border-transparent bg-primary px-4 text-white hover:bg-primary/90"
-          : "border border-primary/20 bg-white text-primary hover:bg-surface-muted",
+          : iconOnly
+            ? "bg-transparent text-accent hover:bg-transparent"
+            : "border border-primary/20 bg-white text-primary hover:bg-surface-muted",
         iconOnly ? "relative h-11 w-11 px-0" : "px-4",
         fullWidth && "min-h-11 flex-1",
         className,

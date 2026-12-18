@@ -34,7 +34,7 @@ export function MobileActionBar() {
             <Button href="/shop/tires" className="min-h-11 flex-1 text-sm">
               {site.ctas.shopTires}
             </Button>
-            <TireCartButton fullWidth />
+            <TireCartButton fullWidth tone="navy" />
           </>
         )}
       </div>

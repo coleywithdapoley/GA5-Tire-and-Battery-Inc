@@ -18,7 +18,9 @@ export const metadata = createPageMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <ServicesHero />
+      <div id="installation" className="scroll-mt-36">
+        <ServicesHero />
+      </div>
       <HomeBrandStrip />
       <ServicesGrid services={mobileServices} />
       <ServicesReassurance />

@@ -30,7 +30,10 @@ const footerColumns = [
   },
   {
     title: "Company",
-    links: [{ label: "Installer Partners", href: "/partners" }],
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Installer Partners", href: "/partners" },
+    ],
   },
 ] as const;
 

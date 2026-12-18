@@ -1,52 +1,151 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
-import { Button } from "@/components/ui/Button";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { TireCartButton } from "@/components/layout/TireCartButton";
 
+function TruckIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M1 7h11v8H1zM12 10h5l3 3v2h-8z" />
+      <circle cx="6" cy="18" r="2" />
+      <circle cx="18" cy="18" r="2" />
+    </svg>
+  );
+}
+
+function WrenchIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 0 0 5.6-5.6l-2.5 2.5-2-2z" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  );
+}
+
+function TagIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M20 13.5 12.5 21a2 2 0 0 1-2.8 0L3 14.3V4h10.3z" />
+      <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+function TrustLink({
+  href,
+  label,
+  icon,
+  compact = false,
+}: {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  compact?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={
+        compact
+          ? "flex min-w-0 items-center gap-1.5 text-[10px] font-bold leading-tight text-primary"
+          : "flex shrink-0 items-center gap-2 text-xs font-bold leading-tight text-primary"
+      }
+    >
+      <span className="shrink-0 text-accent">{icon}</span>
+      <span className={compact ? "min-w-0" : "max-w-[8.5rem]"}>{label}</span>
+    </Link>
+  );
+}
+
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-primary/15 bg-white/95 shadow-sm backdrop-blur">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:gap-4 sm:px-6 sm:py-2.5 lg:px-8">
-        <Link href="/" className="group flex min-w-0 items-center gap-2.5">
-          <Image
-            src="/images/ga5-logo-official.png"
-            alt={`${site.name} logo`}
-            width={160}
-            height={64}
-            className="h-9 w-auto rounded-md bg-black object-contain sm:h-11"
-            priority
-          />
-          <span className="hidden min-w-0 flex-col sm:flex">
-            <span className="font-display text-sm font-extrabold uppercase leading-tight tracking-wide text-primary">
-              Tires &amp; batteries
-            </span>
-            <span className="truncate text-[11px] font-medium text-muted">
-              Shop online
-            </span>
-          </span>
-        </Link>
+    <header className="sticky top-0 z-50 border-b border-primary/10 bg-white shadow-sm">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:flex lg:gap-6 lg:py-3">
+          <div className="lg:hidden">
+            <MobileNav />
+          </div>
 
-        <NavLinks className="hidden items-center gap-3 text-[13px] xl:flex" />
+          <Link href="/" className="justify-self-center lg:shrink-0">
+            <Image
+              src="/images/ga5-logo-official.png"
+              alt={`${site.name} logo`}
+              width={180}
+              height={72}
+              className="h-11 w-auto object-contain sm:h-14"
+              priority
+            />
+          </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <a
-            href={site.phoneHref}
-            className="hidden text-sm font-bold text-primary hover:text-accent xl:inline"
-          >
-            {site.phone}
-          </a>
-          <TireCartButton className="min-h-10 px-3" />
-          <Button
-            href="/shop/tires"
-            className="hidden min-h-10 px-4 text-xs uppercase tracking-wide xl:inline-flex"
-          >
-            {site.ctas.shopTires}
-          </Button>
-          <MobileNav />
+          <div className="hidden min-w-0 flex-1 items-center justify-center gap-5 lg:flex">
+            <TrustLink href="/shop/tires" icon={<TruckIcon />} label="Nationwide Tire Shipping" />
+            <TrustLink href="/services#installation" icon={<WrenchIcon />} label="Mobile Installation (Select Areas)" />
+            <TrustLink href="/shop/tires" icon={<ShieldIcon />} label="Quality Tires" />
+          </div>
+
+          <div className="flex items-center justify-end gap-1 sm:gap-3">
+            <a href={site.phoneHref} className="hidden items-center gap-2 text-primary lg:flex">
+              <span className="text-accent">
+                <PhoneIcon />
+              </span>
+              <span>
+                <span className="block text-sm font-bold leading-none">{site.phone}</span>
+                <span className="text-[11px] font-semibold text-muted">Call or Text</span>
+              </span>
+            </a>
+            <Link
+              href="/shop/tires#tire-search"
+              className="inline-flex h-11 w-11 items-center justify-center text-primary lg:hidden"
+              aria-label="Search tires"
+            >
+              <SearchIcon />
+            </Link>
+            <TireCartButton iconOnly />
+          </div>
         </div>
+      </div>
+
+      <div className="hidden bg-primary lg:block">
+        <NavLinks
+          className="mx-auto flex max-w-6xl items-stretch overflow-x-auto px-4 sm:px-6 lg:px-8"
+          linkClassName="shrink-0 px-3 py-3 text-[13px]"
+          activeClassName="bg-accent text-white"
+          inactiveClassName="text-white hover:bg-white/10"
+        />
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 border-t border-primary/10 px-3 py-2 lg:hidden">
+        <TrustLink compact href="/shop/tires" icon={<TruckIcon />} label="Nationwide Tire Shipping" />
+        <TrustLink compact href="/services#installation" icon={<WrenchIcon />} label="Mobile Installation (Select Areas)" />
+        <TrustLink compact href="/deals" icon={<TagIcon />} label="Deals & Rebates" />
       </div>
     </header>
   );

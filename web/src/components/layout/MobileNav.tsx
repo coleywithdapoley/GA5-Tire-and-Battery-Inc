@@ -10,7 +10,7 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="xl:hidden">
+    <div>
       <button
         type="button"
         aria-expanded={open}

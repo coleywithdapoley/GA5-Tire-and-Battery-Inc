@@ -149,6 +149,17 @@ export const pageSeo = {
       "GA5 battery warranty",
     ],
   },
+  about: {
+    title: "About",
+    description:
+      "GA5 Tire and Battery Inc sells tires online with nationwide shipping and mobile installation in select areas around Inkster.",
+    path: "/about",
+    keywords: [
+      ...defaultKeywords,
+      "GA5 Tire and Battery Inc",
+      "Inkster tire installation",
+    ],
+  },
   partners: {
     title: "Installer Partners",
     description:

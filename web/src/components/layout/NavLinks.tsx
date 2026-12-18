@@ -8,12 +8,16 @@ import { cn } from "@/lib/cn";
 type NavLinksProps = {
   className?: string;
   linkClassName?: string;
+  activeClassName?: string;
+  inactiveClassName?: string;
   onNavigate?: () => void;
 };
 
 export function NavLinks({
   className,
   linkClassName,
+  activeClassName = "text-accent",
+  inactiveClassName = "text-primary/80 hover:text-accent",
   onNavigate,
 }: NavLinksProps) {
   const pathname = usePathname();
@@ -21,22 +25,22 @@ export function NavLinks({
   return (
     <nav className={className} aria-label="Main">
       {site.nav.map((item) => {
-        const active =
-          item.href === "/"
+        const path = item.href.split("#")[0];
+        const active = item.href.includes("#")
+          ? false
+          : path === "/"
             ? pathname === "/"
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            : pathname === path || pathname.startsWith(`${path}/`);
 
         return (
           <Link
-            key={item.href}
+            key={item.label}
             href={item.href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
               "text-sm font-semibold transition-colors",
-              active
-                ? "text-accent"
-                : "text-primary/80 hover:text-accent",
+              active ? activeClassName : inactiveClassName,
               linkClassName,
             )}
           >

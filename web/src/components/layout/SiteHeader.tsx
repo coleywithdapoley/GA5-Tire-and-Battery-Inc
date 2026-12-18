@@ -76,11 +76,11 @@ function TrustLink({
       className={
         compact
           ? "flex min-w-0 items-center gap-1.5 text-[10px] font-bold leading-tight text-primary"
-          : "flex shrink-0 items-center gap-2 whitespace-nowrap border-l border-primary/15 px-4 text-[11px] font-bold leading-tight text-primary first:border-l-0"
+          : "flex w-[9.25rem] shrink-0 items-center gap-2 px-3 text-[12px] font-extrabold leading-[1.15] text-primary"
       }
     >
       <span className="shrink-0 text-accent">{icon}</span>
-      <span className={compact ? "min-w-0" : undefined}>{label}</span>
+      <span className={compact ? "min-w-0" : "whitespace-normal"}>{label}</span>
     </Link>
   );
 }
@@ -88,39 +88,43 @@ function TrustLink({
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-primary/10 bg-white shadow-sm">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:flex lg:gap-6 lg:py-3">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:flex lg:gap-4 lg:py-2">
           <div className="lg:hidden">
             <MobileNav />
           </div>
 
           <Link href="/" className="justify-self-center lg:shrink-0">
             <Image
-              src="/images/ga5-logo-official.png"
+              src="/images/ga5-logo-header.png"
               alt={`${site.name} logo`}
-              width={180}
-              height={72}
-              className="h-11 w-auto object-contain sm:h-14"
+              width={220}
+              height={110}
+              className="h-11 w-auto object-contain sm:h-14 lg:h-[4.6rem]"
               priority
             />
           </Link>
 
-          <div className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
+          <div className="hidden items-center lg:flex">
             <TrustLink href="/shop/tires" icon={<TruckIcon />} label="Nationwide Tire Shipping" />
+            <span className="h-8 w-px bg-primary/20" aria-hidden />
             <TrustLink href="/services#installation" icon={<WrenchIcon />} label="Mobile Installation (Select Areas)" />
+            <span className="h-8 w-px bg-primary/20" aria-hidden />
             <TrustLink href="/shop/tires" icon={<ShieldIcon />} label="Quality Tires & Batteries" />
           </div>
 
-          <div className="flex items-center justify-end gap-1 sm:gap-3 lg:border-l lg:border-primary/15 lg:pl-4">
+          <div className="flex items-center justify-end gap-1 sm:gap-3 lg:ml-auto lg:gap-0">
+            <span className="mx-3 hidden h-8 w-px bg-primary/20 lg:block" aria-hidden />
             <a href={site.phoneHref} className="hidden items-center gap-2 text-primary lg:flex">
               <span className="text-accent">
                 <PhoneIcon />
               </span>
               <span>
-                <span className="block text-sm font-bold leading-none">{site.phone}</span>
+                <span className="block text-base font-extrabold leading-none">{site.phone}</span>
                 <span className="text-[11px] font-semibold text-muted">Call or Text</span>
               </span>
             </a>
+            <span className="mx-3 hidden h-8 w-px bg-primary/20 lg:block" aria-hidden />
             <Link
               href="/shop/tires#tire-search"
               className="inline-flex h-11 w-11 items-center justify-center text-primary lg:hidden"
@@ -136,7 +140,7 @@ export function SiteHeader() {
       <div className="hidden bg-primary lg:block">
         <NavLinks
           menus
-          className="mx-auto flex max-w-6xl items-stretch overflow-visible px-4 sm:px-6 lg:px-8"
+          className="mx-auto flex max-w-7xl items-stretch overflow-visible px-2"
           linkClassName="shrink-0 px-3 py-3 text-[13px]"
           activeClassName="bg-accent text-white"
           inactiveClassName="text-white hover:bg-white/10"

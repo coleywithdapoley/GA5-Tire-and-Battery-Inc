@@ -31,7 +31,7 @@ export default function ContactPage() {
           <p className="mt-2 text-sm text-muted">
             Start a request or call — we come to you across {site.locationLabel}.
           </p>
-          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+          <div className="mt-4 flex flex-row flex-wrap justify-center gap-2 sm:mt-5 sm:gap-2.5">
             <Button href="/request">{site.ctas.requestService}</Button>
             <Button href={site.phoneHref} variant="secondary">
               Call {site.phone}

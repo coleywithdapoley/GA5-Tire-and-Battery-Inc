@@ -4,22 +4,22 @@ import { Section } from "@/components/ui/Section";
 
 export function ContactInfo() {
   return (
-    <Section muted className="py-12 sm:py-14">
-      <h2 className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+    <Section muted className="py-6 sm:py-14">
+      <h2 className="text-xl font-bold tracking-tight text-primary sm:text-3xl">
         {contactCopy.infoTitle}
       </h2>
       <p className="mt-2 max-w-xl text-base text-muted">
         {contactCopy.infoSubtitle}
       </p>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-primary/10 bg-white p-6">
+      <div className="mt-5 grid gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-2">
+        <div className="rounded-xl border border-primary/10 bg-white p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Phone
           </p>
           <a
             href={site.phoneHref}
-            className="mt-3 block text-3xl font-bold text-primary hover:text-accent"
+            className="mt-2 block text-2xl font-bold text-primary hover:text-accent sm:mt-3 sm:text-3xl"
           >
             {site.phone}
           </a>
@@ -42,7 +42,7 @@ export function ContactInfo() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-primary/10 bg-white p-6">
+        <div className="rounded-xl border border-primary/10 bg-white p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-wide text-accent">
             Base & hours
           </p>

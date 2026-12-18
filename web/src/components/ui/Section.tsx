@@ -19,7 +19,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-10 sm:py-14",
+        "py-6 sm:py-14",
         muted ? "bg-primary/[0.04]" : "bg-transparent",
         className,
       )}

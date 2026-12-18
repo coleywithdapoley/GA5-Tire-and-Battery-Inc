@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/Section";
 
 export function ContactMap() {
   return (
-    <Section className="py-10 sm:py-14">
+    <Section className="py-6 sm:py-14">
       <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
         {contactCopy.mapTitle}
       </h2>
@@ -26,7 +26,7 @@ export function ContactMap() {
           />
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-primary/10 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex flex-col items-start gap-3 border-t border-primary/10 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
             <p className="text-sm font-medium text-primary">
               Blue area = The Box (standard service). Grey = outside, still available with a travel fee.

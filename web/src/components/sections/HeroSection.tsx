@@ -9,7 +9,7 @@ import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden bg-white text-primary">
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:px-8 lg:py-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-5 px-4 py-6 sm:gap-8 sm:px-6 sm:py-14 lg:grid-cols-2 lg:px-8 lg:py-16">
         <Stagger className="flex flex-col" stagger={0.11} delayChildren={0.08}>
           <StaggerItem>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
@@ -17,7 +17,7 @@ export function HeroSection() {
             </p>
           </StaggerItem>
           <StaggerItem>
-            <h1 className="mt-3 max-w-xl font-display text-[1.85rem] font-extrabold uppercase leading-[0.95] tracking-tight text-primary sm:text-5xl lg:text-6xl">
+            <h1 className="mt-2 max-w-xl font-display text-[1.45rem] font-extrabold uppercase leading-[0.95] tracking-tight text-primary sm:mt-3 sm:text-5xl lg:text-6xl">
               Shop tires and batteries online
             </h1>
           </StaggerItem>
@@ -29,14 +29,13 @@ export function HeroSection() {
             </p>
           </StaggerItem>
           <StaggerItem>
-            <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button href="/shop/tires" className="w-full sm:w-auto">
+            <div className="mt-4 flex flex-row flex-wrap items-center gap-2 sm:mt-7 sm:gap-2.5">
+              <Button href="/shop/tires">
                 {site.ctas.shopTires}
               </Button>
               <Button
                 href="/shop/batteries"
                 variant="secondary"
-                className="w-full sm:w-auto"
               >
                 {site.ctas.shopBatteries}
               </Button>

@@ -35,14 +35,14 @@ export function PageHero({
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
           {eyebrow}
         </p>
-        <h1 className="mt-2 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-primary sm:text-4xl">
+        <h1 className="mt-2 font-display text-xl font-extrabold uppercase leading-tight tracking-tight text-primary sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:mt-3 sm:text-base">
           {subtitle}
         </p>
         {children ? (
-          <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap">
+          <div className="mt-4 flex flex-row flex-wrap items-center gap-2 sm:mt-7 sm:gap-2.5">
             {children}
           </div>
         ) : null}

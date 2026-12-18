@@ -16,7 +16,7 @@ export function MobileActionBar() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/10 bg-white/95 p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/10 bg-white/95 p-2 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden"
       aria-label="Quick actions"
     >
       <div className="mx-auto flex max-w-6xl gap-2">

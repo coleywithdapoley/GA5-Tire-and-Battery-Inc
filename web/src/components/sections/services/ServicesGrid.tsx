@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Service } from "@/content/services";
 import { FadeIn } from "@/components/motion/FadeIn";
@@ -20,15 +19,6 @@ export function ServicesGrid({ services }: ServicesGridProps) {
                 href={requestHref(service.id)}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-primary/10 bg-white/90 shadow-sm transition-colors hover:border-accent/40"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-surface-muted">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                  />
-                </div>
                 <div className="flex flex-1 flex-col p-2.5 sm:p-4">
                   <div className="flex items-start justify-between gap-1.5">
                     <h2 className="font-display text-sm font-bold uppercase leading-snug tracking-wide text-primary sm:text-base">

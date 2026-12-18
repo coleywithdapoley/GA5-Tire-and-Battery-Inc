@@ -1,4 +1,3 @@
-import { HomeBrandStrip } from "@/components/sections/HomeBrandStrip";
 import { ServicesGrid } from "@/components/sections/services/ServicesGrid";
 import { ServicesHero } from "@/components/sections/services/ServicesHero";
 import { ServicesReassurance } from "@/components/sections/services/ServicesReassurance";
@@ -21,7 +20,11 @@ export default function ServicesPage() {
       <div id="installation" className="scroll-mt-36">
         <ServicesHero />
       </div>
-      <HomeBrandStrip />
+      <Section className="pb-0 pt-6 sm:pt-8">
+        <p className="text-center text-sm text-muted">
+          The GA5 truck comes to you in The Box around Inkster.
+        </p>
+      </Section>
       <ServicesGrid services={mobileServices} />
       <ServicesReassurance />
       <Section className="pb-16 pt-0">

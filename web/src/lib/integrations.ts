@@ -5,7 +5,7 @@
  * STRIPE_SECRET_KEY                  — Stripe secret key (sk_...) — server only
  * STRIPE_PRICE_ID                    — Stripe Price id for Checkout (price_...)
  * NEXT_PUBLIC_STRIPE_PAYMENT_LINK    — optional Payment Link URL (https://buy.stripe.com/...)
- * NEXT_PUBLIC_FORMSPREE_ID           — Formspree form id (e.g. xyzabcd)
+ * NEXT_PUBLIC_FORMSPREE_ID           — optional override of the Formspree form id
  * NEXT_PUBLIC_SITE_URL               — canonical site origin for Stripe redirects
  */
 
@@ -27,10 +27,11 @@ export function getStripePublishableKey(): string | null {
   return key;
 }
 
+/** Public Formspree id. The endpoint is meant to be called from the browser. */
+const defaultFormspreeId = "moewnngd";
+
 export function getFormspreeEndpoint(): string | null {
-  const id = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim();
-  if (!id) return null;
-  // Accept bare id or full URL
+  const id = process.env.NEXT_PUBLIC_FORMSPREE_ID?.trim() || defaultFormspreeId;
   if (id.startsWith("https://formspree.io/")) return id;
   return `https://formspree.io/f/${id}`;
 }

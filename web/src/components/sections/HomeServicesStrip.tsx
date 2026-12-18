@@ -6,14 +6,14 @@ import { Section } from "@/components/ui/Section";
 const tiles = [
   {
     href: "/deals",
-    eyebrow: "Tire deals",
+    eyebrow: "Tire deals and rebates",
     title: "View tire offers",
     image: "/images/service-tire-change-branded.jpg",
     imageAlt: "Tire offered by GA5",
   },
   {
     href: "/contact",
-    eyebrow: "Mobile installation",
+    eyebrow: "Mobile installation in select areas",
     title: "Check your area",
     image: "/images/ga5-truck-side-branded.jpg",
     imageAlt: "GA5 mobile service truck",
@@ -31,11 +31,11 @@ export function HomeServicesStrip() {
   return (
     <Section className="py-8 sm:py-12">
       <FadeIn>
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
+        <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
           Start here
         </h2>
         <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-          Tire offers, installation where we cover you, and batteries.
+          Tire offers, installation where we cover you, and batteries by request.
         </p>
       </FadeIn>
       <ul className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-3">
@@ -46,7 +46,7 @@ export function HomeServicesStrip() {
                 href={tile.href}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm transition-colors hover:border-accent/40"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-surface-muted">
+                <div className="relative aspect-[2/1] overflow-hidden bg-surface-muted sm:aspect-[16/10]">
                   <Image
                     src={tile.image}
                     alt={tile.imageAlt}

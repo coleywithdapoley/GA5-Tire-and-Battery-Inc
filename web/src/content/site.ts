@@ -139,9 +139,10 @@ export const homeHowItWorks = [
 ] as const;
 
 export const homeTrustPoints = [
-  "Delivery where we can ship",
-  "Installation in The Box",
-  "Batteries by request",
+  "Nationwide tire shipping",
+  "Mobile installation in select areas",
+  "Tires in the search",
+  "Coupons and rebates",
   "Call or text for help",
 ] as const;
 

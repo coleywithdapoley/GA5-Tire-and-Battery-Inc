@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { faqItems } from "@/content/faq";
-import { homeHowItWorks, site } from "@/content/site";
+import { homeHowItWorks } from "@/content/site";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { Section } from "@/components/ui/Section";
 
@@ -19,11 +19,11 @@ export function HomeHowItWorks() {
   return (
     <Section className="py-10 sm:py-14">
       <FadeIn>
-        <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
+        <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
           How online ordering works
         </h2>
         <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
-          Find a product, then choose delivery or installation where GA5 covers you.
+          Find your tires online. Then choose delivery, or installation in The Box.
         </p>
       </FadeIn>
 
@@ -47,14 +47,34 @@ export function HomeHowItWorks() {
         ))}
       </ol>
 
-      <FadeIn delay={0.1}>
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-primary sm:mt-8 sm:text-base">
-          Battery installation is free in The Box when you buy the battery from
-          GA5. Tire installation is $18 to $25 per tire. Manufacturer rebates
-          are listed as separate offers on Deals. The Box includes{" "}
-          {site.serviceAreaCitiesPlain}.
-        </p>
-      </FadeIn>
+      <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2">
+        <FadeIn delay={0.08}>
+          <div className="h-full rounded-xl border border-primary/10 bg-white p-4 shadow-sm">
+            <h3 className="font-display text-base font-extrabold uppercase tracking-wide text-primary">
+              Nationwide tire delivery
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              Order tires on this site. The card is not charged until the product ships.
+            </p>
+            <Link href="/shop/tires" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
+              Shop tires
+            </Link>
+          </div>
+        </FadeIn>
+        <FadeIn delay={0.12}>
+          <div className="h-full rounded-xl border border-primary/10 bg-white p-4 shadow-sm">
+            <h3 className="font-display text-base font-extrabold uppercase tracking-wide text-primary">
+              Local installation in The Box
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              The truck installs in The Box around Inkster. Tire installation is $18 to $25 per tire.
+            </p>
+            <Link href="/contact" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
+              Check your area
+            </Link>
+          </div>
+        </FadeIn>
+      </div>
 
       <FadeIn delay={0.12}>
         <div className="mt-8 divide-y divide-primary/10 overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm">
@@ -76,7 +96,10 @@ export function HomeHowItWorks() {
           ))}
         </div>
         <p className="mt-4">
-          <Link href="/faq" className="text-sm font-bold text-accent hover:underline">
+          <Link
+            href="/faq"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-5 text-sm font-bold text-white hover:bg-primary/90 sm:w-auto"
+          >
             View all FAQs
           </Link>
         </p>

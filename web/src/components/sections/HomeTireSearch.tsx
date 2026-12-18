@@ -4,7 +4,7 @@ export function HomeTireSearch() {
   return (
     <section className="bg-primary/[0.04] py-8 sm:py-10">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-4xl lg:max-w-none">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
           Tire search
         </p>

@@ -25,7 +25,7 @@ const icons = [
 
 export function HomeTrustBar() {
   return (
-    <div className="grid grid-cols-2 gap-3 border-b border-primary/10 bg-surface-muted px-4 py-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-3 border-b border-primary/10 bg-surface-muted px-4 py-3 lg:grid-cols-5">
       {homeTrustPoints.map((point, index) => (
         <div key={point.title} className="flex items-center gap-2">
           <span className="shrink-0 text-accent">{icons[index]}</span>

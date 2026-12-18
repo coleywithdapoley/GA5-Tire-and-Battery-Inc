@@ -47,8 +47,8 @@ export function HeroSection() {
           </StaggerItem>
         </Stagger>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-primary/10 shadow-sm">
+        <div className="grid grid-cols-2 gap-3 lg:items-stretch lg:gap-4">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-primary/10 shadow-sm lg:aspect-[4/3]">
             <Image
               src="/images/service-tire-change-branded.jpg"
               alt="Tire ready for mobile installation"
@@ -58,7 +58,7 @@ export function HeroSection() {
               priority
             />
           </div>
-          <div className="relative mt-8 aspect-[3/4] overflow-hidden rounded-xl border border-primary/10 shadow-sm">
+          <div className="relative mt-8 aspect-[3/4] overflow-hidden rounded-xl border border-primary/10 shadow-sm lg:mt-0 lg:aspect-[4/3]">
             <Image
               src="/images/service-batteries-branded.jpg"
               alt="Car battery for mobile installation"

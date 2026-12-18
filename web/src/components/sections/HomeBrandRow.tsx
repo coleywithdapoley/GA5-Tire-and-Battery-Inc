@@ -4,14 +4,9 @@ import { stockedBrands } from "@/content/brands";
 
 export function HomeBrandRow() {
   return (
-    <div className="border-t border-primary/10 px-4 py-3">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-bold uppercase tracking-wide text-primary">Shop top tire brands</p>
-        <Link href="/shop/tires" className="shrink-0 text-sm font-bold text-accent hover:underline">
-          More brands
-        </Link>
-      </div>
-      <ul className="mt-3 flex flex-wrap items-center gap-2">
+    <div className="flex flex-col gap-3 border-t border-primary/10 px-4 py-3 lg:flex-row lg:items-center">
+      <p className="shrink-0 text-xs font-bold uppercase tracking-wide text-primary">Shop top tire brands</p>
+      <ul className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
         {stockedBrands.map((brand) => (
           <li key={brand.name}>
             <Link
@@ -29,6 +24,9 @@ export function HomeBrandRow() {
           </li>
         ))}
       </ul>
+      <Link href="/shop/tires" className="shrink-0 self-start text-sm font-bold text-accent hover:underline lg:self-center">
+        More brands
+      </Link>
     </div>
   );
 }

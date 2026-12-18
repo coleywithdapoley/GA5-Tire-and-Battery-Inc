@@ -39,7 +39,7 @@ export function HomeHowItWorks() {
         </p>
       </FadeIn>
 
-      <ol className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <ol className="mt-6 grid gap-4 lg:mt-8 lg:grid-cols-4 lg:gap-5">
         {homeHowItWorks.map((item, index) => (
           <li key={item.step}>
             <FadeIn delay={Math.min(index * 0.06, 0.24)} y={14}>
@@ -59,7 +59,7 @@ export function HomeHowItWorks() {
         ))}
       </ol>
 
-      <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2">
+      <div className="mt-5 grid gap-3 lg:mt-6 lg:grid-cols-2">
         <FadeIn delay={0.08}>
           <div className="h-full rounded-xl border border-primary/10 bg-white p-4 shadow-sm">
             <h3 className="font-display text-base font-extrabold uppercase tracking-wide text-primary">

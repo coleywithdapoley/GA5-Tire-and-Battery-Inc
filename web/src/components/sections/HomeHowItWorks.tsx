@@ -1,19 +1,31 @@
 import Link from "next/link";
-import { faqItems } from "@/content/faq";
-import { homeHowItWorks } from "@/content/site";
+import { homeHowItWorks, site } from "@/content/site";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { Section } from "@/components/ui/Section";
 
-const homeQuestionTitles = [
-  "Where do you offer mobile service?",
-  "How fast can you get to me?",
-  "When do you charge my card?",
+const homeQuestions = [
+  {
+    question: "Where do you deliver?",
+    answer:
+      "Tires can ship to an eligible address. Mobile installation is in The Box around Inkster: " +
+      site.serviceAreaCitiesPlain +
+      ". Outside The Box, a travel fee may apply.",
+  },
+  {
+    question: "How do I check installation availability?",
+    answer:
+      "Call or text " +
+      site.phone +
+      ", or send a note on the contact page with your address. We confirm the stop is in The Box before we schedule. Tire installation is $18 to $25 per tire. Battery installation is free in The Box when you buy the battery from GA5.",
+  },
+  {
+    question: "How do I track my order?",
+    answer:
+      "There is no tracking page on this site. After you order, we contact you to confirm. Your card is not charged until the product ships. Call or text " +
+      site.phone +
+      " if you need an update.",
+  },
 ] as const;
-
-const homeQuestions = homeQuestionTitles.flatMap((title) => {
-  const match = faqItems.find((item) => item.question === title);
-  return match ? [match] : [];
-});
 
 export function HomeHowItWorks() {
   return (
@@ -23,7 +35,7 @@ export function HomeHowItWorks() {
           How online ordering works
         </h2>
         <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
-          Find your tires online. Then choose delivery, or installation in The Box.
+          Find your products online. Choose the delivery or local installation option available for your location.
         </p>
       </FadeIn>
 
@@ -54,7 +66,7 @@ export function HomeHowItWorks() {
               Nationwide tire delivery
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              Order tires on this site. The card is not charged until the product ships.
+              Ship to an eligible address. The card is not charged until the product ships.
             </p>
             <Link href="/shop/tires" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
               Shop tires
@@ -67,7 +79,7 @@ export function HomeHowItWorks() {
               Local installation in The Box
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              The truck installs in The Box around Inkster. Tire installation is $18 to $25 per tire.
+              Check your area and review installation options. Tire installation is $18 to $25 per tire.
             </p>
             <Link href="/contact" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
               Check your area

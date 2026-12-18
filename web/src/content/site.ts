@@ -136,33 +136,31 @@ export const homeHowItWorks = [
   {
     step: "1",
     title: "Find your tires",
-    description: "Search by vehicle or tire size.",
+    description: "Search by vehicle or size.",
   },
   {
     step: "2",
     title: "Select products",
-    description: "Review fitment and price. We confirm availability within about 24 hours.",
+    description: "Review fitment and price.",
   },
   {
     step: "3",
     title: "Choose fulfillment",
-    description:
-      "Delivery where we can ship, or mobile installation in The Box. Tire installation is charged by vehicle class.",
+    description: "Delivery or eligible installation.",
   },
   {
     step: "4",
-    title: "Complete the order",
-    description:
-      "We do not charge your credit card until your product ships. Battery installation is free in The Box when you buy the battery from GA5.",
+    title: "Complete order",
+    description: "Receive confirmation.",
   },
 ] as const;
 
 export const homeTrustPoints = [
-  "Nationwide tire shipping",
-  "Mobile installation in select areas",
-  "Tires in the search",
-  "Coupons and rebates",
-  "Call or text for help",
+  { title: "Nationwide shipping", detail: "Direct to you" },
+  { title: "Mobile installation", detail: "In select areas" },
+  { title: "Interstate Batteries", detail: "Shop batteries" },
+  { title: "Coupons and rebates", detail: "See current offers" },
+  { title: "Reliable service", detail: "For your vehicle" },
 ] as const;
 
 /** Schema.org opening hours — mobile business; refine when hours are finalized */

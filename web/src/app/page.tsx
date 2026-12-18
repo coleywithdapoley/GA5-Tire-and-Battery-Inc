@@ -15,9 +15,13 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <HomeTrustBar />
-      <HomeServicesStrip />
-      <HomeBrandRow />
+      <section className="px-4 pb-6 sm:px-6 sm:pb-10 lg:px-8">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-primary/10 bg-white shadow-sm">
+          <HomeTrustBar />
+          <HomeServicesStrip />
+          <HomeBrandRow />
+        </div>
+      </section>
       <HomeTireSearch />
       <HomeHowItWorks />
     </>

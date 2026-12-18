@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
 export function HomeTireSearch() {
   return (
@@ -16,6 +17,15 @@ export function HomeTireSearch() {
         </p>
         <div className="mt-6">
           <TireSearchWidget />
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-accent px-4 py-3 text-white">
+          <p>
+            <span className="block text-sm font-bold">Current coupons and rebates</span>
+            <span className="text-xs text-white/90">See the offers that are live now.</span>
+          </p>
+          <Link href="/deals" className="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-bold text-accent">
+            View deals
+          </Link>
         </div>
         </div>
       </div>

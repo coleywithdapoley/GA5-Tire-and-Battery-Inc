@@ -23,9 +23,8 @@ export function HeroSection() {
           </StaggerItem>
           <StaggerItem>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              Shop tires online for delivery. Mobile installation is available
-              in select areas. Battery installation is free in The Box when you
-              buy the battery from GA5.
+              Shop tires online for delivery to your door. Mobile installation
+              is available in select areas. Explore Interstate Batteries.
             </p>
           </StaggerItem>
           <StaggerItem>

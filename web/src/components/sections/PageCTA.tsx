@@ -21,16 +21,16 @@ export function PageCTA({
   const actions = (
     <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
       <Link
-        href="/request"
+        href="/shop/tires"
         className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-dark sm:w-auto"
       >
-        {site.ctas.requestService}
+       Shop Tires 
       </Link>
       <a
         href={site.phoneHref}
         className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-primary/20 bg-white px-6 text-sm font-semibold text-primary transition-colors hover:bg-surface-muted sm:w-auto"
       >
-        {site.ctas.callNow}
+        Call Customer Support
       </a>
     </div>
   );

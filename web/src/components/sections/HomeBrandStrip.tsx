@@ -10,7 +10,7 @@ export function HomeBrandStrip() {
           <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-primary/10 shadow-sm sm:aspect-[16/10]">
             <Image
               src="/images/ga5-truck-side-branded.jpg"
-              alt="GA5 Tire and Battery mobile service truck"
+              alt="GA5 mobile tire & battery installation truck"
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, 50vw"
@@ -19,7 +19,7 @@ export function HomeBrandStrip() {
           <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-primary/10 shadow-sm sm:aspect-[16/10]">
             <Image
               src="/images/ga5-roadside-action-branded.jpg"
-              alt="GA5 roadside tire service in The Box around Inkster"
+              alt="GA5 roadside tire service"
               fill
               className="object-cover"
               sizes="(max-width: 640px) 100vw, 50vw"
@@ -27,8 +27,7 @@ export function HomeBrandStrip() {
           </div>
         </div>
         <p className="mt-3 text-center text-xs text-muted sm:text-sm">
-          Fully equipped mobile truck — we come to you in The Box around
-          Inkster.
+         Shop tires and batteries online with convenient mobile installation available in select areas throughout Metro Detroit. 
         </p>
       </FadeIn>
     </Section>

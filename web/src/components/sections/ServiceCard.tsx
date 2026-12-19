@@ -23,7 +23,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           {service.description}
         </p>
         <p className="mt-4 border-t border-primary/10 pt-4 text-sm font-medium text-primary">
-          <span className="text-accent">Why it matters: </span>
+          <span className="text-accent">Benefits: </span>
           {service.benefit}
         </p>
       </div>

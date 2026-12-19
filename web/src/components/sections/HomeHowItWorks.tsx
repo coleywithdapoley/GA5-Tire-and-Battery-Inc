@@ -5,25 +5,21 @@ import { Section } from "@/components/ui/Section";
 
 const homeQuestions = [
   {
-    question: "Where do you deliver?",
-    answer:
-      "Tires can ship to an eligible address. Mobile installation is in The Box around Inkster: " +
-      site.serviceAreaCitiesPlain +
-      ". Outside The Box, a travel fee may apply.",
+   question: "Where Do You Deliver?",
+answer:
+  "We offer nationwide tire delivery straight to your door. Mobile tire and battery installation is available in select areas throughout Metro Detroit, Michigan.", 
   },
   {
-    question: "How do I check installation availability?",
-    answer:
-      "Call or text " +
-      site.phone +
-      ", or send a note on the contact page with your address. We confirm the stop is in The Box before we schedule. Tire installation is $18 to $25 per tire. Battery installation is free in The Box when you buy the battery from GA5.",
+  question: "How Do I Check Installation Availability?",
+answer:
+  "Enter your ZIP code on our website to check mobile installation availability in your area.",
   },
   {
-    question: "How do I track my order?",
-    answer:
-      "There is no tracking page on this site. After you order, we contact you to confirm. Your card is not charged until the product ships. Call or text " +
-      site.phone +
-      " if you need an update.",
+  question: "How Do I Track My Order?",
+answer:
+  "For order status and shipping updates, call " +
+  site.phone +
+  ".",
   },
 ] as const;
 
@@ -32,10 +28,10 @@ export function HomeHowItWorks() {
     <Section className="py-10 sm:py-14">
       <FadeIn>
         <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-          How online ordering works
+          How It Works
         </h2>
         <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
-          Find your products online. Choose the delivery or local installation option available for your location.
+         Shop online in four easy steps. Choose nationwide tire delivery or convenient mobile installation where available.
         </p>
       </FadeIn>
 
@@ -63,26 +59,26 @@ export function HomeHowItWorks() {
         <FadeIn delay={0.08}>
           <div className="h-full rounded-xl border border-primary/10 bg-white p-4 shadow-sm">
             <h3 className="font-display text-base font-extrabold uppercase tracking-wide text-primary">
-              Nationwide tire delivery
+              Nationwide Tire Delivery
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              Ship to an eligible address. The card is not charged until the product ships.
+             Shop tires online and enjoy convenient nationwide delivery straight to your door. 
             </p>
             <Link href="/shop/tires" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
-              Shop tires
+              Shop Tires
             </Link>
           </div>
         </FadeIn>
         <FadeIn delay={0.12}>
           <div className="h-full rounded-xl border border-primary/10 bg-white p-4 shadow-sm">
             <h3 className="font-display text-base font-extrabold uppercase tracking-wide text-primary">
-              Local installation in The Box
+              Mobile Tire & Battery Installation
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              Check your area and review installation options. Tire installation is $18 to $25 per tire.
+              Enjoy convenient mobile tire and battery installation at your home or workplace in select areas throughout Metro Detroit.
             </p>
             <Link href="/contact" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
-              Check your area
+              Check Installation Availability
             </Link>
           </div>
         </FadeIn>
@@ -112,7 +108,7 @@ export function HomeHowItWorks() {
             href="/faq"
             className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-5 text-sm font-bold text-white hover:bg-primary/90 sm:w-auto"
           >
-            View all FAQs
+            View All FAQs
           </Link>
         </p>
       </FadeIn>

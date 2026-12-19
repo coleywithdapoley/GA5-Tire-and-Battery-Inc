@@ -50,7 +50,7 @@ export function NewsletterSignup() {
   return (
     <form onSubmit={onSubmit} className="space-y-2" noValidate>
       <label htmlFor="newsletter-email" className="block text-sm font-medium text-primary">
-        Tire deals, battery offers, and seasonal promotions
+        Sign up for tire deals, battery offers, manufacturer rebates and seasonal promotions.
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
@@ -61,7 +61,7 @@ export function NewsletterSignup() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@email.com"
+          placeholder="Enter your email address"
           className={`${inputClassName} mt-0 sm:flex-1`}
         />
         <button
@@ -69,7 +69,7 @@ export function NewsletterSignup() {
           disabled={sending}
           className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-accent-dark disabled:opacity-60"
         >
-          {sending ? "Joining…" : "Join"}
+          {sending ? "Signing Up..." : "Sign Up"}
         </button>
       </div>
       {error ? (

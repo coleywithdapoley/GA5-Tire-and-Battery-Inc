@@ -17,13 +17,14 @@ export function HeroSection() {
           </StaggerItem>
           <StaggerItem>
             <h1 className="mt-2 max-w-xl font-display text-[1.45rem] font-extrabold uppercase leading-[0.95] tracking-tight text-primary sm:mt-3 sm:text-5xl lg:text-6xl">
-              Shop tires and batteries online
+              Shop Tires & Batteries Online
             </h1>
           </StaggerItem>
           <StaggerItem>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              Shop tires online for delivery to your door. Mobile installation
-              is available in select areas. Explore Interstate Batteries.
+             
+<strong>Shop online. Skip the tire shop.</strong> Enjoy nationwide tire delivery straight to your door, with convenient mobile installation in select areas.
+
             </p>
           </StaggerItem>
           <StaggerItem>

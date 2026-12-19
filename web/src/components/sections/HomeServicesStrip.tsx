@@ -3,18 +3,18 @@ import Link from "next/link";
 const tiles = [
   {
     href: "/deals",
-    title: "Tire deals and rebates",
-    cta: "View tire offers",
+    title: "Tire Deals & Rebates",
+    cta: "View Current Offers",
   },
   {
-    href: "/contact",
-    title: "Mobile installation in select areas",
-    cta: "Check your area",
+    href: "/Contact",
+    title: "Mobile Installation in Select Areas",
+    cta: "Check Your Area",
   },
   {
     href: "/shop/batteries",
-    title: "Interstate Batteries",
-    cta: "Shop batteries",
+    title: "Automotive Batteries",
+    cta: "Shop Batteries",
   },
 ] as const;
 

@@ -12,7 +12,7 @@ export function HeroSection() {
         <Stagger className="flex flex-col" stagger={0.11} delayChildren={0.08}>
           <StaggerItem>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
-              Tires and batteries
+              Your Online Tire & Battery Retailer
             </p>
           </StaggerItem>
           <StaggerItem>
@@ -23,7 +23,7 @@ export function HeroSection() {
           <StaggerItem>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
              
-<strong>Shop online. Skip the tire shop.</strong> Enjoy nationwide tire delivery straight to your door, with convenient mobile installation in select areas.
+             <strong>Shop online. Skip the tire shop.</strong> Enjoy nationwide tire delivery straight to your door, with convenient mobile installation in select areas.
 
             </p>
           </StaggerItem>
@@ -41,7 +41,7 @@ export function HeroSection() {
             </div>
             <p className="mt-4 text-sm text-primary">
               <Link href="/contact" className="font-bold text-accent hover:underline">
-                Check installation area
+                Check Installation Availability
               </Link>
             </p>
           </StaggerItem>

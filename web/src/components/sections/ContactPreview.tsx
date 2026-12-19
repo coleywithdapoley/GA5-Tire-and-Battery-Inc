@@ -10,13 +10,13 @@ export function ContactPreview() {
       <div className="grid gap-10 lg:grid-cols-2">
         <div>
           <SectionHeader
-            title="Visit or call"
-            subtitle="Stop by the shop, give us a call, or request service online."
+            title="Customer Support"
+            subtitle="Need help with product selection, orders, shipping or mobile installation? Contact our customer support team."
             className="mb-0"
           />
           <address className="not-italic text-sm leading-relaxed text-muted">
             <p className="font-semibold text-primary">{site.name}</p>
-            <p className="mt-2">{site.address.full}</p>
+           <p className="mt-2">Online Tire & Battery Retailer</p>
             <p className="mt-2">
               <a
                 href={site.phoneHref}
@@ -41,35 +41,33 @@ export function ContactPreview() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={site.address.mapsHref}>{site.ctas.getDirections}</Button>
+            <Button href="/shop/tires">Shop Tires</Button>
             <Button href="/contact" variant="secondary">
-              {site.ctas.contactUs} →
+             Contact Us
             </Button>
           </div>
           <p className="mt-4 text-sm text-muted">
-            Need service?{" "}
-            <Link href="/request" className="font-semibold text-accent hover:underline">
-              {site.ctas.requestService}
+            Need mobile installation?{" "}
+            <Link href="/contact" className="font-semibold text-accent hover:underline">
+             Check Installation Availability
             </Link>
           </p>
         </div>
 
-        <div
-          className="flex min-h-[220px] flex-col justify-end rounded-xl border border-primary/10 bg-gradient-to-br from-primary/15 via-surface-muted to-accent/10 p-6 sm:min-h-[280px]"
-          aria-label="Map preview"
-        >
-          <p className="text-sm font-semibold text-primary">Location preview</p>
-          <p className="mt-1 text-sm text-muted">{site.address.full}</p>
-          <p className="mt-2 text-xs text-muted">Serving {site.serviceArea}</p>
-          <a
-            href={site.address.mapsHref}
-            className="mt-4 text-sm font-semibold text-accent hover:underline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {site.ctas.getDirections} →
-          </a>
-        </div>
+      <div className="flex min-h-[220px] flex-col justify-center rounded-xl border border-primary/10 bg-surface-muted p-6">
+  <h3 className="text-lg font-bold text-primary">
+    Nationwide Tire Delivery
+  </h3>
+  <p className="mt-2 text-sm text-muted">
+    Shop tires online and have them delivered straight to your door.
+  </p>
+  <h3 className="mt-4 text-lg font-bold text-primary">
+    Mobile Tire &amp; Battery Installation
+  </h3>
+  <p className="mt-2 text-sm text-muted">
+    Available in select areas throughout Metro Detroit, Michigan.
+  </p>
+</div>  
       </div>
     </Section>
   );

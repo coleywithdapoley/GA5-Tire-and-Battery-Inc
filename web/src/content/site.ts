@@ -1,17 +1,17 @@
 export const site = {
-  name: "GA5 Tire and Battery Inc",
+  name: "GA5 Tire & Battery Inc",
   shortName: "GA5",
   tagline:
-    "Shop tires and batteries. We install them where you are — plus roadside help in The Box around Inkster.",
+    "Shop Tires & Batteries Online. Delivered to Your Door.",
   description:
-    "GA5 Tire and Battery Inc sells tires and batteries with mobile installation in The Box around Inkster. Order a tire or battery — we do not charge your credit card until your product ships — then we come to you. Flat tires, jump starts, fuel delivery, and lockouts stay available.",
-  locationLabel: "Inkster & The Box",
-  baseCity: "Inkster",
+    "GA5 Tire & Battery Inc. is an online tire and automotive battery retailer offering nationwide tire delivery and convenient mobile installation in select areas. Shop leading brands, explore manufacturer rebates, and enjoy the convenience of shopping from home.",
+  locationLabel: "Metro Detroit, Michigan(Select Areas)",
+  baseCity: "Dearborn",
   baseZip: "48141",
   serviceArea:
     "The Box: I-275 on the west, I-94 on the south, M-39 on the east, I-96 on the north",
   serviceAreaNote:
-    "Outside The Box is still available. An additional travel fee may apply.",
+    "Installation outside our designated service area may be available for an additional travel fee.",
   /** Cities inside The Box radius from granddad’s map, plus edge communities on the flyer list. */
   serviceAreaCities: [
     "Westland",
@@ -26,7 +26,7 @@ export const site = {
   ] as const,
   serviceAreaCitiesPlain:
     "Westland, Garden City, Inkster, Wayne, Livonia, Dearborn Heights, Redford Twp, Canton (east side), and Detroit (west side)",
-  responseNote: "Typically within 45 minutes from Inkster (48141)",
+  responseNote: "Mobile installation is available by appointment in select areas throughout Metro Detroit.",
   url: "https://www.ga5tireandbattery.com",
   phone: "(248) 429-7615",
   phoneHref: "tel:+12484297615",
@@ -34,13 +34,13 @@ export const site = {
   email: "service@ga5tireandbattery.com",
   emailHref: "mailto:service@ga5tireandbattery.com",
   stripeNote:
-    "For deposits or invoices as directed by GA5. Call us if you are unsure what to pay.",
+    "For invoice and deposit payments, please follow the payment instructions provided by GA5.",
   address: {
     street: "Inkster, MI",
     city: "Inkster",
     state: "MI",
     postalCode: "48141",
-    full: "Inkster, MI 48141 — Mobile service in The Box",
+    full: "Inkster, MI 48141 – Serving Select Metro Detroit Areas",
     mapsHref:
       "https://maps.google.com/?q=Inkster,+MI+48141",
   },
@@ -49,10 +49,10 @@ export const site = {
     longitude: -83.3099,
   },
   hours: [
-    { days: "Mon – Sat", time: "Same-day service in most areas" },
-    { days: "Sunday", time: "Call for availability" },
+{ days: "Monday – Sunday", time: "8:00 AM – 8:00 PM" },
+{ days: "Monday – Sunday", time: "8:00 AM – 8:00 PM" }, 
   ],
-  hoursSummary: "Same-day mobile service in most of The Box",
+  hoursSummary: "Open Daily, 8:00 AM – 8:00 PM",
   mobileServiceFee: "$25",
   nav: [
     { label: "Home", href: "/" },
@@ -60,29 +60,29 @@ export const site = {
       label: "Shop Tires",
       href: "/shop/tires",
       children: [
-        { label: "Find your tires", href: "/shop/tires" },
+        { label: "Find Your Tires", href: "/shop/tires" },
         { label: "Deals & Rebates", href: "/deals" },
       ],
     },
     {
       label: "Shop Batteries",
       href: "/shop/batteries",
-      children: [{ label: "Request a battery", href: "/shop/batteries" }],
+      children: [{ label: "Find Your Battery", href: "/shop/batteries" }],
     },
     {
       label: "Services",
       href: "/services",
       children: [
-        { label: "Mobile installation", href: "/services" },
-        { label: "Service pricing", href: "/pricing" },
-        { label: "Request service", href: "/request" },
+        { label: "Mobile Installation", href: "/services" }, 
+        { label: "Service Pricing", href: "/pricing" },
+        { label: "Request Service", href: "/request" },
       ],
     },
     { label: "Deals & Rebates", href: "/deals" },
     { label: "Installation", href: "/services#installation" },
     { label: "FAQ", href: "/faq" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "About Us", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
   ],
   mainRoutes: [
     "/",
@@ -100,80 +100,81 @@ export const site = {
   ctas: {
     shopTires: "Shop Tires",
     shopBatteries: "Shop Batteries",
-    roadsideHelp: "Roadside help",
+    roadsideHelp: "Roadside Assistance",
     requestService: "Request Service",
     callNow: "Call Now",
-    getDirections: "Service Area",
+    getDirections: "Check Your Area",
     viewServices: "View Services",
     textShop: "Text Us",
     submitRequest: "Submit Request",
-    submitOrder: "Submit order request",
+    submitOrder: "Submit Order Request",
     sendMessage: "Send Message",
-    payWithStripe: "Pay with Stripe",
+    payWithStripe: "Make a Payment",
     contactUs: "Contact Us",
-    fullRequestForm: "Full Request Form",
+    fullRequestForm: "Service Request Form",
   },
   forms: {
     demoNote:
-      "Form delivery is not connected yet. Set NEXT_PUBLIC_FORMSPREE_ID in Vercel to email the shop. Call or text for immediate help.",
-    liveNote: "We will review your message during business hours and follow up by phone or text.",
+      "Our online form is temporarily unavailable. Please call or text us for assistance.",
+    liveNote: "Our team will review your message during business hours and contact you shortly.",
     requestSuccessDemo:
-      "Thank you. Your request was recorded on this device (demo). Please call us to confirm — we come to you.",
+      "Your request has not been sent. Please contact us directly for assistance.",
     requestSuccessLive:
-      "Thank you. Your request was sent. We will call or text to confirm — we come to you.",
+      "Thank you! Your service request has been submitted. Our team will contact you to confirm availability and scheduling.",
     messageSuccessDemo:
-      "Thank you. Your message was recorded on this device (demo). Call us if you need help today.",
+      "Your message has not been sent. Please call or text us for assistance.",
     messageSuccessLive:
-      "Thank you. Your message was sent. We will follow up as soon as we can.",
+      "Thank you for contacting GA5 Tire & Battery! Our team will be in touch shortly.",
     orderSuccessDemo:
-      "Thank you. Your order request was recorded on this device (demo). Please call us so we can confirm. We do not charge your credit card until your product ships.",
+     "Your order request has not been submitted. Please contact us directly for assistance.", 
     orderSuccessLive:
-      "Thank you. Your order request was sent. We will reply within 24 hours. We do not charge your credit card until your product ships.",
+      "Thank you for your order request! Our team will contact you to confirm the details and next steps.",
   },
 } as const;
 
 export const homeHowItWorks = [
   {
     step: "1",
-    title: "Find your tires",
-    description: "Search by vehicle or size.",
+    title: "Find Your Tires",
+    description: "Search by vehicle or tire size.",
   },
   {
     step: "2",
-    title: "Select products",
-    description: "Review fitment and price.",
+    title: "Choose Your Tires",
+    description: "Compare brands, prices, and available offers.",
   },
   {
     step: "3",
-    title: "Choose fulfillment",
-    description: "Delivery or eligible installation.",
+    title: "Delivery or Installation",
+    description: "Choose nationwide tire delivery or local mobile installation, where available.",
   },
   {
     step: "4",
-    title: "Complete order",
-    description: "Receive confirmation.",
+    title: "Submit Your Order",
+    description: "Receive confirmation and next steps.",
   },
 ] as const;
 
 export const homeTrustPoints = [
-  { title: "Nationwide shipping", detail: "Direct to you" },
-  { title: "Mobile installation", detail: "In select areas" },
-  { title: "Interstate Batteries", detail: "Shop batteries" },
-  { title: "Coupons and rebates", detail: "See current offers" },
-  { title: "Reliable service", detail: "For your vehicle" },
+    { title: "Nationwide Tire Delivery", detail: "Straight to Your Door" },
+  { title: "Mobile Installation", detail: "Available in Select Areas" },
+  { title: "Automotive Batteries", detail: "Shop Leading Brands" },
+  { title: "Deals & Rebates", detail: "Explore Current Offers" },
+  { title: "Professional Service", detail: "Convenience You Can Trust" },
 ] as const;
 
 /** Schema.org opening hours — mobile business; refine when hours are finalized */
 export const openingHoursSpecification = [
   {
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-    ] as const,
+  dayOfWeek: [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+] as const,
     opens: "08:00",
     closes: "20:00",
   },

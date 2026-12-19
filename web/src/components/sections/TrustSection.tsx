@@ -5,19 +5,19 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 
 const trustPoints = [
   {
-    title: "Local shop you can reach",
+    title: "Nationwide Tire Delivery",
     description:
-      "Talk to real people who know tires and batteries — not a call center queue.",
+    "Shop tires online and have them delivered straight to your door, wherever you are in the United States.", 
   },
   {
-    title: "Clear recommendations",
+    title: "Knowledgeable Customer Support",
     description:
-      "We explain what your vehicle needs and what can wait, so you can decide with confidence.",
+      "Get assistance choosing the right tires and automotive batteries for your vehicle.",
   },
   {
-    title: "Built for daily drivers",
+    title: "Convenient Mobile Installation",
     description:
-      "From sedans and SUVs to work trucks — practical service that keeps you moving.",
+      "Skip the tire shop with mobile tire and battery installation available in select areas throughout Metro Detroit.",
   },
 ];
 
@@ -25,8 +25,8 @@ export function TrustSection() {
   return (
     <Section muted id="trust">
       <SectionHeader
-        title="Why drivers choose GA5"
-        subtitle="Straightforward service from a team that treats your vehicle like our own."
+       title="Why Shop With GA5?"
+        subtitle="Quality products, convenient online shopping, nationwide tire delivery, and local installation options."
         align="center"
         className="mx-auto"
       />
@@ -52,13 +52,13 @@ export function TrustSection() {
         ))}
       </div>
       <p className="mx-auto mt-8 max-w-xl text-center text-sm text-muted">
-        Questions before you visit?{" "}
+        Need help with your purchase or installation?{" "}
         <Link href="/contact" className="font-semibold text-accent hover:underline">
           {site.ctas.contactUs}
         </Link>
         {" · "}
         <Link href="/services" className="font-semibold text-accent hover:underline">
-          {site.ctas.viewServices}
+          View Installation Services
         </Link>
       </p>
     </Section>

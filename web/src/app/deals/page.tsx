@@ -58,7 +58,7 @@ export default function DealsPage() {
           </ul>
           <div className="mt-8 rounded-xl border border-primary/10 bg-white px-4 py-5 shadow-sm sm:px-8 sm:py-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-              Local installation
+            Mobile Battery Installation
             </p>
             <h2 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-primary">
               {pricingCopy.boxPromoTitle}
@@ -67,7 +67,7 @@ export default function DealsPage() {
               {pricingCopy.boxPromoBody}
             </p>
             <p className="mt-3 text-sm font-semibold text-primary">
-              Inside The Box: {site.serviceAreaCitiesPlain}.
+              Eligible Installation Areas: {site.serviceAreaCitiesPlain}.
             </p>
             <div className="mt-6">
               <Button href="/shop/batteries" variant="secondary">

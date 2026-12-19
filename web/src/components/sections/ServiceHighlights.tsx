@@ -9,8 +9,8 @@ export function ServiceHighlights() {
   return (
     <Section id="services">
       <SectionHeader
-        title="Popular services"
-        subtitle="Everyday tire and battery work for commuters, families, and local fleets."
+        title="Mobile Tire & Battery Installation"
+        subtitle="Enjoy convenient mobile tire and battery installation at your home or workplace in select areas throughout Metro Detroit."
       />
       <div className="grid gap-6 sm:grid-cols-2">
         {featuredServices.map((service) => (
@@ -22,7 +22,7 @@ export function ServiceHighlights() {
           href="/services"
           className="text-sm font-semibold text-accent hover:underline"
         >
-          {site.ctas.viewServices} →
+          Explore Installation Services →
         </Link>
       </p>
     </Section>

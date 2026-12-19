@@ -2,25 +2,34 @@
 
 The live site is [https://www.ga5tireandbattery.com](https://www.ga5tireandbattery.com).
 
-Vercel is already connected to this GitHub repository. After a change is saved on the `main` branch, Vercel builds the site in the `web` folder and publishes it. If a build fails, the last successful version stays live.
+Vercel is already connected to this GitHub repository. After a change is saved on the `main` branch by someone Vercel allows to deploy this private repository, Vercel builds the site in the `web` folder and publishes it. If a build fails, the last successful version stays live.
 
 ## One-time access
 
-The GitHub repository is private. Today only the current owner can push. To let GA5, or anyone GA5 chooses, change the site on their own:
+The GitHub repository is private. Today only the current owner can push. A person who will change the site and publish it needs both GitHub access and Vercel access.
+
+GitHub access:
 
 1. Open the repository on GitHub: `coleywithdapoley/GA5-Tire-and-Battery-Inc`.
 2. Go to **Settings → Collaborators**.
 3. Invite each person who should edit the site, with the **Write** role.
 4. Each person accepts the invite from their own GitHub account.
 
-The Write role lets a person commit to `main` and publish. Keep the owner role with whoever should control billing, secrets, and who else can get in.
+Vercel access, because this repository is private:
 
-Optional, if GA5 should also see deploy logs and environment variables:
+Vercel publishes a commit from a private GitHub repository only when that commit's author can deploy the connected Vercel project. Check the plan on the Vercel team that owns `ga-5-tire-and-battery-inc`.
 
-1. Open the Vercel project `ga-5-tire-and-battery-inc`.
-2. Invite the same people to that Vercel team, or transfer the project to a Vercel team GA5 owns.
+If the team is on the Hobby plan, only the team owner can publish. Hobby does not allow another person to deploy a private repository. To let GA5 publish on their own, either transfer the Vercel project to a Vercel account GA5 owns, or move the project to a Pro team.
 
-Stripe secret keys and other private values stay in **Vercel → Project → Settings → Environment Variables**. Keep them out of the repository, email, and chat.
+If the team is on the Pro or Enterprise plan:
+
+1. Each editor creates a Vercel account and connects the same GitHub account they use to commit.
+2. Invite that Vercel account to the team that owns the project, or approve the membership request Vercel creates when they first commit.
+3. After they are on the team, they push a new commit. A commit that was blocked before they joined does not publish later. They need a fresh commit.
+
+The cleanest handoff is for GA5 to own both the GitHub repository and the Vercel project. Then their own commits publish, and the current owner is no longer in the deploy path.
+
+Keep Stripe secret keys and other private values in **Vercel → Project → Settings → Environment Variables**. Keep them out of the repository, email, and chat.
 
 ## How a change goes live
 
@@ -29,7 +38,7 @@ The simplest path, using only a browser:
 1. Open the file on GitHub.
 2. Click the pencil to edit it.
 3. Commit the change to `main`.
-4. Wait for the Vercel check on that commit. When it says the deployment completed, refresh the live site.
+4. Wait for the Vercel check on that commit. When it says the deployment completed, refresh the live site. If Vercel blocks the deployment, the commit author is missing the Vercel access in the section above.
 
 A safer path for a larger change:
 
@@ -37,7 +46,7 @@ A safer path for a larger change:
 2. Commit the edits on that branch.
 3. Open a pull request into `main`.
 4. Vercel posts a preview link on the pull request. The **Website build** check also runs.
-5. Merge the pull request when the preview looks right. Merging publishes the live site.
+5. Merge the pull request when the preview looks right. The merge publishes the live site when the commit author on `main` is allowed to deploy the Vercel project.
 
 Local preview, if someone is working on a computer:
 
@@ -77,14 +86,15 @@ The TireWeb script address is in `web/src/content/tireweb.ts`. Change that file 
 | Formspree inbox | Already connected. Set `NEXT_PUBLIC_FORMSPREE_ID` in Vercel only to send forms to a different inbox |
 | Public site address used after Stripe checkout | `NEXT_PUBLIC_SITE_URL` in Vercel, set to `https://www.ga5tireandbattery.com` |
 
-After changing a Vercel environment variable, redeploy from the Vercel dashboard so the live site picks it up. A content edit in GitHub publishes on its own after the commit lands on `main`.
+After changing a Vercel environment variable, redeploy from the Vercel dashboard so the live site picks it up. A content edit in GitHub publishes after the commit lands on `main`, when the commit author is allowed to deploy the Vercel project.
 
 ## If the live site does not update
 
 1. Confirm the commit is on `main`. A commit that is only on a branch publishes a preview.
 2. Open the commit on GitHub and check the Vercel status.
 3. If the status failed, open the Vercel log, fix the file named in the error, and commit again.
-4. If the commit has no Vercel status, reconnect the GitHub repository to the Vercel project. Set **Root Directory** to `web` and **Framework Preset** to Next.js.
+4. If Vercel says the commit author cannot deploy this private repository, give that author the Vercel access described above, then push a new commit.
+5. If the commit has no Vercel status, reconnect the GitHub repository to the Vercel project. Set **Root Directory** to `web` and **Framework Preset** to Next.js.
 
 ## What stays out of this handoff
 

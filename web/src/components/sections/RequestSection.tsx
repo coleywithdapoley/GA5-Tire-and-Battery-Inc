@@ -21,22 +21,20 @@ export function RequestSection() {
       <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
         <div>
           <SectionHeader
-            title="Request service"
-            subtitle="Call or text for the fastest response. You can also send a quick request below — we will contact you to confirm."
+           title="Request Mobile Installation"
+            subtitle="Contact customer support to check mobile tire and battery installation availability in your area."
             className="mb-0"
           />
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={site.phoneHref}>{site.ctas.callNow}</Button>
-            <Button href={site.smsHref} variant="secondary">
-              {site.ctas.textShop}
-            </Button>
+          
             <Button href="/request" variant="secondary">
-              {site.ctas.fullRequestForm} →
+              Request Installation
             </Button>
           </div>
           <p className="mt-6 text-sm text-muted">
             <Link href="/services" className="font-semibold text-accent hover:underline">
-              View services
+              View Installation Services
             </Link>
             {" · "}
             <Link href="/contact" className="font-semibold text-accent hover:underline">
@@ -51,7 +49,7 @@ export function RequestSection() {
           noValidate
         >
           <p className="text-xs font-medium uppercase tracking-wide text-accent">
-            Quick request
+         Mobile Installation Request
           </p>
           <p className="mt-1 text-sm text-muted">{site.forms.demoNote}</p>
 
@@ -76,7 +74,7 @@ export function RequestSection() {
                   required
                   autoComplete="name"
                   className={inputClassName}
-                  placeholder="Your name"
+                  placeholder="Enter your full name"
                 />
               </FormField>
               <FormField label="Phone" htmlFor="home-phone" required>
@@ -87,13 +85,13 @@ export function RequestSection() {
                   required
                   autoComplete="tel"
                   className={inputClassName}
-                  placeholder={site.phone}
+                  placeholder="Enter your phone number"
                 />
               </FormField>
               <FormField
-                label="What do you need?"
+                label="Installation Details"
                 htmlFor="home-notes"
-                helper="Tire install, battery check, rotation, etc."
+                helper="Tell us your vehicle year, make, model, ZIP code and installation needs."
               >
                 <textarea
                   id="home-notes"
@@ -103,7 +101,7 @@ export function RequestSection() {
                 />
               </FormField>
               <Button type="submit" className="w-full sm:w-auto">
-                {site.ctas.submitRequest}
+                Submit Installation Request
               </Button>
             </div>
           )}

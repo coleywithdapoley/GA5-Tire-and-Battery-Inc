@@ -1,64 +1,71 @@
+
 import { site } from "@/content/site";
 
-/**
- * Published starting rates (from GA5 mockups / client brief).
- * Mobile / call-out fee is added when we come to your location unless a promo says otherwise.
- * Update amounts here when the business confirms changes.
- */
 export const pricingCopy = {
   eyebrow: "Pricing",
   title: "Affordable. Transparent. No Surprises.",
+
   subtitle:
-    "Clear mobile pricing for The Box around Inkster. Battery installation is free inside The Box when you buy the battery from GA5. Tire installation is $18 to $25 per tire. We do not charge your credit card until your product ships.",
-  feeLabel: "Road Service Charge / Call-Out Fee",
+    "Professional mobile tire and battery installation in select service areas. View our standard service rates and installation packages below.",
+
+  feeLabel: "Mobile Service Fee",
   feeAmount: site.mobileServiceFee,
+
   feeNote:
-    "Included in every Common Service Price below. For a battery bought somewhere else, or installed outside The Box, add this call-out once, plus installation and the battery.",
-  boxPromoTitle: "Free Battery Installation In The Box",
+    "A $25 mobile service fee applies once per service visit, not per tire or individual service. Promotional offers may have separate terms.",
+
+  boxPromoTitle: "Free Battery Installation",
+
   boxPromoBody:
-    "Buy the battery from GA5 and we install it free inside The Box. A battery bought somewhere else, or installed outside The Box, is the $25 call-out, plus installation from $49, plus the battery.",
-  tireOffersEyebrow: "Tire search",
-  tireOffersTitle: "Discounts and rebates",
+    "Purchase a qualifying battery from GA5 Tire & Battery and receive free standard battery installation in eligible service areas. Promotional terms and restrictions apply.",
+
+  tireOffersEyebrow: "Tire Savings",
+
+  tireOffersTitle: "Manufacturer Rebates & Offers",
+
   tireOffersBody:
-    "Each manufacturer rebate is listed on its own on Deals. The tire search shows that same offer on the matching tire.",
+    "Explore available manufacturer rebates and special offers on qualifying tires. Eligibility, purchase requirements and expiration dates vary by manufacturer.",
+
   disclaimer:
-    "Prices shown are starting rates for common jobs. We do not charge your credit card until your product ships. Tire installation is charged by vehicle class. Battery installation is free in The Box when you buy the battery from GA5. Pay with Stripe only when GA5 asks for a deposit or invoice payment.",
+    "All prices shown are starting rates. Tires, batteries, fuel and replacement parts are sold separately. Additional charges may apply depending on vehicle type, tire size and service requirements.",
+
   partsNote:
-    "Tire and battery prices on the shop pages are starting prices. We do not charge your credit card until your product ships. Tire installation is $18 to $25 per tire. Battery installation is free in The Box when you buy the battery from GA5.",
-  mountTitle: "Mount · Balance · Install",
+    "Product prices are separate from installation charges unless otherwise stated in a qualifying promotional offer.",
+
+  mountTitle: "Mount, Balance & Install",
+
   mountIntro:
-    "Labor by vehicle class, per tire. These rates apply when we mount and balance, including tires you buy from GA5. The $25 call-out is not added on top of these rates inside The Box.",
+    "Installation packages include mounting, balancing and installation. Prices are based on the total number of tires being installed. A $25 mobile service fee applies once per visit. Tires are sold separately.",
 } as const;
 
-/** Common roadside / service prices — Title Case per client request. */
 export const pricingItems = [
   {
     id: "flat-repair",
     name: "Flat Tire Repair",
-    price: "$25",
-    comeOut: "$50",
-    priceDetail: "$25 repair + $25 call-out",
-    note: "When The Tire Can Be Safely Repaired",
+    price: "$50",
+    comeOut: "$75",
+    priceDetail: "$50 per tire + $25 mobile service fee",
+    note: "When the tire can be safely repaired",
     icon: "repair",
     requestServiceId: "tire-repair",
   },
   {
     id: "tire-change",
-    name: "Tire Change",
-    price: "$35",
-    comeOut: "$60",
-    priceDetail: "$35 change + $25 call-out",
-    note: "Spare Swap Or On-Site Change",
+    name: "Spare Tire Change",
+    price: "$45",
+    comeOut: "$70",
+    priceDetail: "$45 per tire + $25 mobile service fee",
+    note: "Installation of your usable spare tire",
     icon: "tire",
     requestServiceId: "tire-change",
   },
   {
     id: "jump-start",
     name: "Jump Start",
-    price: "$35",
-    comeOut: "$60",
-    priceDetail: "$35 jump + $25 call-out",
-    note: "Get Your Vehicle Started Again",
+    price: "$45",
+    comeOut: "$70",
+    priceDetail: "$45 per vehicle + $25 mobile service fee",
+    note: "Get your vehicle started again",
     icon: "jump",
     requestServiceId: "jump-starts",
   },
@@ -67,71 +74,71 @@ export const pricingItems = [
     name: "Battery Testing",
     price: "$35",
     comeOut: "$60",
-    priceDetail: "$35 test + $25 call-out",
-    note: "Health Check Before You Replace",
+    priceDetail: "$35 per battery + $25 mobile service fee",
+    note: "Check battery health before replacement",
     icon: "test",
     requestServiceId: "batteries",
   },
   {
     id: "battery-replace",
-    name: "Battery Replacement",
-    price: "$49+",
-    comeOut: "$74+",
-    priceDetail: "$49+ labor + $25 call-out. Battery extra.",
-    note: "Labor Starting Price — Battery Cost Separate",
+    name: "Battery Installation",
+    price: "$60+",
+    comeOut: "$85+",
+    priceDetail: "$60+ per battery + $25 mobile service fee",
+    note: "Standard installation. Battery sold separately.",
     icon: "battery",
     requestServiceId: "batteries",
   },
   {
     id: "fuel",
     name: "Fuel Delivery",
-    price: "$45",
-    comeOut: "$70",
-    priceDetail: "$45 delivery + $25 call-out",
-    note: "Enough Fuel To Reach A Station",
+    price: "$50",
+    comeOut: "$75",
+    priceDetail: "$50 per delivery + $25 mobile service fee",
+    note: "Cost of fuel is additional",
     icon: "fuel",
     requestServiceId: "fuel-delivery",
   },
   {
     id: "lockout",
     name: "Lockout Service",
-    price: "$45",
-    comeOut: "$70",
-    priceDetail: "$45 unlock + $25 call-out",
-    note: "Unlock When Keys Are Locked Inside",
+    price: "$50",
+    comeOut: "$75",
+    priceDetail: "$50 per vehicle + $25 mobile service fee",
+    note: "Vehicle entry when keys are locked inside",
     icon: "lockout",
     requestServiceId: "lockouts",
   },
 ] as const;
 
-/** Mount / balance / install by vehicle class (client schedule). */
 export const mountBalanceTiers = [
   {
     id: "class-a",
-    classLabel: "Class A",
-    name: "Compacts",
-    example: "Honda Civic And Similar",
-    price: "$18",
+    classLabel: "1 Tire",
+    name: "Single Tire Installation",
+    example: "$75 total with mobile service fee",
+    price: "$50",
   },
   {
     id: "class-b",
-    classLabel: "Class B",
-    name: "Sedans And Larger Two-Door Vehicles",
-    example: "Camry, Accord, Coupes",
-    price: "$20",
+    classLabel: "2 Tires",
+    name: "Two Tire Installation",
+    example: "$105 total with mobile service fee",
+    price: "$80",
   },
   {
     id: "class-c",
-    classLabel: "Class C",
-    name: "Smaller SUVs",
-    example: "Equinox LT And Similar",
-    price: "$22",
+    classLabel: "3 Tires",
+    name: "Three Tire Installation",
+    example: "$145 total with mobile service fee",
+    price: "$120",
   },
   {
     id: "class-d",
-    classLabel: "Class D",
-    name: "Larger SUVs And Trucks",
-    example: "Tahoe, Escalade, Navigator",
-    price: "$25",
+    classLabel: "Set of 4 Tires",
+    name: "Four Tire Installation",
+    example: "$165 total with mobile service fee",
+    price: "$140",
   },
 ] as const;
+

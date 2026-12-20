@@ -8,87 +8,97 @@ export type Service = {
   imageAlt: string;
 };
 
-/** Mobile roadside services — tap-what-you-need grid */
 export const mobileServices: Service[] = [
   {
     id: "flat-assistance",
     name: "Flat Tire Assistance",
     description:
-      "On-site help when you have a flat — at home, work, or roadside.",
-    benefit: "We come to you so you are not stuck waiting on a tow.",
+      "Convenient mobile assistance for unexpected flat tires at eligible locations.",
+    benefit:
+      "Our team will assess your tire and recommend available repair or replacement options.",
     icon: "repair",
     image: "/images/service-flat-tire.jpg",
-    imageAlt: "Flat tire roadside assistance",
+    imageAlt: "Mobile flat tire assistance",
   },
   {
     id: "tire-change",
-    name: "Tire Change",
+    name: "Spare Tire Installation",
     description:
-      "Swap a spare or mount a replacement tire where your vehicle is.",
-    benefit: "Get back moving without driving on a damaged tire.",
+      "Professional installation of your usable spare tire when you experience a flat or damaged tire.",
+    benefit:
+      "Convenient on-site assistance without visiting a traditional tire shop.",
     icon: "tire",
     image: "/images/service-tire-change-branded.jpg",
-    imageAlt: "On-site tire change service",
+    imageAlt: "Professional mobile spare tire installation",
   },
   {
     id: "tire-repair",
-    name: "Tire Repair",
+    name: "Professional Tire Repair",
     description:
-      "Puncture assessment and repair when the tire can be safely fixed.",
-    benefit: "Honest call — repair when it makes sense, replace when it does not.",
+      "On-site tire inspection and puncture repair when the tire is eligible for safe repair.",
+    benefit:
+      "Receive an honest assessment of whether your tire can be repaired or needs replacement.",
     icon: "repair",
     image: "/images/service-tire-repair.jpg",
-    imageAlt: "Professional tire puncture repair",
+    imageAlt: "Professional automotive tire puncture repair",
   },
   {
     id: "batteries",
-    name: "Batteries",
+    name: "Battery Testing & Installation",
     description:
-      "Testing and replacement so a weak battery does not leave you stranded.",
-    benefit: "Know if you need a new battery before you are stuck.",
+      "Professional automotive battery testing, replacement and mobile installation in select service areas.",
+    benefit:
+      "Find the right replacement battery and enjoy convenient installation at your location.",
     icon: "battery",
     image: "/images/service-batteries-branded.jpg",
-    imageAlt: "Mobile car battery testing and replacement",
+    imageAlt: "Mobile automotive battery testing and installation",
   },
   {
     id: "jump-starts",
-    name: "Jump Starts",
-    description: "Mobile jump start when your vehicle will not turn over.",
-    benefit: "Quick help when you just need to get going again.",
+    name: "Battery Jump-Start",
+    description:
+      "Mobile jump-start assistance for vehicles experiencing a discharged battery.",
+    benefit:
+      "Convenient local assistance, subject to technician availability.",
     icon: "jump",
     image: "/images/service-jump-start.jpg",
-    imageAlt: "Mobile jump start service",
+    imageAlt: "Mobile vehicle battery jump-start service",
   },
   {
     id: "fuel-delivery",
-    name: "Fuel Delivery",
-    description: "Emergency fuel when you run out away from a station.",
-    benefit: "We bring enough fuel to get you to a safe fill-up.",
+    name: "Emergency Fuel Delivery",
+    description:
+      "Local fuel delivery assistance when your vehicle runs out of fuel at an eligible location.",
+    benefit:
+      "Get assistance without having to leave your vehicle to find a gas station. Fuel costs are additional.",
     icon: "fuel",
     image: "/images/service-fuel-branded.jpg",
-    imageAlt: "Emergency fuel delivery",
+    imageAlt: "Emergency vehicle fuel delivery service",
   },
   {
     id: "lockouts",
-    name: "Lockout Service",
-    description: "Help when your keys are locked inside the vehicle.",
-    benefit: "Professional unlock service without unnecessary damage.",
+    name: "Vehicle Lockout Assistance",
+    description:
+      "Professional assistance when your keys are locked inside your vehicle.",
+    benefit:
+      "Convenient on-site assistance without an unnecessary trip to a repair shop.",
     icon: "lockout",
     image: "/images/service-lockout-branded.jpg",
-    imageAlt: "Vehicle lockout unlock service",
+    imageAlt: "Professional vehicle lockout assistance",
   },
   {
     id: "mount-balance",
-    name: "Mounting & Balancing",
-    description: "On-site mounting and balancing with our mobile truck.",
-    benefit: "Shop-quality work brought to your location.",
+    name: "Mobile Tire Installation",
+    description:
+      "Professional tire mounting, balancing and installation brought directly to your eligible location.",
+    benefit:
+      "Skip the tire shop and enjoy convenient installation with our fully equipped mobile service truck.",
     icon: "mount",
     image: "/images/service-mount-balance-branded.jpg",
-    imageAlt: "Mobile tire mounting and balancing",
+    imageAlt: "Mobile tire mounting, balancing and installation",
   },
 ];
 
-/** Kept for request form options and any legacy imports */
 export type ServiceCategory = {
   id: string;
   title: string;
@@ -99,15 +109,33 @@ export type ServiceCategory = {
 export const serviceCategories: ServiceCategory[] = [
   {
     id: "mobile",
-    title: "Mobile roadside services",
-    subtitle: "We come to you in The Box around Inkster.",
-    services: mobileServices,
+    title: "Mobile Installation & Maintenance",
+    subtitle:
+      "Professional tire and battery installation brought directly to your home, workplace or another eligible location throughout The Box and select surrounding communities.",
+    services: [
+      mobileServices[7],
+      mobileServices[3],
+      mobileServices[2],
+    ],
+  },
+  {
+    id: "roadside",
+    title: "Roadside Assistance",
+    subtitle:
+      "Convenient local assistance when unexpected vehicle problems occur. Services are subject to location eligibility and technician availability. Interstate highway service is not available.",
+    services: [
+      mobileServices[0],
+      mobileServices[1],
+      mobileServices[4],
+      mobileServices[5],
+      mobileServices[6],
+    ],
   },
 ];
 
 export const featuredServices: Service[] = [
-  mobileServices[0],
+  mobileServices[7],
   mobileServices[3],
-  mobileServices[4],
-  mobileServices[5],
+  mobileServices[2],
+  mobileServices[1],
 ];

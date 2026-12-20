@@ -1,24 +1,41 @@
+
 export const contactCopy = {
-  heroEyebrow: "Service area & contact",
-  heroTitle: "We come to you in The Box",
+  heroEyebrow: "Mobile Installation & Service Areas",
+
+  heroTitle: "We Bring Installation to You",
+
   heroSubtitle:
-    "Mobile tire and battery help based out of Inkster. Call, text, or request service — we meet you at home, work, or roadside.",
-  responseTitle: "Typical response",
-  infoTitle: "Reach the team",
+    "Convenient mobile tire and battery installation at your home, workplace or other eligible location throughout select Metro Detroit communities.",
+
+  responseTitle: "Typical Response Time",
+
+  infoTitle: "Contact Our Team",
+
   infoSubtitle:
-    "Phone is fastest for urgent roadside help. Use the request form when you can wait for a callback.",
-  mapTitle: "Service area map",
+    "Contact us for installation availability, service pricing, scheduling or general questions.",
+
+  mapTitle: "Mobile Installation Coverage Map",
+
   mapSubtitle:
-    "The red line is The Box — the radius of cities we treat as standard service: I-275 west, I-94 south, M-39 east, I-96 north.",
-  mapPlaceholderLabel: "The Box service area",
-  mapPlaceholderHint: "Open the full map for directions to our base area.",
-  citiesTitle: "Cities we serve",
+    "The highlighted area represents our standard mobile installation coverage in Metro Detroit, bordered by I-275, I-94, M-39 and I-96.",
+
+  mapPlaceholderLabel: "Mobile installation service area",
+
+  mapPlaceholderHint:
+    "View our coverage map to check if your location is within our standard service area.",
+
+  citiesTitle: "Communities We Serve",
+
   citiesIntro:
-    "These are the cities inside The Box and on the flyer list. Outside The Box is still available — a travel fee may apply.",
-  trustTitle: "Real people, mobile truck",
+    "We provide mobile tire and battery installation throughout select Metro Detroit communities. Locations outside our standard service area may be accommodated upon request. Additional travel fees may apply.",
+
+  trustTitle: "Professional Installation at Your Location",
+
   trustBody:
-    "You talk to our team — not a call center. We bring the truck to you so you do not have to wait at a shop.",
-  formTitle: "General question",
+    "Skip the trip to the tire shop. Our fully equipped mobile service truck brings professional tire and battery installation directly to your location.",
+
+  formTitle: "Have a Question?",
+
   formSubtitle:
-    "Not for emergency roadside help — use Request Service or call. This form is for coverage, pricing, or other questions.",
+    "Contact our team for questions about service coverage, installation pricing, scheduling or availability.",
 } as const;

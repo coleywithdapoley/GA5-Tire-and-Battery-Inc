@@ -220,7 +220,7 @@ export const faqSections: readonly {
       },
       {
         question: "Which areas do you service?",
-        answer: `Our local service coverage includes select communities in and around ${site.serviceAreaCitiesPlain}. Visit our Service Area page or contact us to confirm availability for your ZIP code.`,
+        answer: `Our local service coverage includes select communities in and around ${site.serviceAreaCitiesPlain}. If your ZIP code is in The Box, you can get mobile installation with no additional travel charge. Enter your ZIP code on our availability page or contact us to confirm installation for your address.`,
       },
       {
         question: "Can I request installation outside The Box?",

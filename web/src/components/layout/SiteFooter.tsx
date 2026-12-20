@@ -22,6 +22,7 @@ const footerColumns = [
     title: "Local Services",
     links: [
       { label: "Mobile Installation", href: "/services" },
+      { label: "Check Your Area", href: "/availability" },
       { label: "The Box", href: "/contact" },
       { label: "Service Pricing", href: "/pricing" },
       { label: "Roadside Assistance", href: "/services" },

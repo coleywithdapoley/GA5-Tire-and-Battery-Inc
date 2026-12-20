@@ -41,7 +41,7 @@ export function HeroSection() {
               </Button>
             </div>
             <p className="mt-4 text-sm text-primary">
-              <Link href="/contact" className="font-bold text-accent hover:underline">
+              <Link href="/availability" className="font-bold text-accent hover:underline">
                 Check Installation Availability
               </Link>
             </p>

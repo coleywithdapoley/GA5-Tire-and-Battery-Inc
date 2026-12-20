@@ -74,6 +74,7 @@ export const site = {
       href: "/services",
       children: [
         { label: "Mobile Installation", href: "/services" }, 
+        { label: "Check Your Area", href: "/availability" },
         { label: "Service Pricing", href: "/pricing" },
         { label: "Request Service", href: "/request" },
       ],
@@ -92,6 +93,7 @@ export const site = {
     "/services",
     "/pricing",
     "/request",
+    "/availability",
     "/contact",
     "/about",
     "/partners",

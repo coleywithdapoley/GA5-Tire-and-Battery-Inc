@@ -13,6 +13,8 @@ answer:
   question: "How Do I Check Installation Availability?",
 answer:
   "Enter your ZIP code on our website to check mobile installation availability in your area.",
+  href: "/availability",
+  linkLabel: "Check Installation Availability",
   },
   {
   question: "How Do I Track My Order?",
@@ -77,7 +79,7 @@ export function HomeHowItWorks() {
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
               Enjoy convenient mobile tire and battery installation at your home or workplace in select areas throughout Metro Detroit.
             </p>
-            <Link href="/contact" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
+            <Link href="/availability" className="mt-3 inline-block text-sm font-bold text-accent hover:underline">
               Check Installation Availability
             </Link>
           </div>
@@ -99,7 +101,17 @@ export function HomeHowItWorks() {
                   </span>
                 </span>
               </summary>
-              <p className="pb-4 text-sm leading-relaxed text-muted">{item.answer}</p>
+              <p className="pb-4 text-sm leading-relaxed text-muted">
+                {item.answer}
+                {"href" in item && item.href ? (
+                  <>
+                    {" "}
+                    <Link href={item.href} className="font-bold text-accent hover:underline">
+                      {item.linkLabel}
+                    </Link>
+                  </>
+                ) : null}
+              </p>
             </details>
           ))}
         </div>

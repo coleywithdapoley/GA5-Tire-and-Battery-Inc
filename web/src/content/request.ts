@@ -1,12 +1,14 @@
 import { mobileServices } from "@/content/services";
-import { site } from "@/content/site";
 
 export const serviceRequestOptions = [
   ...mobileServices.map((service) => ({
     value: service.id,
     label: service.name,
   })),
-  { value: "general", label: "Not sure — call me" },
+  {
+    value: "general",
+    label: "Not sure - I need assistance",
+  },
 ];
 
 export const preferredTimeOptions = [
@@ -14,39 +16,49 @@ export const preferredTimeOptions = [
   { value: "morning", label: "Morning" },
   { value: "afternoon", label: "Afternoon" },
   { value: "evening", label: "Evening" },
-  { value: "flexible", label: "Flexible — you suggest a time" },
+  { value: "flexible", label: "Flexible availability" },
 ];
 
 export const whatHappensNext = [
   {
     step: "1",
-    title: "Request service",
-    description: "Tell us what you need, your vehicle, and where you are.",
+    title: "Submit Your Request",
+    description:
+      "Tell us which service you need, provide your vehicle information and preferred service location.",
   },
   {
     step: "2",
-    title: "We confirm",
-    description: "We call or text to confirm details and arrival window.",
+    title: "Confirm Pricing & Availability",
+    description:
+      "Our team will contact you to review your request, confirm pricing and discuss technician availability.",
   },
   {
     step: "3",
-    title: "We come to you",
-    description: "Our mobile truck meets you at home, work, or roadside.",
+    title: "Schedule Your Service",
+    description:
+      "Once your service is confirmed, we arrange an appointment at your preferred eligible location.",
   },
   {
     step: "4",
-    title: "Back on the road",
-    description: "No shop wait — we get you moving again.",
+    title: "We Bring the Service to You",
+    description:
+      "Enjoy convenient professional mobile service without the hassle of visiting a traditional tire shop.",
   },
 ];
 
 export const requestCopy = {
-  heroTitle: "Request mobile service",
+  heroTitle: "Request Mobile Installation or Service",
+
   heroSubtitle:
-    "Tell us what you need and where you are. We come to you in The Box around Inkster — we will call or text to confirm.",
-  formTitle: "Service request",
-  formSubtitle: "Required fields are marked with *. Urgent? Call us now.",
+    "Schedule convenient mobile tire and battery installation or request roadside assistance throughout The Box and select surrounding Metro Detroit communities.",
+
+  formTitle: "How Can We Help You?",
+
+  formSubtitle:
+    "Complete the service request below. Our team will contact you to confirm pricing, coverage and availability.",
+
   trustNote:
-    "For flats, dead batteries, or lockouts that need help right away, call — it is faster than the form.",
-  callPrompt: "Need help right now?",
+    "For immediate assistance with a flat tire, dead battery or vehicle lockout, please call us directly to check technician availability. Submitting a request does not guarantee an appointment or immediate dispatch.",
+
+  callPrompt: "Need Immediate Roadside Assistance?",
 } as const;

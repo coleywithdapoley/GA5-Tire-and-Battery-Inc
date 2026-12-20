@@ -50,6 +50,16 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
   const [brandUnavailable, setBrandUnavailable] = useState(false);
 
   useEffect(() => {
+    const container = containerRef.current;
+    const flow = (window as Window & { TireFlow?: { init?: () => void } }).TireFlow;
+
+    // Client navigation keeps the TireWeb script loaded, so initialize the new container.
+    if (container && container.childElementCount === 0 && typeof flow?.init === "function") {
+      flow.init();
+    }
+  }, []);
+
+  useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 

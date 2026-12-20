@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
@@ -8,7 +9,7 @@ import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden bg-white text-primary">
-      <div className="relative mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-16">
         <Stagger className="flex flex-col" stagger={0.11} delayChildren={0.08}>
           <StaggerItem>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
@@ -46,6 +47,18 @@ export function HeroSection() {
             </p>
           </StaggerItem>
         </Stagger>
+
+        <div className="overflow-hidden rounded-xl border border-primary/10 bg-primary shadow-sm">
+          <Image
+            src="/images/hero-shop-tires-batteries.jpg"
+            alt="Tire and Interstate Batteries battery in front of the Detroit skyline"
+            width={1179}
+            height={391}
+            className="h-auto w-full"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            priority
+          />
+        </div>
       </div>
     </section>
   );

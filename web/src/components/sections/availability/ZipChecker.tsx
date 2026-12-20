@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { availabilityCopy } from "@/content/availability";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
@@ -43,11 +43,17 @@ export function ZipChecker({ initialZip = "" }: ZipCheckerProps) {
     const checked = checkZipAvailability(startingZip);
     return checked.coverage === "invalid" ? null : checked;
   });
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const locationLabel = useMemo(() => {
     if (!result?.zip) return null;
     if (result.city) return `${result.zip} · ${result.city}, MI`;
     return result.zip;
+  }, [result]);
+
+  useEffect(() => {
+    if (!result) return;
+    resultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [result]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -109,7 +115,7 @@ export function ZipChecker({ initialZip = "" }: ZipCheckerProps) {
         </Button>
       </form>
 
-      <div className="mt-6" aria-live="polite">
+      <div className="mt-6 scroll-mb-24" aria-live="polite" ref={resultRef}>
         {result && result.coverage !== "invalid" ? (
           <div
             className={cn(
@@ -143,7 +149,7 @@ export function ZipChecker({ initialZip = "" }: ZipCheckerProps) {
                 <>
                   <Button href="/request">{availabilityCopy.requestCta}</Button>
                   <Button href={site.phoneHref} variant="secondary">
-                    Call {site.phone}
+                    {site.ctas.callNow}
                   </Button>
                 </>
               )}

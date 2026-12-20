@@ -43,128 +43,201 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-primary/10 bg-surface-muted text-primary">
+    <footer
+      className="w-full"
+      style={{
+        background: "#0B1D35",
+        color: "#FFFFFF",
+      }}
+    >
+      {/* RED PROMOTIONAL STRIP */}
 
-      <div className="bg-primary px-4 py-5 text-center text-white">
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
+      <div
+        className="w-full px-4 py-6 text-center"
+        style={{
+          background: "#CF1235",
+          color: "#FFFFFF",
+        }}
+      >
+        <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-3">
           <div>
-            <p className="text-base font-extrabold uppercase">
+            <p className="text-base font-extrabold uppercase text-white">
               Free Nationwide Tire Shipping
             </p>
-            <p className="mt-1 text-xs text-white/80">
-              Delivered straight to your door
+            <p className="mt-1 text-sm text-white">
+              Delivered straight to your door on eligible orders
             </p>
           </div>
 
           <div>
-            <p className="text-base font-extrabold uppercase">
+            <p className="text-base font-extrabold uppercase text-white">
               Convenient Mobile Installation
             </p>
-            <p className="mt-1 text-xs text-white/80">
+            <p className="mt-1 text-sm text-white">
               Available in select Metro Detroit areas
             </p>
           </div>
 
           <div>
-            <p className="text-base font-extrabold uppercase">
+            <p className="text-base font-extrabold uppercase text-white">
               Quality Tires & Batteries
             </p>
-            <p className="mt-1 text-xs text-white/80">
+            <p className="mt-1 text-sm text-white">
               Shop trusted automotive brands
             </p>
           </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      {/* DARK NAVY FOOTER */}
 
-        <div className="max-w-xl">
-          <p className="text-xl font-extrabold">
-            {site.name}
-          </p>
+      <div
+        className="w-full"
+        style={{
+          background: "#0B1D35",
+          color: "#FFFFFF",
+        }}
+      >
+        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8">
 
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            Your online destination for quality tires and automotive
-            batteries. Enjoy free nationwide tire shipping,
-            competitive prices, manufacturer rebates, and convenient
-            mobile tire and battery installation in select areas
-            throughout Metro Detroit, Michigan.
-          </p>
+          {/* COMPANY INFORMATION AND NEWSLETTER */}
 
-          <div className="mt-6">
-            <p className="mb-2 text-base font-bold">
-              Stay Connected & Save
-            </p>
-            <p className="mb-3 text-sm text-muted">
-              Sign up for exclusive offers, tire deals, and manufacturer rebates.
-            </p>
-            <NewsletterSignup />
-          </div>
-        </div>
+          <div className="grid gap-10 lg:grid-cols-2">
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {footerColumns.map((column) => (
-            <div key={column.title}>
-              <p className="text-sm font-extrabold uppercase tracking-wide text-primary">
-                {column.title}
+            <div>
+              <p className="text-2xl font-extrabold text-white">
+                {site.name}
               </p>
 
-              <ul className="mt-4 space-y-3 text-sm">
-                {column.links.map((item) => (
-                  <li key={item.href + item.label}>
-                    <Link
-                      href={item.href}
-                      className="text-primary/85 hover:text-accent"
-                    >
-                      {item.label}
-                    </Link>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#DCE5F0]">
+                Your online destination for quality tires and automotive
+                batteries. Shop competitive prices, manufacturer rebates,
+                and free nationwide shipping on eligible tire orders.
+                Enjoy convenient mobile tire and battery installation
+                in select areas throughout Metro Detroit.
+              </p>
+
+              <p className="mt-4 text-base font-semibold text-white">
+                Dearborn, Michigan
+              </p>
+
+              <p className="mt-1 text-sm text-[#DCE5F0]">
+                Serving customers nationwide.
+              </p>
+            </div>
+
+            <div>
+              <p className="mb-4 text-xl font-extrabold text-white">
+                Stay Connected & Save
+              </p>
+
+              <div className="rounded-lg bg-white p-5 text-[#0B1D35]">
+                <NewsletterSignup />
+              </div>
+            </div>
+
+          </div>
+
+          {/* FOOTER NAVIGATION */}
+
+          <div
+            className="mt-10 grid gap-8 border-t pt-10 sm:grid-cols-2 lg:grid-cols-4"
+            style={{ borderColor: "#40536D" }}
+          >
+            {footerColumns.map((column) => (
+              <div key={column.title}>
+
+                <p className="text-base font-extrabold uppercase tracking-wide text-white">
+                  {column.title}
+                </p>
+
+                <ul className="mt-5 space-y-3 text-sm">
+                  {column.links.map((item) => (
+                    <li key={item.href + item.label}>
+                      <Link
+                        href={item.href}
+                        className="text-[#DCE5F0] transition-colors hover:text-white hover:underline"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+
+              </div>
+            ))}
+          </div>
+
+          {/* CONTACT INFORMATION */}
+
+          <address
+            className="mt-10 grid gap-8 border-t pt-8 text-sm not-italic text-white sm:grid-cols-2"
+            style={{ borderColor: "#40536D" }}
+          >
+
+            <div className="space-y-3">
+              <p className="text-base font-extrabold uppercase text-white">
+                Contact GA5
+              </p>
+
+              <p className="text-[#DCE5F0]">
+                Dearborn, Michigan
+              </p>
+
+              <p className="text-[#DCE5F0]">
+                Mobile installation in select Metro Detroit areas
+              </p>
+
+              <p>
+                <a
+                  href={site.phoneHref}
+                  className="text-lg font-bold text-white hover:underline"
+                >
+                  {site.phone}
+                </a>
+              </p>
+
+              <p>
+                <a
+                  href={site.emailHref}
+                  className="text-[#DCE5F0] hover:text-white hover:underline"
+                >
+                  {site.email}
+                </a>
+              </p>
+            </div>
+
+            <div>
+              <p className="mb-3 text-base font-extrabold uppercase text-white">
+                Business Hours
+              </p>
+
+              <ul className="space-y-2 text-[#DCE5F0]">
+                {site.hours.map((row) => (
+                  <li key={row.days}>
+                    <span className="font-semibold text-white">
+                      {row.days}:
+                    </span>{" "}
+                    {row.time}
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
+
+          </address>
+
+          {/* COPYRIGHT */}
+
+          <div
+            className="mt-10 border-t pt-6 text-center"
+            style={{ borderColor: "#40536D" }}
+          >
+            <p className="text-sm text-[#DCE5F0]">
+              © {year} {site.name}. All rights reserved.
+            </p>
+          </div>
+
         </div>
-
-        <address className="mt-10 space-y-2 text-sm not-italic text-primary/85">
-          <p className="font-bold uppercase">
-            Contact GA5
-          </p>
-
-          <p>Serving customers nationwide</p>
-          <p>Mobile installation in select Metro Detroit areas</p>
-
-          <p>
-            <a
-              href={site.phoneHref}
-              className="font-semibold text-primary hover:text-accent"
-            >
-              {site.phone}
-            </a>
-            {" · "}
-            <a
-              href={site.emailHref}
-              className="hover:text-accent"
-            >
-              {site.email}
-            </a>
-          </p>
-
-          <ul className="space-y-1 text-muted">
-            {site.hours.map((row) => (
-              <li key={row.days}>
-                <span className="font-medium text-primary">
-                  {row.days}:
-                </span>{" "}
-                {row.time}
-              </li>
-            ))}
-          </ul>
-        </address>
-
-        <p className="mt-10 border-t border-primary/10 pt-6 text-center text-xs text-muted sm:text-left">
-          © {year} {site.name}. All rights reserved.
-        </p>
-
       </div>
     </footer>
   );

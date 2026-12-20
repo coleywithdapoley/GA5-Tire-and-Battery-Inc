@@ -1,12 +1,15 @@
+
 "use client";
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { tireWidgetContainerId, tireWidgetScriptUrl } from "@/content/tireweb";
+import {
+  tireWidgetContainerId,
+  tireWidgetScriptUrl,
+} from "@/content/tireweb";
 import { OPEN_CART_KEY, openTireCart } from "@/lib/tireCart";
 
-// If the Tireweb widget has not rendered after this long, show the fallback.
 const LOAD_TIMEOUT_MS = 15000;
 
 export function TireSearchWidget() {
@@ -18,75 +21,132 @@ export function TireSearchWidget() {
     const el = containerRef.current;
     if (!el) return;
 
-    // The widget injects its UI into the container; mark it loaded once it has content.
-    const observer = new MutationObserver(() => {
-        if (el.childElementCount > 0) {
-        setLoaded(true);
-        observer.disconnect();
+    let timer: number | undefined;
+    let cartTimer: number | undefined;
+
+    const checkContent = () => {
+      if (el.childElementCount === 0) return;
+
+      setLoaded(true);
+      setFailed(false);
+      observer.disconnect();
+
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+      }
+
+      try {
         if (sessionStorage.getItem(OPEN_CART_KEY) === "1") {
           sessionStorage.removeItem(OPEN_CART_KEY);
-          window.setTimeout(() => openTireCart(), 300);
-        }
-      }
-    });
-    observer.observe(el, { childList: true, subtree: true });
 
-    const timer = window.setTimeout(() => setFailed(true), LOAD_TIMEOUT_MS);
+          cartTimer = window.setTimeout(() => {
+            openTireCart();
+          }, 300);
+        }
+      } catch {
+        // Storage may be unavailable in some browsers.
+      }
+    };
+
+    const observer = new MutationObserver(checkContent);
+
+    observer.observe(el, {
+      childList: true,
+      subtree: true,
+    });
+
+    timer = window.setTimeout(() => {
+      setFailed(true);
+    }, LOAD_TIMEOUT_MS);
+
+    checkContent();
 
     return () => {
       observer.disconnect();
-      window.clearTimeout(timer);
+
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+      }
+
+      if (cartTimer !== undefined) {
+        window.clearTimeout(cartTimer);
+      }
     };
   }, []);
 
-  const showFallback = failed && !loaded;
   const showLoading = !loaded && !failed;
+  const showFallback = failed && !loaded;
 
   return (
     <>
-      {/* Tireweb guide: the script must load before the container it renders into. */}
       <Script
         src={tireWidgetScriptUrl}
         strategy="afterInteractive"
         onError={() => setFailed(true)}
       />
 
-      <div id="tire-search" className="scroll-mt-24 rounded-xl border border-primary/10 bg-white p-4 shadow-md sm:p-6">
-        <div className="relative min-h-[32rem]">
-          {showLoading ? (
-            <p
-              role="status"
-              className="absolute inset-0 flex items-center justify-center text-sm text-muted"
-            >
-              Loading tire search...
+      <div
+        id="tire-search"
+        className="mx-auto w-full min-w-0 max-w-6xl scroll-mt-24"
+      >
+        {showLoading && (
+          <div
+            role="status"
+            className="flex items-center justify-center gap-3 py-8 text-sm text-muted"
+          >
+            <span
+              className="h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent"
+              aria-hidden="true"
+            />
+            Loading tire search...
+          </div>
+        )}
+
+        {showFallback && (
+          <div
+            role="alert"
+            className="mx-auto mb-4 max-w-lg rounded-lg border border-primary/10 bg-white p-5 text-center"
+          >
+            <p className="font-semibold text-primary">
+              Tire search is taking longer than expected.
             </p>
-          ) : null}
 
-          {showFallback ? (
-            <div
-              role="alert"
-              className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center"
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-4 rounded-md bg-primary px-5 py-2 text-sm font-semibold text-white"
             >
-              <p className="text-base font-semibold text-primary">
-                The tire search is taking longer than expected.
-              </p>
-              <p className="text-sm text-muted">
-                Call{" "}
-                <a href={site.phoneHref} className="font-semibold text-accent underline">
-                  {site.phone}
-                </a>{" "}
-                or{" "}
-                <a href="/shop/tires#tire-request" className="font-semibold text-accent underline">
-                  send a request
-                </a>{" "}
-                and we will confirm your tires.
-              </p>
-            </div>
-          ) : null}
+              Retry Tire Search
+            </button>
 
-          <div id={tireWidgetContainerId} ref={containerRef} />
-        </div>
+            <p className="mt-4 text-sm text-muted">
+              Need assistance? Call{" "}
+              <a
+                href={site.phoneHref}
+                className="font-semibold text-accent underline"
+              >
+                {site.phone}
+              </a>{" "}
+              or{" "}
+              <a
+                href="/shop/tires#tire-request"
+                className="font-semibold text-accent underline"
+              >
+                request tires online
+              </a>
+              .
+            </p>
+          </div>
+        )}
+
+        <div
+          id={tireWidgetContainerId}
+          ref={containerRef}
+          className="w-full min-w-0"
+        />
       </div>
     </>
   );
 }
+
+

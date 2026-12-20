@@ -129,7 +129,7 @@ export const pageSeo = {
   availability: {
     title: "Check Installation Availability",
     description:
-      "Enter your ZIP code to check GA5 Tire and Battery Inc mobile installation availability in The Box around Inkster and nearby Metro Detroit communities.",
+      "Enter your ZIP code to check GA5 Tire and Battery Inc mobile installation availability. ZIP codes in The Box can get serviced with no additional travel charge.",
     path: "/availability",
     keywords: [
       ...defaultKeywords,

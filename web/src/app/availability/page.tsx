@@ -4,7 +4,7 @@ import { ZipChecker } from "@/components/sections/availability/ZipChecker";
 import { Button } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { availabilityCopy } from "@/content/availability";
+import { availabilityCopy, inBoxZipsByCity } from "@/content/availability";
 import { site } from "@/content/site";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
@@ -42,6 +42,28 @@ export default async function AvailabilityPage({
         <ZipChecker initialZip={initialZip} />
       </Section>
 
+      <Section className="pb-8 pt-0 sm:pb-12">
+        <div className="mx-auto max-w-3xl rounded-xl border border-primary/10 bg-white p-5 shadow-sm sm:p-8">
+          <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-2xl">
+            {availabilityCopy.zipListTitle}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            {availabilityCopy.zipListIntro}
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {inBoxZipsByCity.map((group) => (
+              <li
+                key={group.city}
+                className="rounded-lg border border-primary/10 bg-surface-muted px-4 py-3"
+              >
+                <p className="text-sm font-bold text-primary">{group.city}</p>
+                <p className="mt-1 text-sm text-muted">{group.zips.join(", ")}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
       <Section className="pb-16 pt-0">
         <div className="overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm">
           <Image
@@ -55,8 +77,9 @@ export default async function AvailabilityPage({
           <div className="border-t border-primary/10 px-4 py-4 sm:px-5">
             <p className="text-sm text-muted">
               Standard coverage is The Box: {site.serviceAreaCitiesPlain}.
-              Installation outside this area may be available for an additional
-              travel fee.
+              ZIP codes in The Box can get serviced with no additional travel
+              charge. Installation outside this area may be available for an
+              additional travel fee.
             </p>
             <p className="mt-3">
               <Link

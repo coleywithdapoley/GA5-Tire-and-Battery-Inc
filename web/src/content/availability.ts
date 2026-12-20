@@ -4,17 +4,20 @@ export const availabilityCopy = {
   eyebrow: "Mobile Installation",
   title: "Check Installation Availability",
   subtitle:
-    "Enter your ZIP code to see whether mobile tire and battery installation is available in your area.",
+    "Enter your ZIP code to see whether you are in The Box. Matching ZIP codes can get mobile installation with no additional travel charge.",
   formTitle: "ZIP Code Checker",
   formSubtitle:
-    "The Box is our standard mobile installation area in Metro Detroit. ZIP results are a guide — we confirm your exact address when you request service.",
+    "If your ZIP code is in The Box, mobile installation is available with no additional travel charge. ZIP results are a guide — we confirm your exact address when you request service.",
   zipLabel: "ZIP code",
   zipHelper: "Enter a five-digit U.S. ZIP code.",
   submit: "Check Availability",
   invalidZip: "Please enter a valid five-digit ZIP code.",
   inBoxTitle: "You're in The Box",
   inBoxBody:
-    "Standard mobile tire and battery installation is available in this ZIP code. Request service and our team will confirm scheduling for your address.",
+    "This ZIP code is in The Box. You can get mobile tire and battery installation with no additional travel charge. Request service and our team will confirm scheduling for your address.",
+  zipListTitle: "ZIP codes in The Box",
+  zipListIntro:
+    "If your ZIP code is on this list, you are in The Box and can get serviced with no additional travel charge.",
   nearbyTitle: "Nearby — travel fee may apply",
   nearbyBody:
     "This ZIP code is outside The Box. Mobile installation may still be available depending on location, technician availability, and an additional travel fee.",
@@ -34,24 +37,39 @@ export type ServiceZip = {
   city: string;
 };
 
-/** Standard coverage ZIPs for communities inside The Box. */
+/**
+ * ZIP codes for communities inside The Box.
+ * A match means standard mobile installation with no additional travel charge.
+ */
 export const inBoxZips: readonly ServiceZip[] = [
-  { zip: "48141", city: "Inkster" },
+  { zip: "48125", city: "Dearborn Heights" },
+  { zip: "48127", city: "Dearborn Heights" },
   { zip: "48135", city: "Garden City" },
   { zip: "48136", city: "Garden City" },
-  { zip: "48185", city: "Westland" },
-  { zip: "48186", city: "Westland" },
+  { zip: "48141", city: "Inkster" },
   { zip: "48150", city: "Livonia" },
   { zip: "48151", city: "Livonia" },
   { zip: "48152", city: "Livonia" },
   { zip: "48153", city: "Livonia" },
   { zip: "48154", city: "Livonia" },
-  { zip: "48125", city: "Dearborn Heights" },
-  { zip: "48127", city: "Dearborn Heights" },
+  { zip: "48184", city: "Wayne" },
+  { zip: "48185", city: "Westland" },
+  { zip: "48186", city: "Westland" },
   { zip: "48239", city: "Redford Twp" },
   { zip: "48240", city: "Redford Twp" },
-  { zip: "48184", city: "Wayne" },
 ] as const;
+
+export const inBoxZipsByCity = inBoxZips.reduce<
+  { city: string; zips: string[] }[]
+>((groups, entry) => {
+  const existing = groups.find((group) => group.city === entry.city);
+  if (existing) {
+    existing.zips.push(entry.zip);
+    return groups;
+  }
+  groups.push({ city: entry.city, zips: [entry.zip] });
+  return groups;
+}, []);
 
 /**
  * Nearby ZIPs, including partial-coverage communities listed on the flyer

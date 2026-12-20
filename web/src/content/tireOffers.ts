@@ -4,10 +4,10 @@
  * Replace this list when TireWeb shows a different rebate.
  */
 export const tireOfferCopy = {
-  eyebrow: "Current offers",
-  title: "Discounts and rebates",
+  eyebrow: "Current Offers",
+  title: "Tire Deals & Manufacturer Rebates",
   intro:
-    "Each manufacturer rebate is listed on its own. The search below shows that same offer on the matching tire. These are mail-in rebates. They do not change the price in the cart.",
+    "Explore current manufacturer rebates and promotional offers on qualifying tires. All offers are subject to manufacturer eligibility requirements, terms, conditions, and expiration dates.",
 } as const;
 
 export const tireOffers = [

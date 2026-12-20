@@ -10,9 +10,11 @@ const tiles = [
     imageAlt: "Four tires lined up for current tire deals and rebates",
   },
   {
-    href: "/Contact",
+    href: "/contact",
     title: "Mobile Installation in Select Areas",
     cta: "Check Your Area",
+    image: "/images/mobile-installation-truck.jpg",
+    imageAlt: "GA5 Tire and Battery mobile service truck",
   },
   {
     href: "/shop/batteries",

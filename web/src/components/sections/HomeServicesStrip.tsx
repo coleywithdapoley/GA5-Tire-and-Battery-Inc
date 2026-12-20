@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const tiles = [
@@ -5,6 +6,8 @@ const tiles = [
     href: "/deals",
     title: "Tire Deals & Rebates",
     cta: "View Current Offers",
+    image: "/images/tire-deals-rebates.jpg",
+    imageAlt: "Four tires lined up for current tire deals and rebates",
   },
   {
     href: "/Contact",
@@ -25,8 +28,19 @@ export function HomeServicesStrip() {
         <li key={tile.href}>
           <Link
             href={tile.href}
-            className="flex h-full flex-col items-start gap-3 rounded-xl border border-primary/10 bg-white p-4"
+            className="flex h-full flex-col items-start gap-3 overflow-hidden rounded-xl border border-primary/10 bg-white p-4"
           >
+            {"image" in tile ? (
+              <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg">
+                <Image
+                  src={tile.image}
+                  alt={tile.imageAlt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                />
+              </span>
+            ) : null}
             <span className="font-display text-lg font-extrabold uppercase leading-tight tracking-tight text-primary">
               {tile.title}
             </span>

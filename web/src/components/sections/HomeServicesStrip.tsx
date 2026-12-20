@@ -20,6 +20,8 @@ const tiles = [
     href: "/shop/batteries",
     title: "Automotive Batteries",
     cta: "Shop Batteries",
+    image: "/images/shop-batteries.jpg",
+    imageAlt: "ACDelco, Interstate Batteries, and DieHard car batteries",
   },
 ] as const;
 

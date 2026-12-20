@@ -285,10 +285,10 @@ export default function DealsPage() {
           </div>
 
           {tireOffers.length === 0 && (
-            <p className="mt-8 text-center text-lg text-[#34465B]">
-              Check back for upcoming manufacturer promotions.
-            </p>
-          )}
+  <p className="mt-8 text-center text-lg text-[#34465B]">
+    Check back for upcoming manufacturer promotions.
+  </p>
+)}
 
           <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-[#34465B]">
             Manufacturer rebates are subject to qualifying products,

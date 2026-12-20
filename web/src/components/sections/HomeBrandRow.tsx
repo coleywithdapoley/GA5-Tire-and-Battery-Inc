@@ -10,7 +10,8 @@ export function HomeBrandRow() {
         {stockedBrands.map((brand) => (
           <li key={brand.name}>
             <Link
-              href="/shop/tires"
+              href={`/shop/tires?brand=${brand.slug}`}
+              aria-label={`Shop ${brand.name} tires`}
               className="flex h-11 items-center rounded-lg border border-primary/10 bg-white px-3"
             >
               <Image

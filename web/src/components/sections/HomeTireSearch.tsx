@@ -25,7 +25,7 @@ export function HomeTireSearch() {
 
             <div className="relative mt-6 hidden h-[280px] overflow-hidden rounded-xl lg:block">
               <Image
-                src="/images/Performance%20Tire%20Showcase.png"
+               src="/images/Performance Tire Showcase.png"
                 alt="Selection of automotive tires" 
                 fill
                 sizes="50vw"

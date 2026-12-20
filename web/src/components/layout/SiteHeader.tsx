@@ -66,7 +66,7 @@ function TrustLink({
   compact = false,
 }: {
   href: string;
-  label: string;
+  label: ReactNode;
   icon: ReactNode;
   compact?: boolean;
 }) {
@@ -80,7 +80,56 @@ function TrustLink({
       }
     >
       <span className="shrink-0 text-accent">{icon}</span>
-      <span className={compact ? "min-w-0" : "whitespace-normal"}>{label}</span>
+      <span className={compact ? "min-w-0" : "whitespace-normal"}>
+        {label}
+      </span>
+    </Link>
+  );
+}
+
+function FreeShippingLink({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
+  return (
+    <Link
+      href="/shop/tires"
+      className={
+        compact
+          ? "flex min-w-0 items-center gap-1.5"
+          : "flex shrink-0 items-center gap-2.5 px-3"
+      }
+    >
+      <span className="shrink-0 text-accent">
+        <TruckIcon />
+      </span>
+
+      <span className="min-w-0">
+        <span
+          className={
+            compact
+              ? "block text-[11px] font-extrabold leading-tight text-accent"
+              : "block text-[15px] font-extrabold leading-tight text-accent"
+          }
+        >
+          FREE SHIPPING
+        </span>
+
+        <span
+          className={
+            compact
+              ? "block text-[9px] font-bold leading-tight text-primary"
+              : "block text-[11px] font-bold leading-tight text-primary"
+          }
+        >
+          Nationwide Tire Delivery
+        </span>
+
+        <span className="block text-[9px] font-medium leading-tight text-muted">
+          Eligible tire orders
+        </span>
+      </span>
     </Link>
   );
 }
@@ -90,6 +139,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-primary/10 bg-white shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 py-2 lg:flex lg:gap-4 lg:py-2">
+
           <div className="lg:hidden">
             <MobileNav />
           </div>
@@ -106,25 +156,48 @@ export function SiteHeader() {
           </Link>
 
           <div className="hidden items-center lg:flex">
-            <TrustLink href="/shop/tires" icon={<TruckIcon />} label="Nationwide Tire Shipping" />
+
+            <FreeShippingLink />
+
             <span className="h-8 w-px bg-primary/20" aria-hidden />
-            <TrustLink href="/services#installation" icon={<WrenchIcon />} label="Mobile Installation (Select Areas)" />
+
+            <TrustLink
+              href="/services#installation"
+              icon={<WrenchIcon />}
+              label="Mobile Installation (Select Areas)"
+            />
+
             <span className="h-8 w-px bg-primary/20" aria-hidden />
-            <TrustLink href="/shop/tires" icon={<ShieldIcon />} label="Quality Tires & Batteries" />
+
+            <TrustLink
+              href="/shop/tires"
+              icon={<ShieldIcon />}
+              label="Quality Tires & Batteries"
+            />
+
           </div>
 
           <div className="flex items-center justify-end gap-1 sm:gap-3 lg:ml-auto lg:gap-0">
+
             <span className="mx-3 hidden h-8 w-px bg-primary/20 lg:block" aria-hidden />
+
             <a href={site.phoneHref} className="hidden items-center gap-2 text-primary lg:flex">
               <span className="text-accent">
                 <PhoneIcon />
               </span>
+
               <span>
-                <span className="block text-base font-extrabold leading-none">{site.phone}</span>
-                <span className="text-[11px] font-semibold text-muted">Call or Text</span>
+                <span className="block text-base font-extrabold leading-none">
+                  {site.phone}
+                </span>
+                <span className="text-[11px] font-semibold text-muted">
+                  Call or Text
+                </span>
               </span>
             </a>
+
             <span className="mx-3 hidden h-8 w-px bg-primary/20 lg:block" aria-hidden />
+
             <Link
               href="/shop/tires#tire-search"
               className="inline-flex h-11 w-11 items-center justify-center text-primary lg:hidden"
@@ -132,7 +205,9 @@ export function SiteHeader() {
             >
               <SearchIcon />
             </Link>
+
             <TireCartButton iconOnly />
+
           </div>
         </div>
       </div>
@@ -148,10 +223,25 @@ export function SiteHeader() {
       </div>
 
       <div className="grid grid-cols-3 gap-2 border-t border-primary/10 px-3 py-2 lg:hidden">
-        <TrustLink compact href="/shop/tires" icon={<TruckIcon />} label="Nationwide Tire Shipping" />
-        <TrustLink compact href="/services#installation" icon={<WrenchIcon />} label="Mobile Installation (Select Areas)" />
-        <TrustLink compact href="/deals" icon={<TagIcon />} label="Deals & Rebates" />
+
+        <FreeShippingLink compact />
+
+        <TrustLink
+          compact
+          href="/services#installation"
+          icon={<WrenchIcon />}
+          label="Mobile Installation (Select Areas)"
+        />
+
+        <TrustLink
+          compact
+          href="/deals"
+          icon={<TagIcon />}
+          label="Deals & Rebates"
+        />
+
       </div>
     </header>
   );
 }
+

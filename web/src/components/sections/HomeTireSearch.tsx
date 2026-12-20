@@ -41,7 +41,7 @@ export function HomeTireSearch() {
             </div>
           </div>
 
-          <div className="min-w-0 w-full rounded-2xl bg-white p-2 text-[#10243d] shadow-xl sm:p-4 lg:p-6">
+          <div className="min-w-0 w-full text-[#10243d]">
             <TireSearchWidget />
           </div>
 

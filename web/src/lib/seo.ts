@@ -126,6 +126,18 @@ export const pageSeo = {
       "The Box tire service area Inkster",
     ],
   },
+  availability: {
+    title: "Check Installation Availability",
+    description:
+      "Enter your ZIP code to check GA5 Tire and Battery Inc mobile installation availability in The Box around Inkster and nearby Metro Detroit communities.",
+    path: "/availability",
+    keywords: [
+      ...defaultKeywords,
+      "check tire installation availability",
+      "ZIP code service area Detroit",
+      "The Box ZIP code checker",
+    ],
+  },
   deals: {
     title: "Deals",
     description:

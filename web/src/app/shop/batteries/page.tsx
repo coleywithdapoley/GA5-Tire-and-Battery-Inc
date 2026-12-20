@@ -20,7 +20,7 @@ export default function ShopBatteriesPage() {
         title={shopCopy.battery.title}
         subtitle={shopCopy.battery.subtitle}
       >
-        <Button href="/contact" variant="secondary">
+        <Button href="/availability" variant="secondary">
           Check your area
         </Button>
       </PageHero>

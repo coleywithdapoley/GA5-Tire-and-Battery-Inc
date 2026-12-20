@@ -7,7 +7,7 @@ const tiles = [
     cta: "View Current Offers",
   },
   {
-    href: "/Contact",
+    href: "/availability",
     title: "Mobile Installation in Select Areas",
     cta: "Check Your Area",
   },

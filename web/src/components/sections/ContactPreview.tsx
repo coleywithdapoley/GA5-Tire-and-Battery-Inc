@@ -48,7 +48,7 @@ export function ContactPreview() {
           </div>
           <p className="mt-4 text-sm text-muted">
             Need mobile installation?{" "}
-            <Link href="/contact" className="font-semibold text-accent hover:underline">
+            <Link href="/availability" className="font-semibold text-accent hover:underline">
              Check Installation Availability
             </Link>
           </p>

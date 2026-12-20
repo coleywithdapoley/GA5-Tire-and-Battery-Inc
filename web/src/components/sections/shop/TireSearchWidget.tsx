@@ -1,4 +1,3 @@
-
 "use client";
 
 import Script from "next/script";
@@ -12,10 +11,43 @@ import { OPEN_CART_KEY, openTireCart } from "@/lib/tireCart";
 
 const LOAD_TIMEOUT_MS = 15000;
 
-export function TireSearchWidget() {
+type TireSearchWidgetProps = {
+  brandId?: number;
+  brandName?: string;
+};
+
+function resultsKey(container: HTMLElement): string | null {
+  if (!container.querySelector("#filterForm") || !container.querySelector("#search__data")) {
+    return null;
+  }
+
+  return (
+    container
+      .querySelector("#results-module--resultsPerPage span:last-child")
+      ?.textContent?.trim() || "results"
+  );
+}
+
+function applyBrandFilter(container: HTMLElement, brandId: number): boolean {
+  const checkbox = container.querySelector<HTMLInputElement>(
+    `input[data-key="brand"][value="${brandId}"]`,
+  );
+  if (!checkbox) return false;
+
+  if (!checkbox.checked) {
+    checkbox.checked = true;
+    container.querySelector<HTMLButtonElement>(".filterSubmit button")?.click();
+  }
+
+  return true;
+}
+
+export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const appliedResultsRef = useRef<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [brandUnavailable, setBrandUnavailable] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -23,29 +55,51 @@ export function TireSearchWidget() {
 
     let timer: number | undefined;
     let cartTimer: number | undefined;
+    let cartChecked = false;
+    appliedResultsRef.current = null;
 
     const checkContent = () => {
       if (el.childElementCount === 0) return;
 
       setLoaded(true);
       setFailed(false);
-      observer.disconnect();
 
       if (timer !== undefined) {
         window.clearTimeout(timer);
+        timer = undefined;
       }
 
-      try {
-        if (sessionStorage.getItem(OPEN_CART_KEY) === "1") {
-          sessionStorage.removeItem(OPEN_CART_KEY);
+      if (!cartChecked) {
+        cartChecked = true;
 
-          cartTimer = window.setTimeout(() => {
-            openTireCart();
-          }, 300);
+        try {
+          if (sessionStorage.getItem(OPEN_CART_KEY) === "1") {
+            sessionStorage.removeItem(OPEN_CART_KEY);
+
+            cartTimer = window.setTimeout(() => {
+              openTireCart();
+            }, 300);
+          }
+        } catch {
+          // Storage may be unavailable in some browsers.
         }
-      } catch {
-        // Storage may be unavailable in some browsers.
       }
+
+      if (brandId === undefined) {
+        observer.disconnect();
+        return;
+      }
+
+      const key = resultsKey(el);
+      if (!key) {
+        appliedResultsRef.current = null;
+        setBrandUnavailable(false);
+        return;
+      }
+
+      if (appliedResultsRef.current === key) return;
+      appliedResultsRef.current = key;
+      setBrandUnavailable(!applyBrandFilter(el, brandId));
     };
 
     const observer = new MutationObserver(checkContent);
@@ -72,7 +126,7 @@ export function TireSearchWidget() {
         window.clearTimeout(cartTimer);
       }
     };
-  }, []);
+  }, [brandId]);
 
   const showLoading = !loaded && !failed;
   const showFallback = failed && !loaded;
@@ -139,6 +193,15 @@ export function TireSearchWidget() {
           </div>
         )}
 
+        {brandUnavailable && brandName && (
+          <p
+            role="status"
+            className="mx-auto mb-4 max-w-2xl rounded-lg border border-primary/10 bg-white px-4 py-3 text-sm text-primary"
+          >
+            {brandName} is not available in that size. Other tires for this search are shown below.
+          </p>
+        )}
+
         <div
           id={tireWidgetContainerId}
           ref={containerRef}
@@ -148,5 +211,3 @@ export function TireSearchWidget() {
     </>
   );
 }
-
-

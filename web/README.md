@@ -4,6 +4,8 @@ Next.js marketing site for GA5 Tire and Battery Inc (monorepo `/web` folder).
 
 Mobile service: Inkster & The Box · (248) 429-7615
 
+To change prices, offers, hours, or other shop text and publish the live site, follow [`CLIENT_HANDOFF.md`](../CLIENT_HANDOFF.md).
+
 ## Develop
 
 ```bash
@@ -59,6 +61,7 @@ Add the same keys in **Vercel → Project → Settings → Environment Variables
 - **Root Directory:** `web`
 - **Framework Preset:** Next.js
 - **Output Directory:** leave empty (do not set `.next` or `out`)
+- A commit on `main` publishes [https://www.ga5tireandbattery.com](https://www.ga5tireandbattery.com). A pull request gets a Vercel preview link.
 
 ## Structure
 

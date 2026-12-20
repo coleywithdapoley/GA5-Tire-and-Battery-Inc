@@ -1,24 +1,40 @@
 export const contactCopy = {
-  heroEyebrow: "Service area & contact",
-  heroTitle: "We come to you in The Box",
+  heroEyebrow: "Local Mobile Installation",
+
+  heroTitle: "Welcome to The Box",
+
   heroSubtitle:
-    "Mobile tire and battery help based out of Inkster. Call, text, or request service — we meet you at home, work, or roadside.",
-  responseTitle: "Typical response",
-  infoTitle: "Reach the team",
+    "The Box is our designated mobile installation service area in Metro Detroit. Enjoy professional tire and battery installation at your home, workplace or other eligible location.",
+
+  responseTitle: "Typical Response Time",
+
+  infoTitle: "Let's Get You Taken Care Of",
+
   infoSubtitle:
-    "Phone is fastest for urgent roadside help. Use the request form when you can wait for a callback.",
-  mapTitle: "Service area map",
+    "Contact our team for assistance with installation pricing, availability, scheduling or service area eligibility.",
+
+  mapTitle: "Explore The Box",
+
   mapSubtitle:
-    "The red line is The Box — the radius of cities we treat as standard service: I-275 west, I-94 south, M-39 east, I-96 north.",
-  mapPlaceholderLabel: "The Box service area",
-  mapPlaceholderHint: "Open the full map for directions to our base area.",
-  citiesTitle: "Cities we serve",
+    "The highlighted area represents The Box, our standard mobile installation coverage, bordered by I-275 to the west, I-94 to the south, M-39 to the east and I-96 to the north.",
+
+  mapPlaceholderLabel: "The Box - Mobile Installation Coverage",
+
+  mapPlaceholderHint:
+    "View our coverage map to see if your location falls within The Box.",
+
+  citiesTitle: "Communities We Serve",
+
   citiesIntro:
-    "These are the cities inside The Box and on the flyer list. Outside The Box is still available — a travel fee may apply.",
-  trustTitle: "Real people, mobile truck",
+    "We proudly provide mobile tire and battery installation throughout select Metro Detroit communities. Outside The Box? Contact us to check availability. Additional travel fees may apply.",
+
+  trustTitle: "Your Location. Your Convenience.",
+
   trustBody:
-    "You talk to our team — not a call center. We bring the truck to you so you do not have to wait at a shop.",
-  formTitle: "General question",
+    "Skip the waiting room and the trip to the tire shop. Our fully equipped mobile service truck brings professional tire and battery installation directly to you.",
+
+  formTitle: "How Can We Help?",
+
   formSubtitle:
-    "Not for emergency roadside help — use Request Service or call. This form is for coverage, pricing, or other questions.",
+    "Have questions about The Box, installation coverage, service pricing or scheduling? Contact our team for assistance.",
 } as const;

@@ -25,11 +25,11 @@ export function HomeTireSearch() {
 
             <div className="relative mt-6 hidden h-[280px] overflow-hidden rounded-xl lg:block">
               <Image
-                src="/images/hero-shop-tires-batteries.jpg"
-                alt="Automotive tires and battery"
+                src="/images/tire-search-display.png"
+                alt="Selection of automotive tires" 
                 fill
                 sizes="50vw"
-                className="object-cover object-right"
+                className="object-cover object-center"
               />
             </div>
 

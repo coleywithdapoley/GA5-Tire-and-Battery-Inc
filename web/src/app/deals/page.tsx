@@ -168,7 +168,7 @@ export default function DealsPage() {
           </div>
 
           <img
-            src="/images/Performance%20Tire%20Showcase.png"
+            src="/images/Performance Tire Showcase.png"
             alt="Quality automotive tires available from GA5"
             className="w-full rounded-2xl object-cover shadow-xl"
             fetchPriority="high"
@@ -284,11 +284,7 @@ export default function DealsPage() {
 
           </div>
 
-          {tireOffers.length === 0 && (
-  <p className="mt-8 text-center text-lg text-[#34465B]">
-    Check back for upcoming manufacturer promotions.
-  </p>
-)}
+          
 
           <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-[#34465B]">
             Manufacturer rebates are subject to qualifying products,
@@ -556,7 +552,7 @@ export default function DealsPage() {
 
             <div>
               <img
-                src="/images/Glossy%20Trio%20of%20Performance%20Tires.png"
+                src="/images/Glossy Trio of Performance Tires.png"
                 alt="Selection of automotive tires available to shop online"
                 className="w-full rounded-2xl object-cover"
                 loading="lazy"
@@ -604,7 +600,7 @@ export default function DealsPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
 
           <img
-            src="/images/Nationwide%20Tire%20Delivery%20at%20Your%20Door.png"
+            src="/images/Nationwide Tire Delivery at Your Door.png"
             alt="Convenient nationwide tire delivery"
             className="w-full rounded-2xl object-cover"
             loading="lazy"

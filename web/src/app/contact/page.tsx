@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { ContactHero } from "@/components/sections/contact/ContactHero";
 import { ContactInfo } from "@/components/sections/contact/ContactInfo";
-import { ContactMap } from "@/components/sections/contact/ContactMap";
 import { ContactMessageForm } from "@/components/sections/contact/ContactMessageForm";
-import { ServiceAreaSection } from "@/components/sections/contact/ServiceAreaSection";
 import { site } from "@/content/site";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
@@ -158,14 +156,6 @@ export default function ContactPage() {
         </div>
 
       </section>
-
-      {/* EXISTING SERVICE AREA INFORMATION */}
-
-      <ServiceAreaSection />
-
-      {/* EXISTING SERVICE AREA MAP */}
-
-      <ContactMap />
 
       {/* BOTTOM CUSTOMER SUPPORT BANNER */}
 

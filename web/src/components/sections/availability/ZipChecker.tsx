@@ -1,162 +1,318 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { availabilityCopy } from "@/content/availability";
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import {
+  availabilityCopy,
+  inBoxZipsByCity,
+} from "@/content/availability";
 import { site } from "@/content/site";
-import { Button } from "@/components/ui/Button";
-import { FormField, inputClassName } from "@/components/ui/FormField";
 import {
   checkZipAvailability,
   type ZipCheckResult,
 } from "@/lib/zipAvailability";
-import { cn } from "@/lib/cn";
 
-type ZipCheckerProps = {
-  initialZip?: string;
-};
+const resultStyles = {
+  "in-box": "border-emerald-300 bg-emerald-50 text-emerald-950",
+  "address-review": "border-amber-300 bg-amber-50 text-amber-950",
+  nearby: "border-sky-300 bg-sky-50 text-sky-950",
+  "po-box": "border-amber-300 bg-amber-50 text-amber-950",
+  outside: "border-slate-300 bg-slate-50 text-slate-900",
+  invalid: "border-red-300 bg-red-50 text-red-950",
+} as const;
 
-function resultCopy(result: ZipCheckResult) {
-  if (result.coverage === "in-box") {
-    return {
-      title: availabilityCopy.inBoxTitle,
-      body: availabilityCopy.inBoxBody,
-    };
+function getResultCopy(result: ZipCheckResult) {
+  switch (result.coverage) {
+    case "in-box":
+      return {
+        title: availabilityCopy.inBoxTitle,
+        body: availabilityCopy.inBoxBody,
+        label: "Standard Coverage",
+      };
+
+    case "address-review":
+      return {
+        title: availabilityCopy.reviewTitle,
+        body: availabilityCopy.reviewBody,
+        label: "Address Review Required",
+      };
+
+    case "nearby":
+      return {
+        title: availabilityCopy.nearbyTitle,
+        body: availabilityCopy.nearbyBody,
+        label: "Extended Coverage",
+      };
+
+    case "po-box":
+      return {
+        title: availabilityCopy.poBoxTitle,
+        body: availabilityCopy.poBoxBody,
+        label: "Physical Address Required",
+      };
+
+    case "outside":
+      return {
+        title: availabilityCopy.outsideTitle,
+        body: availabilityCopy.outsideBody,
+        label: "Installation Options",
+      };
+
+    default:
+      return {
+        title: availabilityCopy.invalidZip,
+        body: "",
+        label: "Check Your Entry",
+      };
   }
-  if (result.coverage === "nearby") {
-    return {
-      title: availabilityCopy.nearbyTitle,
-      body: availabilityCopy.nearbyBody,
-    };
-  }
-  return {
-    title: availabilityCopy.outsideTitle,
-    body: availabilityCopy.outsideBody,
-  };
 }
 
-export function ZipChecker({ initialZip = "" }: ZipCheckerProps) {
-  const startingZip = initialZip.replace(/\D/g, "").slice(0, 9);
-  const [zip, setZip] = useState(startingZip);
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<ZipCheckResult | null>(() => {
-    if (!startingZip) return null;
-    const checked = checkZipAvailability(startingZip);
-    return checked.coverage === "invalid" ? null : checked;
-  });
-  const resultRef = useRef<HTMLDivElement>(null);
+export function ZipChecker({
+  initialZip = "",
+}: {
+  initialZip?: string;
+}) {
+  const [zip, setZip] = useState(initialZip);
 
-  const locationLabel = useMemo(() => {
-    if (!result?.zip) return null;
-    if (result.city) return `${result.zip} · ${result.city}, MI`;
-    return result.zip;
-  }, [result]);
+  const [result, setResult] =
+    useState<ZipCheckResult | null>(
+      initialZip
+        ? checkZipAvailability(initialZip)
+        : null
+    );
 
-  useEffect(() => {
-    if (!result) return;
-    resultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [result]);
+  const [city, setCity] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const cityGroup = inBoxZipsByCity.find(
+    (group) => group.city === city
+  );
+
+  const resultCopy = result
+    ? getResultCopy(result)
+    : null;
+
+  function check(value: string) {
+    setZip(value);
+    setResult(checkZipAvailability(value));
+  }
+
+  function handleSubmit(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
-    const checked = checkZipAvailability(zip);
-    if (checked.coverage === "invalid") {
-      setError(availabilityCopy.invalidZip);
-      setResult(null);
-      return;
-    }
-    setError(null);
-    setResult(checked);
+    check(zip);
   }
 
   return (
-    <div className="mx-auto max-w-xl rounded-xl border border-primary/10 bg-white p-5 shadow-sm sm:p-8">
-      <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-2xl">
-        {availabilityCopy.formTitle}
-      </h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
-        {availabilityCopy.formSubtitle}
-      </p>
-
-      <form className="mt-5" onSubmit={handleSubmit} noValidate>
-        <FormField
-          label={availabilityCopy.zipLabel}
-          htmlFor="availability-zip"
-          required
-          helper={availabilityCopy.zipHelper}
+    <div
+      id="zip-checker"
+      className="scroll-mt-36 rounded-3xl bg-white p-5 text-slate-900 shadow-2xl sm:p-8"
+    >
+      <div className="flex items-center gap-3">
+        <div
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-2xl text-blue-900"
+          aria-hidden="true"
         >
+          ⌖
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-extrabold tracking-tight">
+            {availabilityCopy.formTitle}
+          </h2>
+
+          <p className="mt-1 text-sm text-slate-600">
+            {availabilityCopy.formSubtitle}
+          </p>
+        </div>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="mt-6"
+      >
+        <label
+          htmlFor="service-zip"
+          className="block text-sm font-bold"
+        >
+          {availabilityCopy.zipLabel}
+        </label>
+
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input
-            id="availability-zip"
+            id="service-zip"
             name="zip"
+            type="text"
             inputMode="numeric"
             autoComplete="postal-code"
             maxLength={10}
+            placeholder="e.g. 48124"
             value={zip}
             onChange={(event) => {
               setZip(event.target.value);
-              if (error) setError(null);
+              setResult(null);
             }}
-            className={inputClassName}
-            aria-invalid={error ? true : undefined}
-            aria-describedby={error ? "availability-zip-error" : undefined}
-            placeholder="48141"
+            aria-describedby="zip-helper"
+            aria-invalid={
+              result?.coverage === "invalid"
+            }
+            className="min-w-0 flex-1 rounded-xl border-2 border-slate-300 px-4 py-3 text-lg font-semibold focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-200"
           />
-        </FormField>
-        {error ? (
-          <p
-            id="availability-zip-error"
-            className="mt-2 text-sm font-medium text-accent"
-            role="alert"
+
+          <button
+            type="submit"
+            className="rounded-xl bg-[#0b3574] px-5 py-3 font-bold text-white transition hover:bg-[#164b98]"
           >
-            {error}
-          </p>
-        ) : null}
-        <Button type="submit" className="mt-4 w-full sm:w-auto">
-          {availabilityCopy.submit}
-        </Button>
+            {availabilityCopy.submit}
+          </button>
+        </div>
+
+        <p
+          id="zip-helper"
+          className="mt-2 text-xs text-slate-500"
+        >
+          {availabilityCopy.zipHelper}
+        </p>
       </form>
 
-      <div className="mt-6 scroll-mb-24" aria-live="polite" ref={resultRef}>
-        {result && result.coverage !== "invalid" ? (
-          <div
-            className={cn(
-              "rounded-xl border px-4 py-4 sm:px-5",
-              result.coverage === "in-box"
-                ? "border-primary/15 bg-surface-muted"
-                : "border-accent/20 bg-accent/5",
-            )}
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
-              {locationLabel}
-            </p>
-            <h3 className="mt-1 font-display text-lg font-extrabold uppercase text-primary">
-              {resultCopy(result).title}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {resultCopy(result).body}
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              {availabilityCopy.disclaimer}
-            </p>
-            <div className="mt-4 flex flex-row flex-wrap gap-2">
-              {result.coverage === "outside" ? (
-                <>
-                  <Button href="/shop/tires">{availabilityCopy.shopCta}</Button>
-                  <Button href="/contact" variant="secondary">
-                    {availabilityCopy.contactCta}
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button href="/request">{availabilityCopy.requestCta}</Button>
-                  <Button href={site.phoneHref} variant="secondary">
-                    {site.ctas.callNow}
-                  </Button>
-                </>
-              )}
-            </div>
+      <div className="mt-6 border-t border-slate-200 pt-5">
+        <label
+          htmlFor="coverage-city"
+          className="text-sm font-semibold text-slate-700"
+        >
+          Not sure of your ZIP? Select a standard coverage city.
+        </label>
+
+        <select
+          id="coverage-city"
+          value={city}
+          onChange={(event) =>
+            setCity(event.target.value)
+          }
+          className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm text-slate-800 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-200"
+        >
+          <option value="">Choose a city</option>
+
+          {inBoxZipsByCity.map((group) => (
+            <option
+              key={group.city}
+              value={group.city}
+            >
+              {group.city}
+            </option>
+          ))}
+        </select>
+
+        {cityGroup && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {cityGroup.zips.map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => check(code)}
+                className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-bold text-blue-900 hover:bg-blue-100"
+              >
+                {code}
+              </button>
+            ))}
           </div>
-        ) : null}
+        )}
       </div>
+
+      <div aria-live="polite" aria-atomic="true">
+        {result && resultCopy && (
+          <div
+            className={`mt-5 rounded-2xl border p-4 sm:p-5 ${
+              resultStyles[result.coverage]
+            }`}
+          >
+            <p className="text-xs font-bold uppercase tracking-wide">
+              {resultCopy.label}
+
+              {result.city
+                ? ` · ${result.city}, MI`
+                : ""}
+
+              {result.zip
+                ? ` · ${result.zip}`
+                : ""}
+            </p>
+
+            <h3 className="mt-2 text-xl font-extrabold">
+              {resultCopy.title}
+            </h3>
+
+            {resultCopy.body && (
+              <p className="mt-2 text-sm leading-relaxed">
+                {resultCopy.body}
+              </p>
+            )}
+
+            {result.coverage !== "invalid" && (
+              <>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {result.coverage === "po-box" ? (
+                    <Link
+                      href="/contact"
+                      className="rounded-lg bg-[#0b3574] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#164b98]"
+                    >
+                      Contact GA5
+                    </Link>
+                  ) : result.coverage === "outside" ? (
+                    <>
+                      <Link
+                        href="/contact"
+                        className="rounded-lg bg-[#0b3574] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#164b98]"
+                      >
+                        Ask About Installation
+                      </Link>
+
+                      <Link
+                        href="/shop/tires"
+                        className="rounded-lg border border-current px-4 py-2.5 text-sm font-bold hover:bg-white/60"
+                      >
+                        Shop Tires
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href="/request"
+                        className="rounded-lg bg-[#0b3574] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#164b98]"
+                      >
+                        {result.coverage === "in-box"
+                          ? "Request Service"
+                          : "Check My Address"}
+                      </Link>
+
+                      <Link
+                        href="/pricing"
+                        className="rounded-lg border border-current px-4 py-2.5 text-sm font-bold hover:bg-white/60"
+                      >
+                        View Pricing
+                      </Link>
+                    </>
+                  )}
+                </div>
+
+                <p className="mt-3 text-xs leading-relaxed">
+                  {availabilityCopy.disclaimer}
+                </p>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      <p className="mt-5 text-center text-sm text-slate-600">
+        Need help?{" "}
+        <a
+          className="font-bold text-blue-800 hover:underline"
+          href={site.phoneHref}
+        >
+          {site.phone}
+        </a>
+      </p>
     </div>
   );
 }

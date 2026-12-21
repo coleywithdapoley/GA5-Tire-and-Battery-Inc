@@ -1,7 +1,40 @@
-/** Build /request URLs with optional preselected service */
-export function requestHref(serviceId?: string): string {
-  if (!serviceId) return "/request";
-  return `/request?service=${encodeURIComponent(serviceId)}`;
+/** Optional details for prefilled service requests */
+export type RequestOptions = {
+  quantity?: number;
+  zip?: string;
+  source?: "ga5" | "third-party";
+};
+
+/** Build /request URLs with optional preselected details */
+export function requestHref(
+  serviceId?: string,
+  options?: RequestOptions,
+): string {
+  const params = new URLSearchParams();
+
+  if (serviceId) {
+    params.set("service", serviceId);
+  }
+
+  if (
+    options?.quantity !== undefined &&
+    Number.isInteger(options.quantity) &&
+    options.quantity > 0
+  ) {
+    params.set("quantity", String(options.quantity));
+  }
+
+  if (options?.zip && /^\d{5}$/.test(options.zip)) {
+    params.set("zip", options.zip);
+  }
+
+  if (options?.source) {
+    params.set("source", options.source);
+  }
+
+  const query = params.toString();
+
+  return query ? `/request?${query}` : "/request";
 }
 
 /** Services that usually need a tire size */

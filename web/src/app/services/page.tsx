@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { site } from "@/content/site";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
@@ -20,66 +21,77 @@ const secondaryButton =
 
 const services = [
   {
+    id: "mount-balance",
     title: "Mobile Tire Installation",
     image: "tire-mounting.png",
     description:
       "Professional mounting and installation of compatible tires at your location. Purchase your tires from GA5 or bring your own.",
   },
   {
+    id: "mount-balance",
     title: "Wheel Balancing",
     image: "wheel-balancing.png",
     description:
       "Proper wheel balancing helps reduce vibration, improve ride comfort and promote even tire wear.",
   },
   {
+    id: "tire-repair",
     title: "Professional Tire Repair",
     image: "tire-repair.png",
     description:
       "We inspect damaged tires and perform repairs when the location and condition of the damage meet safe repair standards.",
   },
   {
+    id: "general",
     title: "Tire Rotation",
     image: "tire-rotation.png",
     description:
       "Regular tire rotations help promote even tread wear and extend the useful life of your tires.",
   },
   {
+    id: "general",
     title: "TPMS Service",
     image: "tpms-service.png",
     description:
       "Tire pressure monitoring system inspection and eligible sensor replacement to help keep your vehicle informed of tire pressure.",
   },
   {
+    id: "batteries",
     title: "Battery Installation",
     image: "battery-installation.png",
     description:
       "Convenient automotive battery replacement at your home or workplace, subject to vehicle compatibility.",
   },
   {
+    id: "batteries",
     title: "Battery Testing",
     image: "battery-testing.png",
     description:
       "Find out whether your battery may need replacement or if further electrical system testing is recommended.",
   },
   {
+    id: "jump-starts",
     title: "Battery Jump-Start",
     image: "Car Batteries Connected for a Jump Start.png",
     description:
       "Assistance with a discharged battery when your vehicle will not start, subject to technician availability.",
   },
   {
+    id: "tire-change",
     title: "Spare Tire Installation",
     image: "service-tire-change.jpg",
     description:
       "Professional installation of your usable spare tire when you experience a flat or damaged tire.",
   },
   {
+    id: "fuel-delivery",
     title: "Emergency Fuel Delivery",
     image: "fuel-delivery.png",
     description:
       "Limited local fuel delivery assistance when your vehicle runs out of fuel.",
   },
   {
+    id: "lockouts",
     title: "Vehicle Lockout Assistance",
     image: "vehicle-lockout.png",
     description:
@@ -118,12 +130,15 @@ function Photo({
   className?: string;
 }) {
   return (
-    <img
-      src={`/images/${encodeURIComponent(file)}`}
-      alt={alt}
-      loading="lazy"
-      className={`w-full object-cover ${className}`}
-    />
+   <Image
+  src={`/images/${encodeURIComponent(file)}`}
+  alt={alt}
+  width={1200}
+  height={800}
+  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+  loading="lazy"
+  className={`w-full object-cover ${className}`}
+/>
   );
 }
 
@@ -137,12 +152,14 @@ export default function ServicesPage() {
         className="relative isolate overflow-hidden"
         style={{ backgroundColor: navy }}
       >
-        <img
-          src="/images/detroit-truck-hero.png"
-          alt="GA5 mobile installation truck in Metro Detroit"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-          fetchPriority="high"
-        />
+ <Image
+  src="/images/detroit-truck-hero.png"
+  alt="GA5 mobile installation truck in Metro Detroit"
+  fill
+  sizes="100vw"
+  preload
+  className="-z-20 object-cover object-center"
+/>
 
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061A30]/95 via-[#061A30]/75 to-[#061A30]/10" />
 
@@ -348,7 +365,7 @@ export default function ServicesPage() {
                   </p>
 
                   <Link
-                    href="/request"
+                    href={`/request?service=${service.id}#request-form`}
                     className="mt-5 font-bold text-[#D71930] hover:underline"
                   >
                     Request This Service →

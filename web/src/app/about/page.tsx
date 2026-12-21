@@ -130,7 +130,7 @@ export default function AboutPage() {
 
               <p>
                 GA5 Tire & Battery Inc. is a veteran-founded
-                automotive retailer based in Metro Detroit,
+                automotive retailer based in Dearborn,
                 Michigan. We offer nationwide tire shopping,
                 automotive battery solutions and professional
                 mobile installation in select service areas.
@@ -423,7 +423,7 @@ export default function AboutPage() {
 
       </section>
 
-      {/* COMPANY VISION */}
+      {/* COMPANY VISION AND GROWTH OPPORTUNITIES */}
 
       <section
         style={{
@@ -445,6 +445,20 @@ export default function AboutPage() {
             improving customer convenience and developing
             innovative service solutions.
           </p>
+
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+            We also welcome interest from individuals seeking
+            employment and independent automotive businesses
+            interested in growing with GA5 through installation
+            partnership opportunities.
+          </p>
+
+          <Link
+            href="/partners"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-extrabold text-white transition hover:brightness-90"
+          >
+            Explore Installer Opportunities →
+          </Link>
 
         </div>
 

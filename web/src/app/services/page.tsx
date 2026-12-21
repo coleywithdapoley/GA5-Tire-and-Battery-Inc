@@ -147,30 +147,15 @@ export default function ServicesPage() {
     <main id="installation" className="scroll-mt-36 bg-white text-[#082747]">
 
       {/* HERO BANNER */}
-
-      <section
-        className="relative isolate overflow-hidden"
-        style={{ backgroundColor: navy }}
-      >
- <Image
-  src="/images/mobile-installation-hero.png.png"
-  alt="GA5 mobile installation truck in Metro Detroit"
-  fill
-  sizes="100vw"
-  preload
-  className="-z-20 object-cover object-[65%_center] lg:object-center"
-/>
-
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061A30]/95 via-[#061A30]/60 to-[#061A30]/5" />
-
-        <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:py-28">
-          <div className="max-w-2xl text-white">
-
+      <section className="overflow-hidden bg-[#061A30] text-white">
+        <div className="grid items-center lg:grid-cols-[44%_56%]">
+          <div className="relative z-10 px-6 py-12 sm:px-10 lg:py-14 lg:pl-[max(2rem,calc((100vw-1280px)/2+1.5rem))] lg:pr-5">
+            <div className="max-w-2xl">
             <p className="mb-4 text-sm font-black uppercase tracking-[0.2em] text-red-400">
               Professional Mobile Installation
             </p>
 
-            <h1 className="text-4xl font-black uppercase leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-black uppercase leading-tight sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
               Your Tires. Your Battery. Your Location.
             </h1>
 
@@ -194,6 +179,20 @@ export default function ServicesPage() {
               </Link>
             </div>
 
+            </div>
+          </div>
+
+          <div className="relative w-full">
+            <Image
+              src="/images/mobile-installation-hero.png.png"
+              alt="GA5 mobile installation truck traveling on Michigan Avenue"
+              width={1728}
+              height={864}
+              sizes="(min-width: 1024px) 56vw, 100vw"
+              preload
+              className="block h-auto w-full"
+            />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden w-[7%] bg-gradient-to-r from-[#061A30] to-transparent lg:block" />
           </div>
         </div>
       </section>

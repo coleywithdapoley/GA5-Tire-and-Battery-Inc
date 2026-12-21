@@ -8,10 +8,9 @@ export const site = {
   description:
     "GA5 Tire & Battery Inc. is an online tire and automotive battery retailer offering nationwide tire delivery and convenient mobile installation in select areas. Shop leading brands, explore manufacturer rebates, and enjoy the convenience of shopping from home.",
 
-  locationLabel: "Metro Detroit, Michigan (Select Areas)",
-
-  baseCity: "Dearborn",
-  baseZip: "48141",
+ locationLabel: "Dearborn, Michigan",
+baseCity: "Dearborn",
+baseZip: "",
 
   serviceArea:
     "The Box: I-275 on the west, I-94 on the south, M-39 on the east, I-96 on the north",
@@ -50,14 +49,14 @@ export const site = {
     "For invoice and deposit payments, please follow the payment instructions provided by GA5.",
 
   address: {
-    street: "Inkster, MI",
-    city: "Inkster",
-    state: "MI",
-    postalCode: "48141",
-    full: "Inkster, MI 48141 – Serving Select Metro Detroit Areas",
-    mapsHref:
-      "https://maps.google.com/?q=Inkster,+MI+48141",
-  },
+   address: {
+  street: "",
+  city: "Dearborn",
+  state: "MI",
+  postalCode: "",
+  full: "Dearborn, Michigan",
+  mapsHref: "https://maps.google.com/?q=Dearborn,+MI",
+},
 
   geo: {
     latitude: 42.2942,

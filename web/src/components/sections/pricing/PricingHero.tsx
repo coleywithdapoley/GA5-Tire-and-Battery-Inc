@@ -1,66 +1,116 @@
+import Image from "next/image";
 import Link from "next/link";
-import { pricingCopy } from "@/content/pricing";
-import { Section } from "@/components/ui/Section";
 
 export function PricingHero() {
   return (
-    <Section className="bg-surface-muted py-10 sm:py-16 lg:py-20">
-      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+    <section
+      className="relative w-full overflow-hidden px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-12 lg:py-20"
+      style={{
+        background:
+          "linear-gradient(115deg, #0B1F3A 0%, #15385D 65%, #174A80 100%)",
+      }}
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
 
-        {/* HERO TEXT */}
+        {/* HERO CONTENT */}
 
         <div>
-          <p className="text-sm font-bold uppercase tracking-widest text-accent">
-            GA5 Tire & Battery Service Pricing
+          <div className="mb-5 h-1 w-16 rounded-full bg-[#C8102E]" />
+
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#FF647D] sm:text-sm">
+            Service Pricing
           </p>
 
-          <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-tight tracking-tight text-primary sm:text-5xl lg:text-6xl">
-            Know Your Price Before We Arrive.
+          <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Know Your Price{" "}
+            <span className="text-white">
+              Before We Arrive.
+            </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            {pricingCopy.subtitle}
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+            Transparent pricing for professional mobile tire
+            and battery services. Select your service,
+            review estimated costs and request an appointment.
           </p>
 
-          <div className="mt-6 space-y-3 text-sm font-semibold text-primary sm:text-base">
-            <p>✓ Transparent installation pricing</p>
-            <p>✓ Convenient mobile tire and battery services</p>
-            <p>✓ One standard mobile service fee per visit</p>
-          </div>
+          {/* SERVICE BENEFITS */}
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <ul className="mt-7 space-y-4">
+
+            {[
+              "Transparent installation pricing",
+              "Convenient mobile tire and battery services",
+              "One standard mobile service fee per visit",
+            ].map((benefit) => (
+              <li
+                key={benefit}
+                className="flex items-center gap-3 text-sm font-semibold text-white sm:text-base"
+              >
+                <span
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-xs font-bold text-white"
+                  aria-hidden="true"
+                >
+                  ✓
+                </span>
+
+                {benefit}
+              </li>
+            ))}
+
+          </ul>
+
+          {/* ACTION BUTTONS */}
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+
             <Link
               href="#installation-packages"
-              className="inline-flex min-h-14 items-center justify-center rounded-lg bg-primary px-6 py-4 text-center text-sm font-bold text-white transition-opacity hover:opacity-90"
+              className="inline-flex min-h-14 items-center justify-center rounded-lg bg-[#C8102E] px-6 py-4 text-sm font-extrabold text-white shadow-lg transition-colors hover:bg-[#A80D26]"
             >
               View Installation Prices
             </Link>
 
             <Link
               href="#price-estimator"
-              className="inline-flex min-h-14 items-center justify-center rounded-lg border-2 border-primary bg-white px-6 py-4 text-center text-sm font-bold text-primary transition-colors hover:bg-primary/5"
+              className="inline-flex min-h-14 items-center justify-center rounded-lg border-2 border-white px-6 py-4 text-sm font-extrabold text-white transition-colors hover:bg-white hover:text-[#0B1F3A]"
             >
               Estimate My Cost
             </Link>
+
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-muted">
-            Mobile installation available in select Metro
-            Detroit, Michigan service areas.
+          <p className="mt-6 text-sm leading-relaxed text-white/80">
+            Mobile installation available in select
+            Metro Detroit, Michigan service areas.
           </p>
         </div>
 
         {/* HERO IMAGE */}
 
-        <div className="overflow-hidden rounded-2xl shadow-lg">
-          <img
-            src="/images/pricing-hero.png.png"
-            alt="GA5 mobile tire technician reviewing service pricing with a customer beside their vehicle"
-            className="aspect-[4/3] w-full object-cover"
-            fetchPriority="high"
+        <div className="relative">
+
+          <div
+            className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-2xl bg-[#C8102E] sm:block"
+            aria-hidden="true"
           />
+
+          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border-4 border-white/10 shadow-2xl">
+
+            <Image
+              src="/images/pricing-hero.png.png.png"
+              alt="GA5 mobile tire technician reviewing a service estimate with a customer beside parked vehicles"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-center"
+            />
+
+          </div>
+
         </div>
+
       </div>
-    </Section>
+    </section>
   );
 }

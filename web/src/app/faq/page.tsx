@@ -47,29 +47,32 @@ export default function FaqPage() {
 
       {/* HELP CENTER HERO */}
 
-      <Section className="relative overflow-hidden border-b-4 border-accent bg-primary py-10 text-white sm:py-16">
+      <section
+        style={{
+          backgroundColor: "#0B1F3A",
+          color: "#FFFFFF",
+        }}
+        className="relative overflow-hidden border-b-4 border-accent px-5 py-10 sm:px-8 sm:py-14"
+      >
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-40 h-96 w-96 rounded-full bg-accent/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-40 h-96 w-96 rounded-full bg-red-600/20 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-4xl text-center">
 
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white/80 sm:text-sm">
-            GA5 Tire & Battery
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white/90 sm:text-sm">
+            GA5 Tire & Battery Help Center
           </p>
 
           <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-accent" />
 
-          <h1 className="mt-5 font-display text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            How Can We
-            <span className="block sm:inline">
-              {" "}Help You?
-            </span>
+          <h1 className="mt-5 font-display text-3xl font-extrabold uppercase leading-tight tracking-tight text-white sm:text-5xl">
+            How Can We Help You?
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-lg">
             Get answers about shopping for tires and
             batteries, placing orders, shipping,
             promotions and professional mobile
@@ -77,7 +80,7 @@ export default function FaqPage() {
             is here to help.
           </p>
 
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
 
             <a
               href={site.phoneHref}
@@ -88,7 +91,7 @@ export default function FaqPage() {
 
             <Link
               href="/contact"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/70 px-7 py-3 text-sm font-bold uppercase text-white transition hover:bg-white hover:text-primary"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white px-7 py-3 text-sm font-bold uppercase text-white transition hover:bg-white hover:text-primary"
             >
               Contact Customer Support
             </Link>
@@ -97,13 +100,13 @@ export default function FaqPage() {
 
         </div>
 
-      </Section>
+      </section>
 
       {/* CUSTOMER SUPPORT INFORMATION */}
 
-      <Section className="bg-white py-6 sm:py-8">
+      <Section className="py-6 sm:py-8">
 
-        <div className="grid grid-cols-1 divide-y divide-primary/10 rounded-xl border border-primary/10 bg-white shadow-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-primary/10 overflow-hidden rounded-xl border border-primary/10 border-t-4 border-t-accent bg-white shadow-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
 
           <div className="px-5 py-5 text-center">
 
@@ -165,7 +168,7 @@ export default function FaqPage() {
 
       {/* INTERACTIVE FAQ HELP CENTER */}
 
-      <Section className="bg-slate-50 pb-12 pt-4 sm:pb-16 sm:pt-6">
+      <Section className="pb-12 pt-4 sm:pb-16 sm:pt-6">
 
         <FaqBrowser sections={faqSections} />
 
@@ -173,13 +176,19 @@ export default function FaqPage() {
 
       {/* BOTTOM CALL TO ACTION */}
 
-      <Section className="bg-accent py-10 text-white sm:py-12">
+      <section
+        style={{
+          backgroundColor: "#C8102E",
+          color: "#FFFFFF",
+        }}
+        className="px-5 py-10 sm:px-8 sm:py-12"
+      >
 
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:text-left">
 
           <div>
 
-            <h2 className="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+            <h2 className="font-display text-2xl font-extrabold uppercase text-white sm:text-3xl">
               Ready to Get Started?
             </h2>
 
@@ -202,7 +211,8 @@ export default function FaqPage() {
 
             <Link
               href="/shop/batteries"
-              className="rounded-lg bg-primary px-6 py-3 text-center text-sm font-extrabold text-white transition hover:brightness-125"
+              style={{ backgroundColor: "#0B1F3A" }}
+              className="rounded-lg px-6 py-3 text-center text-sm font-extrabold text-white transition hover:brightness-125"
             >
               Shop Batteries
             </Link>
@@ -218,7 +228,7 @@ export default function FaqPage() {
 
         </div>
 
-      </Section>
+      </section>
 
     </>
   );

@@ -18,6 +18,9 @@ type FormErrors = Partial<Record<string, string>>;
 
 type RequestFormProps = {
   initialService?: string;
+  initialQuantity?: string;
+  initialZip?: string;
+  initialSource?: string;
 };
 
 function todayInputValue() {
@@ -31,7 +34,12 @@ function isValidService(value: string) {
   return serviceRequestOptions.some((option) => option.value === value);
 }
 
-export function RequestForm({ initialService = "" }: RequestFormProps) {
+export function RequestForm({
+  initialService = "",
+  initialQuantity = "",
+  initialZip = "",
+  initialSource = "",
+}: RequestFormProps) {
   const startingService = isValidService(initialService) ? initialService : "";
   const [submitted, setSubmitted] = useState(false);
   const [liveSubmit, setLiveSubmit] = useState(false);
@@ -40,9 +48,7 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [location, setLocation] = useState("");
   const [service, setService] = useState(startingService);
-  const [preferredTime, setPreferredTime] = useState(
-    startingService ? "asap" : "",
-  );
+  const [preferredTime, setPreferredTime] = useState("");
   const [preferredDate, setPreferredDate] = useState(todayInputValue());
   const live = formsAreLive();
   const showTireSize = useMemo(
@@ -72,6 +78,19 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
 
     if (!asapSelected) {
       required.push("preferredDate");
+    }
+
+    required.push("zip");
+    if (service === "mount-balance") {
+      required.push("quantity");
+    }
+    const zip = String(form.get("zip") ?? "").trim();
+    if (zip && !/^\d{5}$/.test(zip)) {
+      next.zip = "Enter a valid 5-digit ZIP code.";
+    }
+    const quantity = String(form.get("quantity") ?? "");
+    if (service === "mount-balance" && !["1", "2", "3", "4"].includes(quantity)) {
+      next.quantity = "Select the number of tires.";
     }
 
     for (const field of required) {
@@ -157,6 +176,9 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
       vehicleMake: String(form.get("vehicleMake") ?? ""),
       vehicleModel: String(form.get("vehicleModel") ?? ""),
       tireSize: String(form.get("tireSize") ?? ""),
+      quantity: String(form.get("quantity") ?? ""),
+      zip: String(form.get("zip") ?? ""),
+      source: String(form.get("source") ?? ""),
       location: String(form.get("location") ?? ""),
       phone: String(form.get("phone") ?? ""),
       email: String(form.get("email") ?? "").trim(),
@@ -267,6 +289,33 @@ export function RequestForm({ initialService = "" }: RequestFormProps) {
                 </option>
               ))}
             </select>
+          </FormField>
+
+          {service === "mount-balance" ? (
+            <FormField label="Number of tires" htmlFor="quantity" required helper={errors.quantity}>
+              <select id="quantity" name="quantity" required defaultValue={initialQuantity} className={inputClassName} aria-invalid={!!errors.quantity}>
+                <option value="">Select number of tires</option>
+                <option value="1">1 Tire</option>
+                <option value="2">2 Tires</option>
+                <option value="3">3 Tires</option>
+                <option value="4">4 Tires</option>
+              </select>
+            </FormField>
+          ) : null}
+
+          {service === "mount-balance" || service === "batteries" ? (
+            <FormField label="Where are you purchasing your products?" htmlFor="source">
+              <select id="source" name="source" defaultValue={initialSource} className={inputClassName}>
+                <option value="">Select purchase source</option>
+                <option value="ga5">Purchased from GA5</option>
+                <option value="third-party">Purchased elsewhere</option>
+                <option value="undecided">Not purchased yet</option>
+              </select>
+            </FormField>
+          ) : null}
+
+          <FormField label="Service ZIP code" htmlFor="zip" required helper={errors.zip ?? "ZIP code where service is needed."}>
+            <input id="zip" name="zip" type="text" required inputMode="numeric" autoComplete="postal-code" maxLength={5} defaultValue={initialZip} className={inputClassName} placeholder="48202" aria-invalid={!!errors.zip} />
           </FormField>
 
           <div className="grid gap-4 sm:grid-cols-3">

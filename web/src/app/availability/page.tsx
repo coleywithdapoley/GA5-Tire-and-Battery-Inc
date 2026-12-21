@@ -133,6 +133,7 @@ export default async function AvailabilityPage({
             <div className="mt-8 grid max-w-lg grid-cols-2 gap-3">
 
               <div className="rounded-2xl border border-white/25 border-t-4 border-t-accent bg-white/10 p-4">
+
                 <p className="text-3xl font-black">
                   {inBoxZipsByCity.length}
                 </p>
@@ -140,9 +141,11 @@ export default async function AvailabilityPage({
                 <p className="mt-1 text-sm text-white/90">
                   Standard Coverage Communities
                 </p>
+
               </div>
 
               <div className="rounded-2xl border border-white/25 border-t-4 border-t-accent bg-white/10 p-4">
+
                 <p className="text-lg font-extrabold">
                   Beyond The Box
                 </p>
@@ -150,6 +153,7 @@ export default async function AvailabilityPage({
                 <p className="mt-1 text-sm text-white/90">
                   Extended Travel May Be Available
                 </p>
+
               </div>
 
             </div>
@@ -181,16 +185,27 @@ export default async function AvailabilityPage({
         </p>
 
         <div className="mx-auto mt-8 flex max-w-3xl flex-col items-start gap-4 rounded-2xl border border-accent/20 border-l-4 border-l-accent bg-accent/5 p-5 sm:flex-row sm:items-center sm:p-6">
+
           <div className="shrink-0">
-            <p className="text-sm font-bold text-primary">Standard mobile service fee</p>
-            <p className="mt-1 font-display text-4xl font-extrabold text-accent">$25</p>
+
+            <p className="text-sm font-bold text-primary">
+              Standard mobile service fee
+            </p>
+
+            <p className="mt-1 font-display text-4xl font-extrabold text-accent">
+              $25
+            </p>
+
           </div>
+
           <p className="text-sm leading-relaxed text-slate-700">
-            Applies once per service visit, including inside The Box.
-            Eligible standard coverage addresses have no additional
-            travel charge. Installation and products are priced separately,
-            subject to qualifying promotions.
+            Applies once per service visit, including inside
+            The Box. Eligible standard coverage addresses have
+            no additional travel charge. Installation and
+            products are priced separately, subject to qualifying
+            promotions.
           </p>
+
         </div>
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -366,6 +381,7 @@ export default async function AvailabilityPage({
           <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700">
 
             <li className="flex items-start gap-3">
+
               <span
                 aria-hidden="true"
                 className="mt-0.5 font-black text-accent"
@@ -377,9 +393,11 @@ export default async function AvailabilityPage({
                 Use the ZIP code where the vehicle will
                 be serviced, not a billing or P.O. box ZIP.
               </span>
+
             </li>
 
             <li className="flex items-start gap-3">
+
               <span
                 aria-hidden="true"
                 className="mt-0.5 font-black text-accent"
@@ -391,9 +409,11 @@ export default async function AvailabilityPage({
                 Confirm a safe, suitable parking location
                 and property permission when required.
               </span>
+
             </li>
 
             <li className="flex items-start gap-3">
+
               <span
                 aria-hidden="true"
                 className="mt-0.5 font-black text-accent"
@@ -405,6 +425,7 @@ export default async function AvailabilityPage({
                 Get your coverage, availability and any
                 additional travel fee confirmed before booking.
               </span>
+
             </li>
 
           </ul>
@@ -422,7 +443,7 @@ export default async function AvailabilityPage({
 
       {/* NATIONWIDE RETAIL AND SERVICE PARTNERS */}
 
-      <section className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20">
+      <section className="mx-auto max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
 
         <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-accent p-6 text-white sm:p-10 lg:grid-cols-[1fr_auto]">
 
@@ -463,6 +484,48 @@ export default async function AvailabilityPage({
 
       </section>
 
+      {/* EMPLOYMENT AND INSTALLER OPPORTUNITIES */}
+
+      <section className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20">
+
+        <div
+          style={{
+            backgroundColor: "#0B1F3A",
+            color: "#FFFFFF",
+          }}
+          className="flex flex-col items-start justify-between gap-6 rounded-2xl border-l-4 border-accent p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center"
+        >
+
+          <div>
+
+            <p className="text-xs font-bold uppercase tracking-widest text-red-300">
+              Employment & Independent Partnerships
+            </p>
+
+            <h2 className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight text-white">
+              Help Us Expand Our Service Coverage
+            </h2>
+
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+              Are you an automotive technician, independent
+              installer or tire shop owner? Explore employment
+              and business partnership opportunities as GA5
+              continues to grow.
+            </p>
+
+          </div>
+
+          <Link
+            href="/partners"
+            className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-lg bg-accent px-6 py-3 text-center text-sm font-extrabold text-white transition hover:brightness-90 sm:w-auto"
+          >
+            Explore Installer Opportunities →
+          </Link>
+
+        </div>
+
+      </section>
+
       {/* EXPANDABLE COVERAGE QUESTIONS */}
 
       <section className="mx-auto grid max-w-7xl gap-8 px-5 pb-16 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
@@ -476,14 +539,18 @@ export default async function AvailabilityPage({
           <div className="mt-4 h-1.5 w-16 rounded-full bg-accent" />
 
           <p className="mt-3 text-slate-600">
+
             Still unsure about your location? Call{" "}
+
             <a
               href={site.phoneHref}
               className="font-bold text-accent hover:underline"
             >
               {site.phone}
             </a>
+
             .
+
           </p>
 
         </div>

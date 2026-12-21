@@ -1,33 +1,284 @@
-import { whatHappensNext } from "@/content/request";
+import Link from "next/link";
+import { site } from "@/content/site";
 import { Section } from "@/components/ui/Section";
+
+const appointmentSteps = [
+  {
+    number: "01",
+    title: "Submit Your Request",
+    description:
+      "Tell us about your vehicle, the service you need, your location and your preferred appointment.",
+  },
+  {
+    number: "02",
+    title: "Review Your Details",
+    description:
+      "Our team reviews your request, checks service availability and confirms your estimated pricing.",
+  },
+  {
+    number: "03",
+    title: "Confirm Your Appointment",
+    description:
+      "We contact you by phone, text or email to coordinate your appointment and discuss any additional requirements.",
+  },
+  {
+    number: "04",
+    title: "Prepare for Service",
+    description:
+      "Have your vehicle and any required products ready at the agreed location when your technician arrives.",
+  },
+];
+
+const preparationItems = [
+  {
+    title: "Vehicle Accessibility",
+    description:
+      "Park your vehicle in a safe, accessible location with sufficient space for our technician and equipment.",
+  },
+  {
+    title: "Vehicle Keys",
+    description:
+      "Make arrangements to provide access to your vehicle when required for the scheduled service.",
+  },
+  {
+    title: "Tires & Batteries",
+    description:
+      "If you purchased products elsewhere, have them available at your service location.",
+  },
+  {
+    title: "Parking Permission",
+    description:
+      "If service is requested at an apartment, workplace or private property, confirm that vehicle maintenance is permitted.",
+  },
+  {
+    title: "Appointment Instructions",
+    description:
+      "Let our team know about gate codes, parking restrictions or other access requirements before your appointment.",
+  },
+  {
+    title: "Stay Reachable",
+    description:
+      "Keep your phone available in case our team needs to confirm information or contact you regarding your appointment.",
+  },
+];
+
+const bookingFaqs = [
+  {
+    question: "Is my appointment confirmed when I submit a request?",
+    answer:
+      "No. Submitting a request allows our team to review your service needs and availability. Your appointment is confirmed after GA5 contacts you.",
+  },
+  {
+    question: "Can I request same-day service?",
+    answer:
+      "Yes. Same-day service requests are welcome and depend on technician availability, your location and the service requested.",
+  },
+  {
+    question: "Do I have to pay before submitting a request?",
+    answer:
+      "No payment is required to submit a service request. If a deposit or advance payment is necessary, GA5 will explain the requirements during the confirmation process.",
+  },
+  {
+    question: "Can I request service at my workplace?",
+    answer:
+      "Yes. Workplace appointments may be available when the location is within our service coverage and provides a safe, accessible area for the requested service.",
+  },
+  {
+    question: "Can I have more than one service performed?",
+    answer:
+      "Yes. Include your additional service needs in the request details so our team can review them together. The standard mobile service fee applies once per visit.",
+  },
+  {
+    question: "Can I supply my own tires or battery?",
+    answer:
+      "Yes. GA5 can install compatible products purchased elsewhere, subject to vehicle compatibility and service requirements. Free standard battery installation requires a qualifying GA5 battery purchase.",
+  },
+  {
+    question: "What if I need to reschedule my appointment?",
+    answer:
+      "Contact GA5 as soon as possible so our team can review available scheduling options.",
+  },
+  {
+    question: "What happens if my ZIP code is outside the standard service area?",
+    answer:
+      "You may still request an availability review. Additional travel charges may apply, and service availability must be confirmed by our team.",
+  },
+];
 
 export function RequestWhatNext() {
   return (
-    <Section muted className="py-10 sm:py-12">
-      <h2 className="text-center font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-        What happens next
-      </h2>
-      <p className="mx-auto mt-2 max-w-lg text-center text-sm text-muted sm:text-base">
-        After you submit — or if you call instead.
-      </p>
-      <ol className="mx-auto mt-6 grid max-w-4xl gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-        {whatHappensNext.map((item) => (
-          <li
-            key={item.step}
-            className="rounded-xl border border-primary/10 bg-white/80 p-4 shadow-sm"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent font-display text-base font-extrabold text-white">
-              {item.step}
-            </span>
-            <h3 className="mt-3 font-display text-sm font-bold uppercase tracking-wide text-primary">
-              {item.title}
-            </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              {item.description}
+    <>
+      {/* APPOINTMENT PROCESS */}
+
+      <Section className="bg-surface-muted py-12 sm:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl">
+            From Request to Appointment
+          </h2>
+
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            Here is what you can expect after requesting
+            service with GA5 Tire & Battery.
+          </p>
+        </div>
+
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {appointmentSteps.map((item) => (
+            <li
+              key={item.number}
+              className="h-full rounded-2xl border border-primary/10 bg-white p-6 shadow-sm"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary font-display text-xl font-extrabold text-white">
+                {item.number}
+              </span>
+
+              <h3 className="mt-5 font-display text-xl font-extrabold text-primary">
+                {item.title}
+              </h3>
+
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-8 rounded-xl border-l-4 border-accent bg-white p-5 shadow-sm sm:p-6">
+          <p className="font-bold text-primary">
+            Appointment Confirmation
+          </p>
+
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Your service request is not a confirmed appointment.
+            Our team will contact you to coordinate scheduling,
+            confirm pricing and review service availability.
+          </p>
+        </div>
+      </Section>
+
+      {/* APPOINTMENT PREPARATION */}
+
+      <Section className="py-12 sm:py-20">
+        <div className="grid items-start gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
+
+          <div className="rounded-2xl bg-primary p-7 text-white sm:p-9">
+            <h2 className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-4xl">
+              Preparing for Your Appointment
+            </h2>
+
+            <p className="mt-5 text-sm leading-relaxed text-white/90 sm:text-base">
+              A little preparation can help your technician
+              complete your service more efficiently.
             </p>
-          </li>
-        ))}
-      </ol>
-    </Section>
+
+            <div className="mt-6 border-t border-white/20 pt-6">
+              <p className="font-bold">
+                Questions about your appointment?
+              </p>
+
+              <a
+                href={site.phoneHref}
+                className="mt-3 block text-2xl font-extrabold text-white"
+              >
+                {site.phone}
+              </a>
+
+              <p className="mt-2 text-sm text-white/80">
+                8 AM – 8 PM
+                <br />
+                Seven Days a Week
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            {preparationItems.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-xl border border-primary/10 bg-white p-5 shadow-sm sm:p-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary"
+                >
+                  ✓
+                </span>
+
+                <h3 className="mt-4 text-lg font-extrabold text-primary">
+                  {item.title}
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* BOOKING FAQ */}
+
+      <Section className="bg-surface-muted py-12 sm:py-20">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center">
+            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl">
+              Booking Questions
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
+              Find answers to common questions about requesting,
+              scheduling and preparing for mobile service.
+            </p>
+          </div>
+
+          <div className="mt-10 space-y-3">
+            {bookingFaqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm"
+              >
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 hover:bg-primary/5 sm:px-7 [&::-webkit-details-marker]:hidden">
+
+                  <h3 className="text-sm font-bold leading-relaxed text-primary sm:text-base">
+                    {faq.question}
+                  </h3>
+
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xl font-bold text-primary transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+
+                </summary>
+
+                <div className="border-t border-primary/10 px-5 py-5 sm:px-7">
+                  <p className="text-sm leading-relaxed text-muted sm:text-base">
+                    {faq.answer}
+                  </p>
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/faq"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary/20 bg-white px-6 py-3 text-sm font-bold text-primary hover:bg-primary/5"
+            >
+              View All FAQs
+            </Link>
+
+            <Link
+              href="/pricing"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white hover:opacity-90"
+            >
+              View Service Pricing
+            </Link>
+          </div>
+        </div>
+      </Section>
+    </>
   );
 }

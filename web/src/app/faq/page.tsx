@@ -1,8 +1,7 @@
+import Link from "next/link";
 import { FaqBrowser } from "@/components/sections/faq/FaqBrowser";
-import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { Button } from "@/components/ui/Button";
-import { faqCopy, faqItems, faqSections } from "@/content/faq";
+import { faqItems, faqSections } from "@/content/faq";
 import { site } from "@/content/site";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
@@ -38,21 +37,189 @@ export default function FaqPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd()).replace(
+            /</g,
+            "\\u003c"
+          ),
+        }}
       />
-      <PageHero
-        eyebrow={faqCopy.eyebrow}
-        title={faqCopy.title}
-        subtitle={faqCopy.subtitle}
-      >
-        <Button href={site.phoneHref}>Call {site.phone}</Button>
-        <Button href="/request" variant="secondary">
-          {site.ctas.requestService}
-        </Button>
-      </PageHero>
-      <Section className="py-8 sm:py-12">
-        <FaqBrowser sections={faqSections} />
+
+      {/* HELP CENTER HERO */}
+
+      <Section className="relative overflow-hidden border-b-4 border-accent bg-primary py-10 text-white sm:py-16">
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-40 h-96 w-96 rounded-full bg-accent/20 blur-3xl"
+        />
+
+        <div className="relative mx-auto max-w-4xl text-center">
+
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white/80 sm:text-sm">
+            GA5 Tire & Battery
+          </p>
+
+          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-accent" />
+
+          <h1 className="mt-5 font-display text-3xl font-extrabold uppercase leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            How Can We
+            <span className="block sm:inline">
+              {" "}Help You?
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-lg">
+            Get answers about shopping for tires and
+            batteries, placing orders, shipping,
+            promotions and professional mobile
+            installation. Our customer support team
+            is here to help.
+          </p>
+
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+
+            <a
+              href={site.phoneHref}
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-extrabold uppercase text-white transition hover:brightness-90"
+            >
+              Call {site.phone}
+            </a>
+
+            <Link
+              href="/contact"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white/70 px-7 py-3 text-sm font-bold uppercase text-white transition hover:bg-white hover:text-primary"
+            >
+              Contact Customer Support
+            </Link>
+
+          </div>
+
+        </div>
+
       </Section>
+
+      {/* CUSTOMER SUPPORT INFORMATION */}
+
+      <Section className="bg-white py-6 sm:py-8">
+
+        <div className="grid grid-cols-1 divide-y divide-primary/10 rounded-xl border border-primary/10 bg-white shadow-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+
+          <div className="px-5 py-5 text-center">
+
+            <h2 className="font-display text-sm font-extrabold uppercase text-accent">
+              Customer Support Hours
+            </h2>
+
+            <p className="mt-2 text-lg font-extrabold text-primary">
+              8 AM – 8 PM
+            </p>
+
+            <p className="mt-1 text-sm text-muted">
+              Seven days a week
+            </p>
+
+          </div>
+
+          <div className="px-5 py-5 text-center">
+
+            <h2 className="font-display text-sm font-extrabold uppercase text-accent">
+              Nationwide Shopping
+            </h2>
+
+            <p className="mt-2 text-lg font-extrabold text-primary">
+              Shop With Confidence
+            </p>
+
+            <Link
+              href="/shop/tires"
+              className="mt-1 inline-block text-sm font-bold text-accent hover:underline"
+            >
+              Explore Tires →
+            </Link>
+
+          </div>
+
+          <div className="px-5 py-5 text-center">
+
+            <h2 className="font-display text-sm font-extrabold uppercase text-accent">
+              Mobile Installation
+            </h2>
+
+            <p className="mt-2 text-lg font-extrabold text-primary">
+              Metro Detroit, Michigan
+            </p>
+
+            <Link
+              href="/availability"
+              className="mt-1 inline-block text-sm font-bold text-accent hover:underline"
+            >
+              Check Your Area →
+            </Link>
+
+          </div>
+
+        </div>
+
+      </Section>
+
+      {/* INTERACTIVE FAQ HELP CENTER */}
+
+      <Section className="bg-slate-50 pb-12 pt-4 sm:pb-16 sm:pt-6">
+
+        <FaqBrowser sections={faqSections} />
+
+      </Section>
+
+      {/* BOTTOM CALL TO ACTION */}
+
+      <Section className="bg-accent py-10 text-white sm:py-12">
+
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center lg:flex-row lg:justify-between lg:text-left">
+
+          <div>
+
+            <h2 className="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+              Ready to Get Started?
+            </h2>
+
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+              Shop for your next set of tires, find a
+              replacement battery or request professional
+              mobile installation.
+            </p>
+
+          </div>
+
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
+
+            <Link
+              href="/shop/tires"
+              className="rounded-lg bg-white px-6 py-3 text-center text-sm font-extrabold text-accent transition hover:bg-slate-100"
+            >
+              Shop Tires
+            </Link>
+
+            <Link
+              href="/shop/batteries"
+              className="rounded-lg bg-primary px-6 py-3 text-center text-sm font-extrabold text-white transition hover:brightness-125"
+            >
+              Shop Batteries
+            </Link>
+
+            <Link
+              href="/request"
+              className="rounded-lg border-2 border-white px-6 py-3 text-center text-sm font-extrabold text-white transition hover:bg-white hover:text-accent"
+            >
+              Request Service
+            </Link>
+
+          </div>
+
+        </div>
+
+      </Section>
+
     </>
   );
 }

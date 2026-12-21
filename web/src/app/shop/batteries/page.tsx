@@ -13,19 +13,19 @@ export const metadata = createPageMetadata({
 const batteryTypes = [
   {
     title: "Conventional Automotive Batteries",
-    image: "battery-conventional.jpg",
+    image: "Interstate Battery in Professional Garage.png",
     description:
       "Reliable starting power for everyday driving. Conventional batteries are a practical choice for vehicles designed for standard flooded lead-acid batteries.",
   },
   {
     title: "AGM Batteries",
-    image: "battery-agm.jpg",
+    image: "AGM Battery in Modern Engine Bay.png",
     description:
       "Absorbent Glass Mat technology supports demanding electrical systems and compatible start-stop vehicles. Always match your vehicle's original battery requirements.",
   },
   {
     title: "Truck & SUV Batteries",
-    image: "battery-truck.jpg",
+    image: "Mechanic Servicing Pickup Battery.png",
     description:
       "Find dependable starting power for your truck or SUV based on engine size, electrical demands and manufacturer specifications.",
   },
@@ -34,26 +34,32 @@ const batteryTypes = [
 const facts = [
   {
     title: "Cold Cranking Amps",
+    image: "Cold-Weather Battery Diagnostics.png",
     text: "CCA measures a battery's starting capability at 0°F. Choosing the correct rating is especially important during Michigan winters.",
   },
   {
     title: "Battery Group Size",
+    image: "Mechanic Measuring Car Batteries.png",
     text: "Group size determines battery dimensions and terminal placement. The correct battery must fit securely and connect properly.",
   },
   {
     title: "3–5 Year Lifespan",
+    image: "Battery Maintenance and Time Reminder.png",
     text: "Battery age is only one factor. Frequent short trips, electrical loads, charging problems and driving conditions can affect useful battery life.",
   },
   {
     title: "Battery Registration",
+    image: "Mechanic Diagnosing Car with Tablet.png",
     text: "Certain modern vehicles require electronic battery registration or a battery management system reset after replacement.",
   },
   {
     title: "Battery or Alternator?",
+    image: "Testing the Alternator Output.png",
     text: "A charging system problem can drain a healthy battery. Testing can help determine whether the battery or another electrical component is responsible.",
   },
   {
     title: "Battery Recycling",
+    image: "Automotive Battery Recycling Facility.png",
     text: "Used lead-acid batteries contain recyclable materials. Ask about applicable core charges and returning your old battery.",
   },
 ];
@@ -172,7 +178,7 @@ export default function ShopBatteriesPage() {
 
           <div className="relative min-h-[300px] overflow-hidden rounded-2xl sm:min-h-[420px]">
             <Image
-              src="/images/battery-hero.jpg"
+              src="/images/Interstate Batteries Showroom Display.png"
               alt="Automotive battery product showcase"
               fill
               priority
@@ -277,7 +283,7 @@ export default function ShopBatteriesPage() {
             {batteryTypes.map((battery) => (
               <article
                 key={battery.title}
-                className="overflow-hidden rounded-2xl bg-white shadow-md"
+                className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md"
               >
                 <div className="relative h-60">
                   <Image
@@ -289,18 +295,18 @@ export default function ShopBatteriesPage() {
                   />
                 </div>
 
-                <div className="p-6">
+                <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-2xl font-extrabold">
                     {battery.title}
                   </h3>
 
-                  <p className="mt-4 leading-relaxed text-slate-600">
+                  <p className="mb-6 mt-4 leading-relaxed text-slate-600">
                     {battery.description}
                   </p>
 
                   <Link
                     href="#find-your-battery"
-                    className={`${button} mt-6 w-full`}
+                    className={`${button} mt-auto w-full`}
                     style={{ background: navy, color: "#FFFFFF" }}
                   >
                     Find My Battery
@@ -327,7 +333,7 @@ export default function ShopBatteriesPage() {
 
           <div className="relative min-h-[320px] overflow-hidden rounded-2xl sm:min-h-[420px]">
             <Image
-              src="/images/battery-installation.jpg"
+              src="/images/Roadside Battery Service Technician.png"
               alt="Illustration of a GA5 mobile battery technician"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -392,34 +398,50 @@ export default function ShopBatteriesPage() {
             {[
               {
                 title: "Slow Engine Starting",
+                image: "Woman Starting Car in Modern Interior.png",
                 text: "Your engine takes longer than usual to turn over.",
               },
               {
                 title: "Frequent Jump-Starts",
+                image: "Car Batteries Connected for a Jump Start.png",
                 text: "Your vehicle repeatedly needs assistance to start.",
               },
               {
                 title: "Electrical Problems",
+                image: "Dusk SUV Electrical Diagnostics.png",
                 text: "Lights or electrical accessories behave unusually.",
               },
               {
                 title: "Battery Warning Light",
+                image: "Illuminated Red Battery Warning Icon.png",
                 text: "Your dashboard indicates a possible charging system issue.",
               },
               {
                 title: "Corroded Terminals",
+                image: "Corroded Battery Terminal Close-Up.png",
                 text: "Visible buildup around battery connections may interfere with electrical contact.",
               },
               {
                 title: "Aging Battery",
+                image: "Worn Car Battery on Garage Workbench.png",
                 text: "An older battery may benefit from testing before it fails unexpectedly.",
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-slate-200 p-6 shadow-sm"
+                className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
                 style={{ borderTop: `5px solid ${red}` }}
               >
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <Image
+                    src={`/images/${item.image}`}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6">
                 <h3 className="text-xl font-extrabold">
                   {item.title}
                 </h3>
@@ -427,6 +449,7 @@ export default function ShopBatteriesPage() {
                 <p className="mt-3 leading-relaxed text-slate-600">
                   {item.text}
                 </p>
+                </div>
               </div>
             ))}
 
@@ -471,8 +494,18 @@ export default function ShopBatteriesPage() {
             {facts.map((fact, index) => (
               <article
                 key={fact.title}
-                className="rounded-xl bg-white p-7 shadow-sm"
+                className="overflow-hidden rounded-xl bg-white shadow-sm"
               >
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <Image
+                    src={`/images/${fact.image}`}
+                    alt={fact.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6">
                 <div
                   style={{ color: red }}
                   className="text-4xl font-extrabold"
@@ -487,6 +520,7 @@ export default function ShopBatteriesPage() {
                 <p className="mt-3 leading-relaxed text-slate-600">
                   {fact.text}
                 </p>
+                </div>
               </article>
             ))}
 

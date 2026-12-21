@@ -1,11 +1,31 @@
 "use client";
 
+import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { usePrefersReducedMotion } from "@/components/motion/usePrefersReducedMotion";
 
-/** Soft page enter when navigating between routes */
-export default function Template({ children }: { children: React.ReactNode }) {
+export default function Template({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const pathname = usePathname();
   const reduced = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      if (!window.location.hash) {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "instant",
+        });
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
 
   if (reduced) {
     return <>{children}</>;
@@ -13,9 +33,12 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{
+        duration: 0.25,
+        ease: "easeOut",
+      }}
     >
       {children}
     </motion.div>

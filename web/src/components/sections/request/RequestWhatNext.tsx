@@ -91,7 +91,7 @@ const bookingFaqs = [
   {
     question: "Can I supply my own tires or battery?",
     answer:
-      "Yes. GA5 can install compatible products purchased elsewhere, subject to vehicle compatibility and service requirements. Free standard battery installation requires a qualifying GA5 battery purchase.",
+      "Yes. GA5 can install compatible products purchased elsewhere, subject to vehicle compatibility and service requirements. Free standard battery installation requires a qualifying GA5 battery purchase. The $25 mobile service fee still applies.",
   },
   {
     question: "What if I need to reschedule my appointment?",
@@ -111,24 +111,31 @@ export function RequestWhatNext() {
       {/* APPOINTMENT PROCESS */}
 
       <Section className="bg-surface-muted py-12 sm:py-20">
+
         <div className="mx-auto max-w-3xl text-center">
+
           <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl">
             From Request to Appointment
           </h2>
 
-          <p className="mt-4 text-base leading-relaxed text-muted">
+          <div className="mx-auto mt-4 h-1.5 w-20 rounded-full bg-accent" />
+
+          <p className="mt-5 text-base leading-relaxed text-muted">
             Here is what you can expect after requesting
             service with GA5 Tire & Battery.
           </p>
+
         </div>
 
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
           {appointmentSteps.map((item) => (
             <li
               key={item.number}
-              className="h-full rounded-2xl border border-primary/10 bg-white p-6 shadow-sm"
+              className="group h-full rounded-2xl border border-primary/10 border-t-4 border-t-accent bg-white p-6 shadow-sm transition-shadow hover:shadow-lg"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary font-display text-xl font-extrabold text-white">
+
+              <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent font-display text-2xl font-extrabold text-white">
                 {item.number}
               </span>
 
@@ -139,67 +146,87 @@ export function RequestWhatNext() {
               <p className="mt-3 text-sm leading-relaxed text-muted">
                 {item.description}
               </p>
+
             </li>
           ))}
+
         </ol>
 
-        <div className="mt-8 rounded-xl border-l-4 border-accent bg-white p-5 shadow-sm sm:p-6">
-          <p className="font-bold text-primary">
-            Appointment Confirmation
+        {/* APPOINTMENT CONFIRMATION NOTICE */}
+
+        <div className="mt-8 rounded-xl border border-accent/20 bg-accent/5 p-5 sm:p-7">
+
+          <p className="text-lg font-extrabold text-accent">
+            Important: Appointment Confirmation
           </p>
 
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-primary sm:text-base">
             Your service request is not a confirmed appointment.
             Our team will contact you to coordinate scheduling,
-            confirm pricing and review service availability.
+            review service availability and confirm pricing.
           </p>
+
         </div>
+
       </Section>
 
       {/* APPOINTMENT PREPARATION */}
 
       <Section className="py-12 sm:py-20">
-        <div className="grid items-start gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
 
-          <div className="rounded-2xl bg-primary p-7 text-white sm:p-9">
+        <div className="grid items-stretch gap-8 lg:grid-cols-[1fr_2fr] lg:gap-10">
+
+          {/* RED INFORMATION PANEL */}
+
+          <div className="flex flex-col rounded-2xl bg-accent p-7 text-white shadow-md sm:p-9">
+
             <h2 className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-4xl">
               Preparing for Your Appointment
             </h2>
 
-            <p className="mt-5 text-sm leading-relaxed text-white/90 sm:text-base">
+            <div className="mt-5 h-1 w-16 rounded-full bg-white" />
+
+            <p className="mt-5 text-base leading-relaxed text-white/95">
               A little preparation can help your technician
               complete your service more efficiently.
             </p>
 
-            <div className="mt-6 border-t border-white/20 pt-6">
-              <p className="font-bold">
+            <div className="mt-8 border-t border-white/30 pt-6">
+
+              <p className="text-lg font-bold">
                 Questions about your appointment?
               </p>
 
               <a
                 href={site.phoneHref}
-                className="mt-3 block text-2xl font-extrabold text-white"
+                className="mt-5 flex min-h-12 w-full items-center justify-center rounded-lg bg-white px-5 py-3 text-center text-sm font-extrabold text-accent transition-colors hover:bg-white/90"
               >
-                {site.phone}
+                Call {site.phone}
               </a>
 
-              <p className="mt-2 text-sm text-white/80">
+              <p className="mt-5 text-center text-sm leading-relaxed text-white/90">
                 8 AM – 8 PM
                 <br />
                 Seven Days a Week
               </p>
+
             </div>
+
           </div>
 
+          {/* PREPARATION CHECKLIST */}
+
           <div className="grid gap-5 sm:grid-cols-2">
+
             {preparationItems.map((item) => (
               <article
                 key={item.title}
-                className="rounded-xl border border-primary/10 bg-white p-5 shadow-sm sm:p-6"
+                className="rounded-xl border border-primary/10 border-l-4 border-l-accent bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6"
               >
+
                 <span
                   aria-hidden="true"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-xl font-extrabold text-accent"
                 >
                   ✓
                 </span>
@@ -211,73 +238,93 @@ export function RequestWhatNext() {
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   {item.description}
                 </p>
+
               </article>
             ))}
+
           </div>
+
         </div>
+
       </Section>
 
       {/* BOOKING FAQ */}
 
       <Section className="bg-surface-muted py-12 sm:py-20">
+
         <div className="mx-auto max-w-4xl">
+
           <div className="text-center">
+
             <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl">
               Booking Questions
             </h2>
 
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted">
+            <div className="mx-auto mt-4 h-1.5 w-20 rounded-full bg-accent" />
+
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
               Find answers to common questions about requesting,
               scheduling and preparing for mobile service.
             </p>
+
           </div>
 
           <div className="mt-10 space-y-3">
+
             {bookingFaqs.map((faq) => (
               <details
                 key={faq.question}
-                className="group overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm"
+                className="group overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm open:border-accent/40"
               >
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 hover:bg-primary/5 sm:px-7 [&::-webkit-details-marker]:hidden">
 
-                  <h3 className="text-sm font-bold leading-relaxed text-primary sm:text-base">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 transition-colors hover:bg-accent/5 sm:px-7 [&::-webkit-details-marker]:hidden">
+
+                  <h3 className="text-sm font-bold leading-relaxed text-primary group-open:text-accent sm:text-base">
                     {faq.question}
                   </h3>
 
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xl font-bold text-primary transition-transform group-open:rotate-45"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-xl font-bold text-white transition-transform group-open:rotate-45"
                   >
                     +
                   </span>
 
                 </summary>
 
-                <div className="border-t border-primary/10 px-5 py-5 sm:px-7">
+                <div className="border-t border-accent/15 px-5 py-5 sm:px-7">
+
                   <p className="text-sm leading-relaxed text-muted sm:text-base">
                     {faq.answer}
                   </p>
+
                 </div>
+
               </details>
             ))}
+
           </div>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+
             <Link
               href="/faq"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary/20 bg-white px-6 py-3 text-sm font-bold text-primary hover:bg-primary/5"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-accent bg-white px-7 py-3 text-sm font-bold text-accent transition-colors hover:bg-accent/5"
             >
               View All FAQs
             </Link>
 
             <Link
               href="/pricing"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white hover:opacity-90"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
             >
               View Service Pricing
             </Link>
+
           </div>
+
         </div>
+
       </Section>
     </>
   );

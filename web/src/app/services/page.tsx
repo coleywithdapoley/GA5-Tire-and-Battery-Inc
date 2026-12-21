@@ -153,17 +153,17 @@ export default function ServicesPage() {
         style={{ backgroundColor: navy }}
       >
  <Image
-  src="/images/detroit-truck-hero.png"
+  src="/images/mobile-installation-hero.png.png"
   alt="GA5 mobile installation truck in Metro Detroit"
   fill
   sizes="100vw"
   preload
-  className="-z-20 object-contain object-right"
+  className="-z-20 object-cover object-[65%_center] lg:object-center"
 />
 
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061A30] via-[#061A30]/65 to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061A30]/95 via-[#061A30]/60 to-[#061A30]/5" />
 
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:py-40">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:py-28">
           <div className="max-w-2xl text-white">
 
             <p className="mb-4 text-sm font-black uppercase tracking-[0.2em] text-red-400">

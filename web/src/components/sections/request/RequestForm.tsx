@@ -9,7 +9,6 @@ import {
   pricingItems,
 } from "@/content/pricing";
 import { site } from "@/content/site";
-import { Button } from "@/components/ui/Button";
 import { FormField, inputClassName } from "@/components/ui/FormField";
 import { formsAreLive } from "@/lib/integrations";
 import { isTireRelatedService } from "@/lib/requestLinks";
@@ -312,10 +311,11 @@ export function RequestForm({
   }
 
   return (
-    <div ref={formTop} id="request-form" className="scroll-mt-28 overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm">
-      <header className="border-b border-primary/10 bg-surface-muted p-5 sm:p-7">
-        <h2 className="font-display text-2xl font-extrabold uppercase text-primary">Schedule Your Service</h2>
-        <p className="mt-2 text-sm text-muted">No payment is required to submit your request.</p>
+    <div ref={formTop} id="request-form" className="scroll-mt-28 overflow-hidden rounded-2xl border border-primary/10 border-t-4 border-t-accent bg-white shadow-sm">
+      <header className="border-b border-accent/20 bg-primary p-5 text-white sm:p-7">
+        <h2 className="font-display text-2xl font-extrabold uppercase text-white">Schedule Your Service</h2>
+        <div className="mt-3 h-1 w-16 rounded-full bg-accent" />
+        <p className="mt-3 text-sm text-white/90">No payment is required to submit your request.</p>
         {!live && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{site.forms.demoNote}</p>}
       </header>
 
@@ -330,7 +330,7 @@ export function RequestForm({
             </p>
             <p className="mt-3 text-sm font-semibold text-primary">Your appointment is not confirmed until GA5 contacts you.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={site.phoneHref} className="rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white">Call {site.phone}</a>
+              <a href={site.phoneHref} className="rounded-lg bg-accent px-5 py-3 text-sm font-bold text-white hover:bg-accent-dark">Call {site.phone}</a>
               <a href={site.smsHref} className="rounded-lg border border-primary/20 px-5 py-3 text-sm font-bold text-primary">Text GA5</a>
             </div>
           </div>
@@ -340,7 +340,7 @@ export function RequestForm({
           <ol aria-label="Booking progress" className="mb-8 grid grid-cols-4 gap-2">
             {steps.map((label, index) => (
               <li key={label} aria-current={index === step ? "step" : undefined} className="min-w-0 text-center">
-                <div className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${index <= step ? "bg-primary text-white" : "bg-surface-muted text-primary"}`}>
+                <div className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${index === step ? "bg-accent text-white ring-4 ring-accent/15" : index < step ? "bg-primary text-white" : "bg-surface-muted text-primary"}`}>
                   {index < step ? "✓" : index + 1}
                 </div>
                 <p className="mt-2 break-words text-[11px] font-semibold text-primary sm:text-xs">{label}</p>
@@ -351,7 +351,7 @@ export function RequestForm({
             <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
           </div>
           <div className="mb-6">
-            <h3 className="font-display text-xl font-extrabold text-primary">{steps[step]}</h3>
+            <h3 className="font-display text-xl font-extrabold text-accent">{steps[step]}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{descriptions[step]}</p>
           </div>
 
@@ -364,7 +364,7 @@ export function RequestForm({
                     <button type="button" key={option.value}
                       aria-pressed={details.service === option.value}
                       onClick={() => chooseService(option.value)}
-                      className={`min-h-14 rounded-xl border p-3 text-left text-sm font-bold transition-colors ${details.service === option.value ? "border-primary bg-primary text-white" : "border-primary/15 bg-white text-primary hover:bg-surface-muted"}`}>
+                      className={`min-h-14 rounded-xl border p-3 text-left text-sm font-bold transition-colors ${details.service === option.value ? "border-accent bg-accent text-white" : "border-primary/15 bg-white text-primary hover:border-accent/50 hover:bg-accent/5"}`}>
                       {option.label}
                     </button>
                   ))}
@@ -458,7 +458,7 @@ export function RequestForm({
               <FormField label="Additional details (optional)" htmlFor="notes" helper="Parking instructions, vehicle concerns or other helpful information.">
                 <textarea id="notes" rows={3} value={details.notes} onChange={(event) => update("notes", event.target.value)} className={inputClassName} placeholder="Share any details that may help our technician." />
               </FormField>
-              <div className="rounded-xl border border-primary/10 bg-surface-muted p-5 text-sm">
+              <div className="rounded-xl border border-primary/10 border-l-4 border-l-accent bg-surface-muted p-5 text-sm">
                 <h4 className="mb-4 font-bold text-primary">Review your request</h4>
                 <dl className="space-y-3 text-primary">
                   <div><dt className="text-muted">Service</dt><dd className="font-semibold">{serviceLabel}{isMount ? ` — ${details.quantity} tire(s)` : ""}{isBattery ? ` — ${details.batteryService === "battery-test" ? "Testing" : details.batteryService === "battery-replace" ? "Installation" : "Other issue"}` : ""}</dd></div>
@@ -472,7 +472,7 @@ export function RequestForm({
             </div>
           )}
 
-          <div className="mt-7 rounded-xl border border-primary/10 bg-surface-muted p-5" aria-live="polite">
+          <div className="mt-7 rounded-xl border border-accent/20 border-t-4 border-t-accent bg-accent/5 p-5" aria-live="polite">
             <h4 className="font-display text-lg font-extrabold text-primary">Your Service Estimate</h4>
             <p className="mt-1 text-sm text-muted">{serviceLabel}</p>
             <div className="mt-4 flex items-center justify-between gap-3 text-sm">
@@ -483,7 +483,7 @@ export function RequestForm({
             </div>
             <div className="mt-4 border-t border-primary/10 pt-4">
               <p className="text-sm font-semibold text-muted">Estimated starting total</p>
-              <p className="mt-1 font-display text-3xl font-extrabold text-primary">{estimate === undefined ? "Custom quote" : `$${estimate}${priceSuffix || (needsTravelReview ? "+" : "")}`}</p>
+              <p className="mt-1 font-display text-3xl font-extrabold text-accent">{estimate === undefined ? "Custom quote" : `$${estimate}${priceSuffix || (needsTravelReview ? "+" : "")}`}</p>
             </div>
             {batteryPromo && <p className="mt-3 text-sm font-semibold text-primary">*Free standard installation with a qualifying GA5 battery purchase.</p>}
             <p className="mt-3 text-sm font-bold text-primary">{isMount ? "Tires sold separately." : isBattery ? "Battery sold separately." : "Products, fuel and replacement parts sold separately."}</p>
@@ -498,9 +498,9 @@ export function RequestForm({
           <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
             {step > 0 && <button type="button" disabled={sending} onClick={() => { setErrors({}); goToStep(step - 1); }} className="min-h-12 rounded-lg border border-primary/20 px-5 py-3 text-sm font-bold text-primary hover:bg-surface-muted">Back</button>}
             {step < steps.length - 1 ? (
-              <button type="button" onClick={continueRequest} className="min-h-12 flex-1 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white hover:opacity-90">Continue to {steps[step + 1]}</button>
+              <button type="button" onClick={continueRequest} className="min-h-12 flex-1 rounded-lg bg-accent px-5 py-3 text-sm font-bold text-white hover:bg-accent-dark">Continue to {steps[step + 1]}</button>
             ) : (
-              <Button type="submit" className="flex-1" disabled={sending}>{sending ? "Sending…" : site.ctas.submitRequest}</Button>
+              <button type="submit" className="min-h-12 flex-1 rounded-lg bg-accent px-5 py-3 text-sm font-bold text-white hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60" disabled={sending}>{sending ? "Sending…" : site.ctas.submitRequest}</button>
             )}
           </div>
         </form>

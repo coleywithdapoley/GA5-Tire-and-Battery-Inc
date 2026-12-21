@@ -4,79 +4,17 @@ import { PartnerApplicationForm } from "@/components/sections/partners/PartnerAp
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Become an Installer Partner",
+  title: "Installer Opportunities & Careers",
   description:
-    "Explore partnership opportunities with GA5 Tire & Battery for independent tire shops, automotive service providers and mobile installers.",
+    "Explore current and future employment and independent installation partnership opportunities with GA5 Tire & Battery.",
   path: pageSeo.partners.path,
   keywords: [...pageSeo.partners.keywords],
 });
 
-const partnerTypes = [
-  {
-    title: "Independent Tire Shops",
-    description:
-      "Established tire businesses equipped to provide professional mounting, balancing and installation services.",
-  },
-  {
-    title: "Mobile Tire Installers",
-    description:
-      "Independent mobile service providers with the equipment and experience to perform on-site tire installation.",
-  },
-  {
-    title: "Automotive Service Providers",
-    description:
-      "Qualified automotive businesses interested in providing tire or battery installation services.",
-  },
-];
-
-const partnerBenefits = [
-  {
-    title: "New Business Opportunities",
-    description:
-      "Be considered for potential installation referrals as GA5 develops its partner network.",
-  },
-  {
-    title: "Expand Your Customer Reach",
-    description:
-      "Connect with opportunities involving customers purchasing automotive products online.",
-  },
-  {
-    title: "Maintain Your Business Identity",
-    description:
-      "Explore a business-to-business partnership while continuing to operate your own independent business.",
-  },
-  {
-    title: "Grow Alongside GA5",
-    description:
-      "Participate in the development of a convenient and accessible automotive installation network.",
-  },
-];
-
-const applicationSteps = [
-  {
-    number: "1",
-    title: "Submit Your Application",
-    description:
-      "Tell us about your business, experience, equipment and service locations.",
-  },
-  {
-    number: "2",
-    title: "Business Review",
-    description:
-      "GA5 reviews your application and may contact you for additional information.",
-  },
-  {
-    number: "3",
-    title: "Discuss Partnership Opportunities",
-    description:
-      "Qualified applicants may discuss service expectations, availability and potential partnership terms with GA5.",
-  },
-];
-
 export default function PartnersPage() {
   return (
     <>
-      {/* INSTALLER PARTNER HERO */}
+      {/* OPPORTUNITIES HERO */}
 
       <section
         style={{
@@ -91,23 +29,20 @@ export default function PartnersPage() {
           <div>
 
             <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-white/80">
-              GA5 Installer Partner Program
+              Employment & Installer Partnerships
             </p>
 
             <div className="mt-4 h-1 w-16 rounded-full bg-accent" />
 
             <h1 className="mt-5 font-display text-3xl font-extrabold uppercase leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Become a GA5
-              <span className="block">
-                Installer Partner
-              </span>
+              Build Your Future With GA5
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
-              Own an independent tire shop, operate a mobile
-              installation business or provide professional
-              automotive services? Explore the opportunity
-              to grow alongside GA5 Tire & Battery.
+              Whether you're interested in working directly
+              for GA5 or partnering with us through your
+              independent automotive business, we invite
+              you to explore opportunities to grow with us.
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -116,14 +51,14 @@ export default function PartnersPage() {
                 href="#partner-application"
                 className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-7 py-3 text-sm font-extrabold uppercase text-white transition hover:brightness-90"
               >
-                Apply to Become a Partner
+                Express Your Interest
               </a>
 
               <a
-                href="#partner-requirements"
+                href="#installer-opportunities"
                 className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-white px-7 py-3 text-sm font-extrabold uppercase text-white transition hover:bg-white hover:text-primary"
               >
-                View Requirements
+                Explore Opportunities
               </a>
 
             </div>
@@ -141,7 +76,7 @@ export default function PartnersPage() {
 
               <Image
                 src="/images/partners-hero.png"
-                alt="Independent automotive professionals discussing a business partnership outside a tire installation shop"
+                alt="Automotive professionals discussing installation opportunities outside a tire service shop"
                 width={1672}
                 height={941}
                 priority
@@ -157,220 +92,218 @@ export default function PartnersPage() {
 
       </section>
 
-      {/* PARTNER PROGRAM INTRODUCTION */}
-
-      <section className="bg-white px-5 py-12 sm:px-8 sm:py-16">
-
-        <div className="mx-auto max-w-5xl text-center">
-
-          <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-            Building a Better Installation Network
-          </h2>
-
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-accent" />
-
-          <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            GA5 Tire & Battery is developing relationships
-            with qualified independent automotive service
-            providers to expand access to professional
-            tire and battery installation.
-          </p>
-
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-            Our goal is to connect convenient online
-            automotive shopping with dependable local
-            installation options through trusted business
-            partnerships.
-          </p>
-
-        </div>
-
-      </section>
-
-      {/* WHO CAN APPLY */}
+      {/* EMPLOYMENT AND PARTNERSHIP OPTIONS */}
 
       <section
-        style={{ backgroundColor: "#F5F7FA" }}
-        className="border-y border-primary/10 px-5 py-12 sm:px-8"
+        id="installer-opportunities"
+        className="scroll-mt-32 bg-white px-5 py-12 sm:px-8 sm:py-16"
       >
 
         <div className="mx-auto max-w-7xl">
 
-          <div className="mb-7 border-l-4 border-accent pl-4">
+          <div className="mx-auto max-w-3xl text-center">
 
             <h2 className="font-display text-2xl font-extrabold uppercase text-primary sm:text-3xl">
-              Who Can Become a Partner?
+              Two Ways to Grow With GA5
             </h2>
 
-            <p className="mt-2 text-sm text-muted sm:text-base">
-              We welcome inquiries from qualified independent
+            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-accent" />
+
+            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              As GA5 continues to develop its automotive
+              retail and installation operations, we welcome
+              interest from individuals and independent
               automotive businesses.
             </p>
 
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
 
-            {partnerTypes.map((partner) => (
+            {/* EMPLOYMENT OPPORTUNITIES */}
 
-              <article
-                key={partner.title}
-                className="overflow-hidden rounded-xl border border-primary/10 bg-white shadow-sm"
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-md">
+
+              <div
+                style={{ backgroundColor: "#C8102E" }}
+                className="px-6 py-5"
               >
 
-                <div
-                  style={{ backgroundColor: "#0B1F3A" }}
-                  className="border-b-4 border-accent px-5 py-5"
-                >
-
-                  <h3 className="font-display text-lg font-extrabold uppercase text-white">
-                    {partner.title}
-                  </h3>
-
-                </div>
-
-                <p className="p-6 text-sm leading-relaxed text-muted sm:text-base">
-                  {partner.description}
-                </p>
-
-              </article>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* POTENTIAL PARTNERSHIP BENEFITS */}
-
-      <section className="bg-white px-5 py-12 sm:px-8 sm:py-16">
-
-        <div className="mx-auto max-w-7xl">
-
-          <div className="text-center">
-
-            <h2 className="font-display text-2xl font-extrabold uppercase text-primary sm:text-3xl">
-              Why Partner With GA5?
-            </h2>
-
-            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-accent" />
-
-          </div>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
-            {partnerBenefits.map((benefit) => (
-
-              <article
-                key={benefit.title}
-                className="rounded-xl border border-primary/10 border-t-4 border-t-accent bg-white p-6 shadow-sm"
-              >
-
-                <h3 className="font-display text-lg font-extrabold uppercase leading-tight text-primary">
-                  {benefit.title}
+                <h3 className="font-display text-xl font-extrabold uppercase text-white">
+                  Employment Opportunities
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {benefit.description}
+              </div>
+
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+
+                <p className="text-sm leading-relaxed text-muted sm:text-base">
+                  Interested in joining GA5 directly?
+                  Explore potential opportunities within
+                  our mobile tire and battery installation
+                  operations.
                 </p>
 
-              </article>
+                <ul className="mt-6 flex-1 space-y-4">
 
-            ))}
+                  {[
+                    "Mobile tire technicians",
+                    "Automotive battery technicians",
+                    "Roadside service technicians",
+                    "Installation assistants",
+                    "Individuals interested in developing automotive skills",
+                  ].map((item) => (
 
-          </div>
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm font-semibold text-primary"
+                    >
 
-          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-relaxed text-muted sm:text-sm">
-            Partnership opportunities depend on business
-            qualifications, geographic coverage, customer
-            demand and mutually agreed terms. Applications
-            do not guarantee approval, referrals or income.
-          </p>
+                      <span
+                        aria-hidden="true"
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-extrabold text-white"
+                      >
+                        ✓
+                      </span>
 
-        </div>
+                      {item}
 
-      </section>
+                    </li>
 
-      {/* PARTNER QUALIFICATIONS */}
+                  ))}
 
-      <section
-        id="partner-requirements"
-        style={{
-          backgroundColor: "#0B1F3A",
-          color: "#FFFFFF",
-        }}
-        className="scroll-mt-32 border-y-4 border-accent px-5 py-12 sm:px-8 sm:py-16"
-      >
+                </ul>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2">
+                <p className="mt-6 text-sm leading-relaxed text-muted">
+                  You do not need to own an automotive
+                  business or service truck to express
+                  interest in employment with GA5.
+                </p>
 
-          <div>
+                <a
+                  href="#partner-application"
+                  className="mt-6 rounded-lg bg-accent px-6 py-3 text-center text-sm font-extrabold text-white hover:brightness-90"
+                >
+                  Express Employment Interest
+                </a>
 
-            <h2 className="font-display text-2xl font-extrabold uppercase text-white sm:text-3xl">
-              What We Look For
-            </h2>
+              </div>
 
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/90 sm:text-base">
-              GA5 is interested in working with dependable
-              automotive professionals committed to quality
-              workmanship, safe service practices and
-              customer satisfaction.
-            </p>
+            </article>
 
-          </div>
+            {/* INDEPENDENT PARTNERSHIPS */}
 
-          <ul className="grid gap-3">
+            <article className="flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-md">
 
-            {[
-              "Demonstrated automotive installation experience",
-              "Appropriate professional tools and equipment",
-              "Applicable business licenses and insurance",
-              "Reliable communication and scheduling",
-              "Commitment to quality and safe workmanship",
-              "Clearly defined geographic service coverage",
-            ].map((requirement) => (
-
-              <li
-                key={requirement}
-                className="flex items-center gap-3 rounded-lg border border-white/15 bg-white/10 px-4 py-4 text-sm font-semibold text-white"
+              <div
+                style={{ backgroundColor: "#0B1F3A" }}
+                className="px-6 py-5"
               >
 
-                <span
-                  aria-hidden="true"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent font-extrabold text-white"
+                <h3 className="font-display text-xl font-extrabold uppercase text-white">
+                  Independent Installer Partnerships
+                </h3>
+
+              </div>
+
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+
+                <p className="text-sm leading-relaxed text-muted sm:text-base">
+                  Already operate an automotive business?
+                  Explore potential business-to-business
+                  opportunities as GA5 develops its
+                  installation partner network.
+                </p>
+
+                <ul className="mt-6 flex-1 space-y-4">
+
+                  {[
+                    "Independent mobile installers",
+                    "Independent tire shops",
+                    "Automotive repair businesses",
+                    "Battery service providers",
+                    "Other qualified automotive service businesses",
+                  ].map((item) => (
+
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm font-semibold text-primary"
+                    >
+
+                      <span
+                        aria-hidden="true"
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-extrabold text-white"
+                      >
+                        ✓
+                      </span>
+
+                      {item}
+
+                    </li>
+
+                  ))}
+
+                </ul>
+
+                <p className="mt-6 text-sm leading-relaxed text-muted">
+                  Potential partnership opportunities,
+                  service expectations and business
+                  qualifications can be discussed after
+                  your initial inquiry.
+                </p>
+
+                <a
+                  href="#partner-application"
+                  className="mt-6 rounded-lg bg-primary px-6 py-3 text-center text-sm font-extrabold text-white hover:brightness-110"
                 >
-                  ✓
-                </span>
+                  Explore Independent Partnerships
+                </a>
 
-                {requirement}
+              </div>
 
-              </li>
+            </article>
 
-            ))}
-
-          </ul>
+          </div>
 
         </div>
 
       </section>
 
-      {/* APPLICATION PROCESS */}
+      {/* SIMPLE APPLICATION PROCESS */}
 
-      <section className="bg-white px-5 py-12 sm:px-8 sm:py-16">
+      <section
+        style={{ backgroundColor: "#F5F7FA" }}
+        className="border-y border-primary/10 px-5 py-10 sm:px-8 sm:py-14"
+      >
 
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-6xl">
 
           <h2 className="text-center font-display text-2xl font-extrabold uppercase text-primary sm:text-3xl">
-            How to Get Started
+            Getting Started Is Simple
           </h2>
-
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-accent" />
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
 
-            {applicationSteps.map((step) => (
+            {[
+              {
+                number: "1",
+                title: "Express Your Interest",
+                description:
+                  "Complete a short form and select the type of opportunity you are interested in.",
+              },
+              {
+                number: "2",
+                title: "Information Review",
+                description:
+                  "Our team reviews your information based on current and future business needs.",
+              },
+              {
+                number: "3",
+                title: "Discuss Next Steps",
+                description:
+                  "GA5 may contact you to discuss your background, availability and potential opportunities.",
+              },
+            ].map((step) => (
 
               <article
                 key={step.number}
@@ -381,7 +314,7 @@ export default function PartnersPage() {
                   {step.number}
                 </div>
 
-                <h3 className="mt-5 font-display text-lg font-extrabold uppercase text-primary">
+                <h3 className="mt-4 font-display text-lg font-extrabold uppercase text-primary">
                   {step.title}
                 </h3>
 
@@ -399,26 +332,25 @@ export default function PartnersPage() {
 
       </section>
 
-      {/* INSTALLER PARTNER APPLICATION */}
+      {/* APPLICATION FORM */}
 
       <section
         id="partner-application"
-        style={{ backgroundColor: "#F5F7FA" }}
-        className="scroll-mt-32 border-t border-primary/10 px-5 py-12 sm:px-8 sm:py-16"
+        className="scroll-mt-32 bg-white px-5 py-12 sm:px-8 sm:py-16"
       >
 
         <div className="mx-auto max-w-3xl">
 
-          <div className="mb-8 border-l-4 border-accent pl-4">
+          <div className="mb-7 border-l-4 border-accent pl-4">
 
             <h2 className="font-display text-2xl font-extrabold uppercase text-primary sm:text-3xl">
-              Installer Partner Application
+              Tell Us About Yourself
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-              Complete the application to express interest
-              in becoming an independent installation
-              partner with GA5 Tire & Battery.
+              Complete the short form below to express
+              interest in employment or an independent
+              partnership with GA5.
             </p>
 
           </div>
@@ -429,7 +361,7 @@ export default function PartnersPage() {
 
       </section>
 
-      {/* QUESTIONS ABOUT PARTNERSHIPS */}
+      {/* CONTACT BANNER */}
 
       <section
         style={{
@@ -439,15 +371,16 @@ export default function PartnersPage() {
         className="px-5 py-10 sm:px-8 sm:py-12"
       >
 
-        <div className="mx-auto max-w-5xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
 
           <h2 className="font-display text-2xl font-extrabold uppercase text-white sm:text-3xl">
-            Have Questions About Partnering With GA5?
+            Let's Grow Together
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
-            Contact our team to learn more about potential
-            business partnership opportunities.
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+            Have questions about employment or independent
+            business partnership opportunities? Contact
+            GA5 to learn more.
           </p>
 
           <Link

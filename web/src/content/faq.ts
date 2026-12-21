@@ -1,4 +1,3 @@
-
 import { site } from "@/content/site";
 
 export type FaqItem = {
@@ -8,9 +7,9 @@ export type FaqItem = {
 
 export const faqCopy = {
   eyebrow: "Customer Support",
-  title: "Frequently Asked Questions",
+  title: "How Can We Help You?",
   subtitle:
-    "Everything you need to know about shopping for tires and batteries, nationwide delivery, flexible payment options and convenient mobile installation.",
+    "Find answers about tire and battery purchases, shipping, service pricing and mobile installation appointments.",
 } as const;
 
 export const faqSections: readonly {
@@ -93,7 +92,7 @@ export const faqSections: readonly {
       {
         question: "Can batteries be shipped nationwide?",
         answer:
-          "Eligible batteries may be shipped nationwide. Shipping availability depends on the battery type, destination and applicable carrier restrictions.",
+          "Contact GA5 for battery delivery availability before ordering. Options depend on battery type, destination and applicable carrier restrictions.",
       },
       {
         question: "What is a battery core charge?",
@@ -130,6 +129,11 @@ export const faqSections: readonly {
           "Contact our team as soon as possible. Changes and cancellations depend on whether your order has already been processed or shipped.",
       },
       {
+        question: "What are your customer service hours?",
+        answer:
+          "Our operating hours are 8 AM to 8 PM, seven days a week.",
+      },
+      {
         question: "How can I contact customer support?",
         answer: `Call or text ${site.phone}, email ${site.email}, or visit our Contact Us page for assistance with products, orders, shipping, installation and other inquiries.`,
       },
@@ -146,7 +150,7 @@ export const faqSections: readonly {
       {
         question: "Do you offer financing or payment plans?",
         answer:
-          "Flexible payment options may be available for eligible purchases through participating financing providers. Availability, approval requirements and payment terms vary by provider.",
+          "Contact GA5 to confirm whether financing or payment plans are available for your purchase. Any available options are subject to the provider's approval and terms.",
       },
       {
         question: "Do you offer discounts, coupons or manufacturer rebates?",
@@ -156,7 +160,7 @@ export const faqSections: readonly {
       {
         question: "How do manufacturer rebates work?",
         answer:
-          "Manufacturer rebates are subject to individual eligibility requirements, purchase dates and redemption instructions. Review the specific offer before purchasing and retain your proof of purchase.",
+          "Manufacturer rebates are subject to individual eligibility requirements, purchase dates and redemption instructions. A mail-in rebate is generally claimed separately and is not an immediate discount in your shopping cart. Review the specific offer before purchasing and retain your proof of purchase.",
       },
       {
         question: "Can I combine multiple coupons or promotional offers?",
@@ -171,12 +175,12 @@ export const faqSections: readonly {
       {
         question: "Where do you ship?",
         answer:
-          "GA5 offers nationwide shipping on eligible products. Delivery availability depends on the product and destination.",
+          "GA5 offers nationwide shipping on eligible tire orders. Please contact us to confirm battery delivery availability for your location.",
       },
       {
         question: "How much does shipping cost?",
         answer:
-          "Shipping costs depend on the product, quantity, destination and applicable promotional offers. Review your order details before completing your purchase.",
+          "GA5 offers free nationwide tire shipping on eligible tire orders. Battery shipping and other delivery costs may vary. Review your order details before completing your purchase.",
       },
       {
         question: "How long will my order take to arrive?",
@@ -206,7 +210,7 @@ export const faqSections: readonly {
     ],
   },
   {
-    title: "Mobile Installation & The Box",
+    title: "Mobile Installation & Service Coverage",
     items: [
       {
         question: "What is mobile installation?",
@@ -214,16 +218,16 @@ export const faqSections: readonly {
           "Mobile installation brings professional tire and battery services directly to your home, workplace or another eligible location, eliminating the need to visit a traditional tire shop.",
       },
       {
-        question: "What is The Box?",
+        question: "How do I check standard service coverage?",
         answer:
-          "The Box is GA5's designated mobile installation coverage area in Metro Detroit. Our standard service area is bordered by I-275 to the west, I-94 to the south, M-39 to the east and I-96 to the north.",
+          "Visit our Check Your Area page and enter the ZIP code where your vehicle will be serviced. ZIP codes help screen for coverage; your physical address and technician availability must be reviewed before service is confirmed.",
       },
       {
         question: "Which areas do you service?",
-        answer: `Our local service coverage includes select communities in and around ${site.serviceAreaCitiesPlain}. If your ZIP code is in The Box, you can get mobile installation with no additional travel charge. Enter your ZIP code on our availability page or contact us to confirm installation for your address.`,
+        answer: `Our local service coverage includes select communities in and around ${site.serviceAreaCitiesPlain}. Eligible addresses within our standard service area have no additional travel charge. The $25 mobile service fee and any applicable installation or service charges still apply. Enter your ZIP code on our availability page or contact us to confirm installation for your address.`,
       },
       {
-        question: "Can I request installation outside The Box?",
+        question: "Can I request installation outside the standard service area?",
         answer:
           "Service outside our standard coverage area may be accommodated depending on location, technician availability and applicable travel fees.",
       },
@@ -245,17 +249,37 @@ export const faqSections: readonly {
       {
         question: "How does the mobile service fee work?",
         answer:
-          "Our standard $25 mobile service fee applies once per service visit, not per tire or battery. Additional service charges and promotional exceptions may apply.",
+          "Our standard $25 mobile service fee applies once per service visit, not per tire, battery or individual service. The fee applies within our standard service area, including qualifying free battery installation visits. Additional travel charges may apply outside standard coverage.",
+      },
+      {
+        question: "How much does standard tire installation cost?",
+        answer:
+          "Standard mounting, balancing and installation costs $35 for one tire, $60 for two, $80 for three or $100 for four. With the $25 mobile service fee, starting totals are $60, $85, $105 and $125 respectively. Tires are sold separately. Additional travel or specialty service charges may apply.",
       },
       {
         question: "Do you offer free battery installation?",
         answer:
-          "Qualifying battery purchases may be eligible for free standard mobile installation during promotional periods. Service area eligibility, appointment availability and promotional terms apply.",
+          "Purchase a qualifying battery from GA5 and receive free standard installation in eligible mobile service areas. The $25 mobile service fee still applies. The battery is sold separately, and additional travel or nonstandard service charges may apply.",
       },
       {
         question: "How do I schedule mobile installation?",
         answer:
-          "Request installation through our website or contact our customer support team directly. Appointment availability and installation location eligibility must be confirmed.",
+          "Visit Request Service, select your service, provide vehicle and location details, choose an appointment preference and submit your contact information. GA5 will review availability and pricing before confirming an appointment.",
+      },
+      {
+        question: "Does submitting a service request confirm my appointment?",
+        answer:
+          "No. Submitting a request lets GA5 review your service needs, location and preferences. Your appointment is confirmed after our team contacts you.",
+      },
+      {
+        question: "Do I need to pay to submit a service request?",
+        answer:
+          "No payment is required to submit a service request. GA5 will explain any applicable deposit or payment requirements before confirming service.",
+      },
+      {
+        question: "Can I request same-day installation?",
+        answer:
+          "Yes. You can request same-day service, subject to technician availability, service location and the work required.",
       },
       {
         question: "Can you install tires and a battery during the same visit?",
@@ -289,7 +313,7 @@ export const faqSections: readonly {
       {
         question: "Is roadside assistance available 24/7?",
         answer:
-          "Roadside assistance is subject to operating hours and technician availability. Contact our team to confirm current availability.",
+          "No. Our operating hours are 8 AM to 8 PM, seven days a week. Roadside assistance depends on service area and technician availability.",
       },
       {
         question: "Do you provide roadside assistance on interstate highways?",

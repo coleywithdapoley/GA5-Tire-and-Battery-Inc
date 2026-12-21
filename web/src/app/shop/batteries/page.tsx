@@ -178,8 +178,8 @@ export default function ShopBatteriesPage() {
 
           <div className="relative min-h-[300px] overflow-hidden rounded-2xl sm:min-h-[420px]">
             <Image
-              src="/images/Interstate Batteries Showroom Display.png"
-              alt="Automotive battery product showcase"
+              src="/images/Golden Sunset Mountain Drive.png"
+              alt="Sports car driving along a mountain highway at sunset"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -333,8 +333,8 @@ export default function ShopBatteriesPage() {
 
           <div className="relative min-h-[320px] overflow-hidden rounded-2xl sm:min-h-[420px]">
             <Image
-              src="/images/Roadside Battery Service Technician.png"
-              alt="Illustration of a GA5 mobile battery technician"
+              src="/images/GA5 Mechanic Servicing Car Battery.png"
+              alt="Illustration of a GA5 technician servicing a car battery beside the mobile service truck"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -672,4 +672,3 @@ export default function ShopBatteriesPage() {
     </div>
   );
 }
-

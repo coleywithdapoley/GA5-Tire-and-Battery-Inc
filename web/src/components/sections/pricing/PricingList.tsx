@@ -3,6 +3,8 @@ import {
   mountBalanceTiers,
   pricingCopy,
   pricingItems,
+  pricingCategories,
+  mobileServiceFeeAmount,
 } from "@/content/pricing";
 import { ServiceIcon } from "@/components/sections/ServiceIcon";
 import { requestHref } from "@/lib/requestLinks";
@@ -11,104 +13,329 @@ import { Section } from "@/components/ui/Section";
 export function PricingList() {
   return (
     <>
-      <Section className="py-8 sm:py-12">
-        <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-          Common Service Prices
-        </h2>
-        <p className="mt-1.5 max-w-xl text-sm text-muted sm:text-base">
-          The price on the right is what it costs for us to come out. The{" "}
-          {pricingCopy.feeAmount} road service charge is already included. Tap a
-          row to request that service.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-primary">
-          {pricingCopy.partsNote}{" "}
-          <Link href="/shop/tires" className="font-bold text-accent hover:underline">
-            Shop Tires
-          </Link>
-          {" · "}
-          <Link
-            href="/shop/batteries"
-            className="font-bold text-accent hover:underline"
-          >
-            Shop Batteries
-          </Link>
-        </p>
+      {/* TIRE INSTALLATION PACKAGES */}
 
-        <ul className="mt-5 divide-y divide-primary/10 overflow-hidden rounded-xl border border-primary/10 bg-white/90 shadow-sm sm:mt-8">
-          {pricingItems.map((item) => (
-            <li key={item.id}>
+      <Section className="py-10 sm:py-16">
+        <div className="grid items-center gap-8 lg:grid-cols-2">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-widest text-accent">
+              Professional Mobile Installation
+            </p>
+
+            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl">
+              {pricingCopy.mountTitle}
+            </h2>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              Choose the number of tires you need installed.
+              Every standard installation package includes
+              mounting, balancing and installation at your
+              location.
+            </p>
+
+            <p className="mt-4 text-sm font-semibold text-primary">
+              No waiting rooms. No unnecessary trips to a tire shop.
+              Professional installation brought directly to you.
+            </p>
+
+            <Link
+              href="/shop/tires"
+              className="mt-5 inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
+            >
+              Shop Tires Online
+            </Link>
+
+            <p className="mt-3 text-sm font-semibold text-accent">
+              Free Nationwide Tire Shipping
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl shadow-sm">
+            <img
+              src="/images/pricing-four-tires.png"
+              alt="Professional tire mounting balancing and installation"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+        </div>
+
+        {/* FOUR INSTALLATION CARDS */}
+
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {mountBalanceTiers.map((tier) => (
+            <article
+              key={tier.id}
+              className={`relative flex h-full flex-col rounded-2xl border bg-white p-5 shadow-sm sm:p-6 ${
+                tier.bestValue
+                  ? "border-2 border-accent"
+                  : "border-primary/15"
+              }`}
+            >
+              {tier.bestValue ? (
+                <span className="mb-3 self-start rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                  Best Value
+                </span>
+              ) : (
+                <span className="mb-3 text-xs font-bold uppercase tracking-wide text-muted">
+                  Installation Package
+                </span>
+              )}
+
+              <h3 className="font-display text-2xl font-extrabold uppercase text-primary">
+                {tier.classLabel}
+              </h3>
+
+              <p className="mt-2 text-sm text-muted">
+                Mount, Balance & Install
+              </p>
+
+              <div className="mt-5">
+                <p className="font-display text-4xl font-extrabold text-primary sm:text-5xl">
+                  {tier.price}
+                </p>
+
+                <p className="mt-1 text-sm text-muted">
+                  Installation labor
+                </p>
+              </div>
+
+              <div className="mt-5 space-y-3 border-t border-primary/10 pt-5">
+                <div className="flex items-center justify-between gap-2 text-sm">
+                  <span className="text-muted">
+                    Installation
+                  </span>
+
+                  <span className="font-semibold text-primary">
+                    {tier.price}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-sm">
+                  <span className="text-muted">
+                    Mobile service fee
+                  </span>
+
+                  <span className="font-semibold text-primary">
+                    ${mobileServiceFeeAmount}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-4 rounded-xl bg-surface-muted p-4">
+                <p className="text-xs font-bold uppercase tracking-wide text-muted">
+                  Estimated Service Total
+                </p>
+
+                <p className="mt-1 font-display text-3xl font-extrabold text-primary">
+                  ${tier.total}
+                </p>
+              </div>
+
+              <p className="mt-4 text-center text-sm font-bold text-primary">
+                Tires sold separately.
+              </p>
+
+              <p className="mb-5 mt-1 text-center text-xs leading-relaxed text-muted">
+                Additional travel or specialty service charges
+                may apply.
+              </p>
+
               <Link
-                href={requestHref(item.requestServiceId)}
-                className="flex items-center gap-3 px-3 py-3 transition-colors hover:bg-surface-muted/80 sm:gap-4 sm:px-6 sm:py-4"
+                href={requestHref("mount-balance", {
+                  quantity: tier.quantity,
+                })}
+                className="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-4 py-3 text-center text-sm font-bold text-white transition-opacity hover:opacity-90"
               >
-                <ServiceIcon
-                  icon={item.icon}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-white sm:h-11 sm:w-11"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-primary sm:text-base">
-                    {item.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-muted sm:text-sm">{item.note}</p>
-                  <p className="mt-1 text-xs leading-snug text-primary/80 sm:text-sm">
-                    {item.priceDetail}
-                  </p>
-                </div>
-                <div className="shrink-0 text-right">
-                  <p className="font-display text-base font-extrabold text-accent sm:text-lg">
-                    {item.comeOut}
-                  </p>
-                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-primary/60">
-                    Request →
-                  </p>
-                </div>
+                Request Installation
               </Link>
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
+
+        <p className="mt-5 text-center text-sm leading-relaxed text-muted">
+          The $25 mobile service fee applies once per visit.
+          Standard installation packages are available in eligible
+          service areas.
+        </p>
       </Section>
 
-      <Section className="pt-0 pb-8 sm:pb-12">
-        <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-          {pricingCopy.mountTitle}
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-          {pricingCopy.mountIntro}
-        </p>
-        <ul className="mt-5 divide-y divide-primary/10 overflow-hidden rounded-xl border border-primary/10 bg-white/90 shadow-sm sm:mt-8">
-          {mountBalanceTiers.map((tier) => (
-            <li
-              key={tier.id}
-              className="flex items-center gap-3 px-3 py-3 sm:gap-4 sm:px-6 sm:py-4"
+      {/* ORGANIZED SERVICE CATEGORIES */}
+
+      <Section className="bg-surface-muted py-10 sm:py-16">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-bold uppercase tracking-widest text-accent">
+            Convenient On-Site Services
+          </p>
+
+          <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl">
+            Explore Our Service Pricing
+          </h2>
+
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            Select a service category to review standard rates.
+            Estimated service totals include the $25 mobile
+            service fee.
+          </p>
+        </div>
+
+        <div className="mt-8 space-y-5">
+          {pricingCategories.map((category) => (
+            <details
+              key={category.id}
+              className="group overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white sm:h-11 sm:w-11 sm:text-sm">
-                {tier.classLabel.replace("Class ", "")}
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-7 [&::-webkit-details-marker]:hidden">
+                <div className="flex min-w-0 items-center gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white sm:h-14 sm:w-14">
+                    <ServiceIcon
+                      icon={
+                        category.id === "tires"
+                          ? "tire"
+                          : category.id === "batteries"
+                            ? "battery"
+                            : "lockout"
+                      }
+                      className="h-7 w-7"
+                    />
+                  </div>
+
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold uppercase text-primary sm:text-2xl">
+                      {category.title}
+                    </h3>
+
+                    <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
+                      {category.description}
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-2xl font-bold text-primary transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+
+              <div className="border-t border-primary/10">
+                {pricingItems
+                  .filter(
+                    (item) => item.category === category.id,
+                  )
+                  .map((item) => (
+                    <div
+                      key={item.id}
+                      className="border-b border-primary/10 p-5 last:border-b-0 sm:p-7"
+                    >
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex min-w-0 flex-1 items-start gap-3">
+                          <ServiceIcon
+                            icon={item.icon}
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-muted text-primary"
+                          />
+
+                          <div>
+                            <h4 className="text-base font-bold text-primary sm:text-lg">
+                              {item.name}
+                            </h4>
+
+                            <p className="mt-1 text-sm leading-relaxed text-muted">
+                              {item.note}
+                            </p>
+
+                            <p className="mt-2 text-sm font-medium text-primary">
+                              {item.priceDetail}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex shrink-0 items-center justify-between gap-5 sm:flex-col sm:items-end sm:gap-2">
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                              Starting Total
+                            </p>
+
+                            <p className="font-display text-2xl font-extrabold text-primary">
+                              {item.comeOut}
+                            </p>
+                          </div>
+
+                          <Link
+                            href={requestHref(
+                              item.requestServiceId,
+                            )}
+                            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-bold text-white transition-opacity hover:opacity-90"
+                          >
+                            Request Service
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                {category.id === "tires" ? (
+                  <div className="border-t border-primary/10 p-5 sm:p-7">
+                    <h4 className="text-base font-bold text-primary">
+                      Additional Tire & Wheel Services
+                    </h4>
+
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      Contact GA5 for pricing on tire balancing,
+                      rotations, seasonal tire swaps and TPMS
+                      services.
+                    </p>
+
+                    <Link
+                      href="/request"
+                      className="mt-3 inline-flex text-sm font-bold text-accent hover:underline"
+                    >
+                      Request a Custom Quote →
+                    </Link>
+                  </div>
+                ) : null}
+
+                {category.id === "batteries" ? (
+                  <div className="border-t border-primary/10 bg-surface-muted p-5 sm:p-7">
+                    <h4 className="font-display text-lg font-extrabold uppercase text-primary">
+                      Free Battery Installation
+                    </h4>
+
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      Purchase a qualifying battery from GA5
+                      and receive free standard installation.
+                      The $25 mobile service fee still applies.
+                      Battery purchase required.
+                    </p>
+
+                    <Link
+                      href="/shop/batteries"
+                      className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 py-3 text-sm font-bold text-white hover:opacity-90"
+                    >
+                      Shop Batteries
+                    </Link>
+                  </div>
+                ) : null}
               </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-primary sm:text-base">
-                  {tier.classLabel}: {tier.name}
-                </p>
-                <p className="mt-0.5 text-xs text-muted sm:text-sm">{tier.example}</p>
-              </div>
-              <p className="shrink-0 font-display text-base font-extrabold text-accent sm:text-lg">
-                {tier.price}
-              </p>
-            </li>
+            </details>
           ))}
-        </ul>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-primary">
-          These per-tire rates are the installation charge, including tires you
-          buy from GA5. The {pricingCopy.feeAmount} call-out is not added on top
-          inside The Box.
-        </p>
-        <p className="mt-3">
-          <Link
-            href={requestHref("mount-balance")}
-            className="text-sm font-bold text-accent hover:underline"
-          >
-            Request Mount · Balance · Install →
-          </Link>
-        </p>
+        </div>
+
+        <div className="mt-6 rounded-xl border border-primary/10 bg-white p-5">
+          <p className="text-sm font-bold text-primary">
+            Important Pricing Information
+          </p>
+
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            {pricingCopy.disclaimer}
+          </p>
+
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            When multiple services are performed during the
+            same visit, the standard mobile service fee is
+            charged only once.
+          </p>
+        </div>
       </Section>
     </>
   );

@@ -130,59 +130,79 @@ function Photo({
   className?: string;
 }) {
   return (
-   <Image
-  src={`/images/${encodeURIComponent(file)}`}
-  alt={alt}
-  width={1200}
-  height={800}
-  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-  loading="lazy"
-  className={`w-full object-cover ${className}`}
-/>
+    <Image
+      src={`/images/${encodeURIComponent(file)}`}
+      alt={alt}
+      width={1200}
+      height={800}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      loading="lazy"
+      className={`w-full object-cover ${className}`}
+    />
   );
 }
 
 export default function ServicesPage() {
   return (
-    <main id="installation" className="scroll-mt-36 bg-white text-[#082747]">
+    <main
+      id="installation"
+      className="scroll-mt-36 bg-white text-[#082747]"
+    >
 
       {/* HERO BANNER */}
+
       <section className="overflow-hidden bg-[#061A30] text-white">
+
         <div className="grid items-center lg:grid-cols-[44%_56%]">
+
           <div className="relative z-10 px-6 py-12 sm:px-10 lg:py-14 lg:pl-[max(2rem,calc((100vw-1280px)/2+1.5rem))] lg:pr-5">
+
             <div className="max-w-2xl">
-            <p className="mb-4 text-sm font-black uppercase tracking-[0.2em] text-red-400">
-              Professional Mobile Installation
-            </p>
 
-            <h1 className="text-4xl font-black uppercase leading-tight sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
-              Your Tires. Your Battery. Your Location.
-            </h1>
+              <p className="mb-4 text-sm font-black uppercase tracking-[0.2em] text-red-400">
+                Professional Mobile Installation
+              </p>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-100">
-              Skip the waiting room. Enjoy convenient mobile tire and
-              battery installation at your home or workplace throughout
-              select Metro Detroit communities.
-            </p>
+              <h1 className="text-4xl font-black uppercase leading-tight sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
+                Your Tires. Your Battery. Your Location.
+              </h1>
 
-            <p className="mt-4 text-base text-gray-200">
-              Purchased from GA5 or another retailer? We can help.
-            </p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-100">
+                Skip the waiting room. Enjoy convenient mobile
+                tire and battery installation at your home or
+                workplace throughout select Metro Detroit
+                communities.
+              </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/availability" className={primaryButton}>
-                Check Your Area
-              </Link>
+              <p className="mt-4 text-base text-gray-200">
+                Purchased from GA5 or another retailer?
+                We can help.
+              </p>
 
-              <Link href="/request" className={secondaryButton}>
-                Request Service
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-4">
+
+                <Link
+                  href="/availability"
+                  className={primaryButton}
+                >
+                  Check Your Area
+                </Link>
+
+                <Link
+                  href="/request"
+                  className={secondaryButton}
+                >
+                  Request Service
+                </Link>
+
+              </div>
+
             </div>
 
-            </div>
           </div>
 
           <div className="relative w-full">
+
             <Image
               src="/images/mobile-installation-hero.png.png"
               alt="GA5 mobile installation truck traveling on Michigan Avenue"
@@ -192,42 +212,65 @@ export default function ServicesPage() {
               preload
               className="block h-auto w-full"
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden w-[7%] bg-gradient-to-r from-[#061A30] to-transparent lg:block" />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-[7%] bg-gradient-to-r from-[#061A30] to-transparent lg:block"
+            />
+
           </div>
+
         </div>
+
       </section>
 
       {/* BENEFIT STRIP */}
 
-      <section style={{ backgroundColor: red }} className="text-white">
+      <section
+        style={{ backgroundColor: red }}
+        className="text-white"
+      >
+
         <div className="mx-auto grid max-w-7xl gap-6 px-6 py-7 text-center sm:grid-cols-3">
+
           <div>
+
             <h3 className="font-black uppercase">
               Convenient Installation
             </h3>
+
             <p className="mt-1 text-sm">
               At home or at work
             </p>
+
           </div>
 
           <div>
+
             <h3 className="font-black uppercase">
               Your Purchase. Your Choice.
             </h3>
+
             <p className="mt-1 text-sm">
               GA5 and third-party purchases
             </p>
+
           </div>
 
           <div>
+
             <h3 className="font-black uppercase">
               Flexible Service Coverage
             </h3>
+
             <p className="mt-1 text-sm">
               Select Metro Detroit areas and beyond
             </p>
+
           </div>
+
         </div>
+
       </section>
 
       {/* PURCHASE OPTIONS */}
@@ -235,6 +278,7 @@ export default function ServicesPage() {
       <section className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
 
         <div className="mx-auto mb-10 max-w-3xl text-center">
+
           <p className="text-sm font-black uppercase tracking-widest text-[#D71930]">
             Installation Made Convenient
           </p>
@@ -244,10 +288,12 @@ export default function ServicesPage() {
           </h2>
 
           <p className="mt-4 leading-relaxed text-gray-600">
-            GA5 is your online destination for tires and automotive
-            batteries. Mobile installation is an additional service
-            designed to make your purchase more convenient.
+            GA5 is your online destination for tires and
+            automotive batteries. Mobile installation is an
+            additional service designed to make your purchase
+            more convenient.
           </p>
+
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
@@ -261,26 +307,36 @@ export default function ServicesPage() {
             />
 
             <div className="p-7">
+
               <h3 className="text-2xl font-black">
                 Purchased From GA5?
               </h3>
 
               <p className="mt-3 leading-relaxed text-gray-600">
-                Shop our selection of tires and automotive batteries,
-                then request convenient installation at your location.
-                Ask about available installation promotions when
-                purchasing from GA5.
+                Shop our selection of tires and automotive
+                batteries, then request convenient installation
+                at your location. Ask about available installation
+                promotions when purchasing from GA5.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/shop/tires" className={primaryButton}>
+
+                <Link
+                  href="/shop/tires"
+                  className={primaryButton}
+                >
                   Shop Tires
                 </Link>
 
-                <Link href="/shop/batteries" className={secondaryButton}>
+                <Link
+                  href="/shop/batteries"
+                  className={secondaryButton}
+                >
                   Shop Batteries
                 </Link>
+
               </div>
+
             </div>
 
           </article>
@@ -294,23 +350,31 @@ export default function ServicesPage() {
             />
 
             <div className="p-7">
+
               <h3 className="text-2xl font-black">
                 Already Purchased Your Tires or Battery?
               </h3>
 
               <p className="mt-3 leading-relaxed text-gray-600">
-                Purchased from another retailer? You can still request
-                installation through GA5. Our team will confirm product
-                compatibility, pricing and technician availability.
+                Purchased from another retailer? You can still
+                request installation through GA5. Our team will
+                confirm product compatibility, pricing and
+                technician availability.
               </p>
 
-              <Link href="/request" className={`${primaryButton} mt-6`}>
+              <Link
+                href="/request"
+                className={`${primaryButton} mt-6`}
+              >
                 Request Installation
               </Link>
+
             </div>
 
           </article>
+
         </div>
+
       </section>
 
       {/* SERVICE CARDS */}
@@ -331,8 +395,8 @@ export default function ServicesPage() {
 
             <p className="mt-4 leading-relaxed text-gray-600">
               From routine tire maintenance to battery replacement,
-              explore the mobile automotive services available through
-              GA5 and participating service partners.
+              explore the mobile automotive services available
+              through GA5 and participating service partners.
             </p>
 
           </div>
@@ -340,17 +404,20 @@ export default function ServicesPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
             {services.map((service) => (
+
               <article
                 key={service.title}
                 className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
 
                 <div className="overflow-hidden">
+
                   <Photo
                     file={service.image}
                     alt={service.title}
                     className="h-48 transition duration-500 group-hover:scale-105"
                   />
+
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
@@ -373,17 +440,24 @@ export default function ServicesPage() {
                 </div>
 
               </article>
+
             ))}
 
           </div>
 
           <div className="mt-10 text-center">
-            <Link href="/pricing" className={primaryButton}>
+
+            <Link
+              href="/pricing"
+              className={primaryButton}
+            >
               Explore Service Pricing
             </Link>
+
           </div>
 
         </div>
+
       </section>
 
       {/* MOBILE INSTALLATION BENEFITS */}
@@ -406,8 +480,9 @@ export default function ServicesPage() {
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-gray-200">
-              Spend less time arranging transportation and waiting at
-              a repair facility. Let the installation come to you.
+              Spend less time arranging transportation and
+              waiting at a repair facility. Let the installation
+              come to you.
             </p>
 
           </div>
@@ -423,15 +498,17 @@ export default function ServicesPage() {
               />
 
               <div className="p-7">
+
                 <h3 className="text-2xl font-black">
                   Installation at Home
                 </h3>
 
                 <p className="mt-3 leading-relaxed text-gray-600">
-                  Enjoy the convenience of tire or battery installation
-                  without leaving home. A suitable, level and safe
-                  work area is required.
+                  Enjoy the convenience of tire or battery
+                  installation without leaving home. A suitable,
+                  level and safe work area is required.
                 </p>
+
               </div>
 
             </article>
@@ -445,6 +522,7 @@ export default function ServicesPage() {
               />
 
               <div className="p-7">
+
                 <h3 className="text-2xl font-black">
                   Installation at Work
                 </h3>
@@ -454,6 +532,7 @@ export default function ServicesPage() {
                   installations are subject to property permission,
                   safe access and technician availability.
                 </p>
+
               </div>
 
             </article>
@@ -461,6 +540,7 @@ export default function ServicesPage() {
           </div>
 
         </div>
+
       </section>
 
       {/* EDUCATION */}
@@ -487,6 +567,7 @@ export default function ServicesPage() {
         <div className="grid gap-7 md:grid-cols-3">
 
           {education.map((item) => (
+
             <article
               key={item.title}
               className="overflow-hidden rounded-xl border border-gray-200 shadow-sm"
@@ -499,6 +580,7 @@ export default function ServicesPage() {
               />
 
               <div className="p-6">
+
                 <h3 className="text-xl font-black">
                   {item.title}
                 </h3>
@@ -506,9 +588,11 @@ export default function ServicesPage() {
                 <p className="mt-3 leading-relaxed text-gray-600">
                   {item.description}
                 </p>
+
               </div>
 
             </article>
+
           ))}
 
         </div>
@@ -538,14 +622,17 @@ export default function ServicesPage() {
             </p>
 
             <h2 className="mt-3 text-4xl font-black sm:text-5xl">
-              Introducing The <span className="text-[#D71930]">Box.</span>
+              Introducing The{" "}
+              <span className="text-[#D71930]">
+                Box.
+              </span>
             </h2>
 
             <p className="mt-5 leading-relaxed text-gray-600">
-              The Box is our primary mobile installation service area
-              in Metro Detroit, Michigan. It helps customers identify
-              locations eligible for standard service without an
-              additional travel charge.
+              The Box is our primary mobile installation service
+              area in Metro Detroit, Michigan. It helps customers
+              identify locations eligible for standard service
+              without an additional travel charge.
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-lg bg-white p-5 text-sm font-semibold">
@@ -562,12 +649,16 @@ export default function ServicesPage() {
             </h3>
 
             <p className="mt-3 leading-relaxed text-gray-600">
-              We may travel beyond our primary service area for an
-              additional travel fee. Contact our team to discuss your
-              location and available installation options.
+              We may travel beyond our primary service area
+              for an additional travel fee. Contact our team
+              to discuss your location and available
+              installation options.
             </p>
 
-            <Link href="/availability" className={`${primaryButton} mt-7`}>
+            <Link
+              href="/availability"
+              className={`${primaryButton} mt-7`}
+            >
               Check Installation Availability
             </Link>
 
@@ -577,50 +668,82 @@ export default function ServicesPage() {
 
       </section>
 
-      {/* INSTALLER NETWORK */}
+      {/* EMPLOYMENT AND INSTALLER OPPORTUNITIES */}
 
       <section
-        className="px-6 py-16 text-white lg:py-20"
+        className="px-6 py-12 text-white lg:py-16"
         style={{ backgroundColor: navy }}
       >
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
 
           <div>
 
             <p className="text-sm font-black uppercase tracking-widest text-red-400">
-              Growing Beyond Metro Detroit
+              Grow With GA5
             </p>
 
             <h2 className="mt-3 text-3xl font-black sm:text-4xl">
-              Nationwide Shopping. Expanding Installation Options.
+              Building Our Installation Network
             </h2>
 
             <p className="mt-5 leading-relaxed text-gray-200">
-              GA5 is building a network of independent installation
-              professionals to help connect customers with convenient
-              automotive installation services.
+              GA5 is working to expand its mobile installation
+              operations and develop relationships with
+              independent automotive service providers.
             </p>
 
             <p className="mt-4 leading-relaxed text-gray-200">
-              When GA5 cannot directly perform or schedule a service,
-              we may coordinate with an available service partner or
-              help you identify installation resources in your area.
+              We welcome interest from automotive technicians,
+              individuals looking to develop their skills,
+              independent mobile installers and established
+              tire shops.
             </p>
 
-            <p className="mt-4 text-sm text-gray-300">
-              Nationwide installation is not currently guaranteed.
-              Partner coverage, pricing and availability vary by location.
-            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+
+              <div className="rounded-lg border border-white/20 bg-white/10 p-4">
+
+                <h3 className="font-bold text-white">
+                  Employment Opportunities
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-200">
+                  Explore current and future opportunities
+                  to work directly with GA5.
+                </p>
+
+              </div>
+
+              <div className="rounded-lg border border-white/20 bg-white/10 p-4">
+
+                <h3 className="font-bold text-white">
+                  Independent Partnerships
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-200">
+                  Explore potential business partnerships
+                  with your independent automotive business.
+                </p>
+
+              </div>
+
+            </div>
 
             <div className="mt-7 flex flex-wrap gap-4">
 
-              <Link href="/contact" className={primaryButton}>
-                Contact Our Team
+              <Link
+                href="/partners"
+                className={primaryButton}
+              >
+                Explore Installer Opportunities
               </Link>
 
-              <Link href="/partners" className={secondaryButton}>
-                Become a Service Partner
+              <Link
+                href="/availability"
+                className={secondaryButton}
+              >
+                Check Service Coverage
               </Link>
 
             </div>
@@ -629,7 +752,7 @@ export default function ServicesPage() {
 
           <Photo
             file="Thoughtful Tire Service Search at Home.png"
-            alt="Customer researching automotive installation options from home"
+            alt="Customer researching automotive installation options"
             className="h-80 rounded-xl lg:h-96"
           />
 
@@ -696,7 +819,10 @@ export default function ServicesPage() {
                 {step.text}
               </p>
 
-              <Link href={step.href} className={`${primaryButton} mt-6`}>
+              <Link
+                href={step.href}
+                className={`${primaryButton} mt-6`}
+              >
                 {step.button}
               </Link>
 
@@ -720,24 +846,34 @@ export default function ServicesPage() {
 
           {[
             {
-              question: "Do I have to purchase my tires or battery from GA5?",
-              answer: "No. We also accept installation requests for compatible products purchased from other retailers. Pricing and availability may differ.",
+              question:
+                "Do I have to purchase my tires or battery from GA5?",
+              answer:
+                "No. We also accept installation requests for compatible products purchased from other retailers. Pricing and availability may differ.",
             },
             {
-              question: "What kind of space is required?",
-              answer: "A safe, level and accessible work area with adequate space around your vehicle. Property permission may be required.",
+              question:
+                "What kind of space is required?",
+              answer:
+                "A safe, level and accessible work area with adequate space around your vehicle. Property permission may be required.",
             },
             {
-              question: "Do I need to be present during installation?",
-              answer: "Vehicle access and authorization must be arranged before service. Contact our team to discuss your specific situation.",
+              question:
+                "Do I need to be present during installation?",
+              answer:
+                "Vehicle access and authorization must be arranged before service. Contact our team to discuss your specific situation.",
             },
             {
-              question: "Can I request installation outside The Box?",
-              answer: "Yes. Extended travel may be available for an additional fee. We may also help identify participating installers or other installation resources.",
+              question:
+                "Can I request installation outside The Box?",
+              answer:
+                "Yes. Extended travel may be available for an additional fee. We may also help identify participating installers or other installation resources.",
             },
             {
-              question: "Does submitting a request confirm my appointment?",
-              answer: "No. Our team must confirm service availability, pricing, vehicle compatibility and appointment details before your service is scheduled.",
+              question:
+                "Does submitting a request confirm my appointment?",
+              answer:
+                "No. Our team must confirm service availability, pricing, vehicle compatibility and appointment details before your service is scheduled.",
             },
           ].map((item) => (
 
@@ -784,9 +920,10 @@ export default function ServicesPage() {
             </h2>
 
             <p className="mt-4 leading-relaxed">
-              Need help choosing a service, finding an installer or
-              understanding your coverage? Contact GA5 and let our
-              team help you explore your options.
+              Need help choosing a service, finding an
+              installer or understanding your coverage?
+              Contact GA5 and let our team help you explore
+              your options.
             </p>
 
             <p className="mt-5 font-bold">

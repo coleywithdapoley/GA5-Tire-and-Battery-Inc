@@ -105,10 +105,10 @@ export default async function AvailabilityPage({
 
       {/* HERO AND ZIP CODE CHECKER */}
 
-      <section className="relative isolate overflow-hidden bg-[#082653] text-white">
+      <section className="relative isolate overflow-hidden border-b-8 border-accent bg-primary text-white">
 
         <div
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_#215ba1_0%,_transparent_62%)]"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(200,16,46,0.25)_0%,_transparent_64%)]"
           aria-hidden="true"
         />
 
@@ -116,7 +116,7 @@ export default async function AvailabilityPage({
 
           <div>
 
-            <p className="text-sm font-bold uppercase tracking-widest text-[#9dceff]">
+            <p className="text-sm font-bold uppercase tracking-widest text-red-200">
               {availabilityCopy.eyebrow}
             </p>
 
@@ -124,28 +124,30 @@ export default async function AvailabilityPage({
               {availabilityCopy.title}
             </h1>
 
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-blue-100">
+            <div className="mt-5 h-1.5 w-20 rounded-full bg-accent" />
+
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">
               {availabilityCopy.subtitle}
             </p>
 
             <div className="mt-8 grid max-w-lg grid-cols-2 gap-3">
 
-              <div className="rounded-2xl border border-white/20 bg-white/10 p-4">
+              <div className="rounded-2xl border border-white/25 border-t-4 border-t-accent bg-white/10 p-4">
                 <p className="text-3xl font-black">
                   {inBoxZipsByCity.length}
                 </p>
 
-                <p className="mt-1 text-sm text-blue-100">
+                <p className="mt-1 text-sm text-white/90">
                   Standard Coverage Communities
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/20 bg-white/10 p-4">
+              <div className="rounded-2xl border border-white/25 border-t-4 border-t-accent bg-white/10 p-4">
                 <p className="text-lg font-extrabold">
                   Beyond The Box
                 </p>
 
-                <p className="mt-1 text-sm text-blue-100">
+                <p className="mt-1 text-sm text-white/90">
                   Extended Travel May Be Available
                 </p>
               </div>
@@ -171,10 +173,25 @@ export default async function AvailabilityPage({
           How Coverage Works
         </h2>
 
+        <div className="mx-auto mt-4 h-1.5 w-20 rounded-full bg-accent" />
+
         <p className="mx-auto mt-3 max-w-2xl text-center leading-relaxed text-slate-600">
           Your location helps determine which installation
           options we can offer.
         </p>
+
+        <div className="mx-auto mt-8 flex max-w-3xl flex-col items-start gap-4 rounded-2xl border border-accent/20 border-l-4 border-l-accent bg-accent/5 p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="shrink-0">
+            <p className="text-sm font-bold text-primary">Standard mobile service fee</p>
+            <p className="mt-1 font-display text-4xl font-extrabold text-accent">$25</p>
+          </div>
+          <p className="text-sm leading-relaxed text-slate-700">
+            Applies once per service visit, including inside The Box.
+            Eligible standard coverage addresses have no additional
+            travel charge. Installation and products are priced separately,
+            subject to qualifying promotions.
+          </p>
+        </div>
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
@@ -182,7 +199,7 @@ export default async function AvailabilityPage({
 
             <article
               key={option.title}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-accent bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
             >
 
               <span
@@ -200,7 +217,7 @@ export default async function AvailabilityPage({
 
               <Link
                 href={option.link}
-                className="mt-5 text-sm font-bold text-blue-800 hover:underline"
+                className="mt-5 text-sm font-bold text-accent hover:underline"
               >
                 {option.cta} →
               </Link>
@@ -226,13 +243,15 @@ export default async function AvailabilityPage({
 
             <div>
 
-              <p className="text-sm font-bold uppercase tracking-widest text-blue-800">
+              <p className="text-sm font-bold uppercase tracking-widest text-accent">
                 The Box · Standard Coverage
               </p>
 
               <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
                 {availabilityCopy.zipListTitle}
               </h2>
+
+              <div className="mt-4 h-1.5 w-16 rounded-full bg-accent" />
 
               <p className="mt-4 leading-relaxed text-slate-600">
                 {availabilityCopy.zipListIntro} ZIP boundaries
@@ -251,7 +270,7 @@ export default async function AvailabilityPage({
                 href="https://www.google.com/maps/search/Metro+Detroit,+Michigan/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-900 hover:bg-blue-50"
+                className="mt-6 inline-flex rounded-xl border-2 border-accent bg-white px-5 py-3 text-sm font-bold text-accent hover:bg-accent/5"
               >
                 Explore Metro Detroit on Maps ↗
               </a>
@@ -269,7 +288,7 @@ export default async function AvailabilityPage({
 
                 <article
                   key={group.city}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="rounded-2xl border border-slate-200 border-l-4 border-l-accent bg-white p-5 shadow-sm"
                 >
 
                   <h3 className="flex items-center gap-2 font-extrabold">
@@ -290,7 +309,7 @@ export default async function AvailabilityPage({
                       <Link
                         key={zip}
                         href={`/availability?zip=${zip}#zip-checker`}
-                        className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-bold text-blue-900 transition hover:bg-blue-100"
+                        className="rounded-lg border border-accent/25 bg-accent/5 px-3 py-2 text-sm font-bold text-accent transition hover:bg-accent hover:text-white"
                         aria-label={`Check ${group.city} ZIP code ${zip}`}
                       >
                         {zip}
@@ -316,7 +335,7 @@ export default async function AvailabilityPage({
 
       <section className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-12">
 
-        <div className="relative overflow-hidden rounded-3xl bg-slate-100">
+        <div className="relative overflow-hidden rounded-3xl border-b-8 border-accent bg-slate-100">
 
           <Image
             src="/images/ga5-check-area-customer.png.png"
@@ -335,6 +354,8 @@ export default async function AvailabilityPage({
             Your Vehicle's Location Matters.
           </h2>
 
+          <div className="mt-4 h-1.5 w-16 rounded-full bg-accent" />
+
           <p className="mt-4 leading-relaxed text-slate-600">
             The ZIP code checker is a starting point.
             Before scheduling, GA5 confirms the exact
@@ -347,7 +368,7 @@ export default async function AvailabilityPage({
             <li className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="mt-0.5 font-black text-emerald-700"
+                className="mt-0.5 font-black text-accent"
               >
                 ✓
               </span>
@@ -361,7 +382,7 @@ export default async function AvailabilityPage({
             <li className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="mt-0.5 font-black text-emerald-700"
+                className="mt-0.5 font-black text-accent"
               >
                 ✓
               </span>
@@ -375,7 +396,7 @@ export default async function AvailabilityPage({
             <li className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="mt-0.5 font-black text-emerald-700"
+                className="mt-0.5 font-black text-accent"
               >
                 ✓
               </span>
@@ -390,7 +411,7 @@ export default async function AvailabilityPage({
 
           <Link
             href="/request"
-            className="mt-6 inline-flex rounded-xl bg-[#0b3574] px-5 py-3 font-bold text-white hover:bg-[#164b98]"
+            className="mt-6 inline-flex rounded-xl bg-accent px-5 py-3 font-bold text-white hover:bg-accent-dark"
           >
             Confirm My Service Address
           </Link>
@@ -403,7 +424,7 @@ export default async function AvailabilityPage({
 
       <section className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20">
 
-        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-[#0b3574] p-6 text-white sm:p-10 lg:grid-cols-[1fr_auto]">
+        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-accent p-6 text-white sm:p-10 lg:grid-cols-[1fr_auto]">
 
           <div>
 
@@ -411,7 +432,7 @@ export default async function AvailabilityPage({
               Not in Our Area? You Still Have Options.
             </h2>
 
-            <p className="mt-3 max-w-2xl leading-relaxed text-blue-100">
+            <p className="mt-3 max-w-2xl leading-relaxed text-white/90">
               GA5 is an online tire retailer with nationwide
               tire delivery. We are also building a network
               of installation partners. Contact us to learn
@@ -424,7 +445,7 @@ export default async function AvailabilityPage({
 
             <Link
               href="/shop/tires"
-              className="rounded-xl bg-white px-6 py-3 text-center font-bold text-[#0b3574] hover:bg-blue-50"
+              className="rounded-xl bg-white px-6 py-3 text-center font-bold text-accent hover:bg-slate-50"
             >
               Shop Tires
             </Link>
@@ -452,11 +473,13 @@ export default async function AvailabilityPage({
             Coverage Questions
           </h2>
 
+          <div className="mt-4 h-1.5 w-16 rounded-full bg-accent" />
+
           <p className="mt-3 text-slate-600">
             Still unsure about your location? Call{" "}
             <a
               href={site.phoneHref}
-              className="font-bold text-blue-800 hover:underline"
+              className="font-bold text-accent hover:underline"
             >
               {site.phone}
             </a>
@@ -471,7 +494,7 @@ export default async function AvailabilityPage({
 
             <details
               key={question}
-              className="group rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
+              className="group rounded-xl border border-slate-200 bg-white p-4 open:border-accent/40 sm:p-5"
             >
 
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
@@ -479,7 +502,7 @@ export default async function AvailabilityPage({
                 {question}
 
                 <span
-                  className="shrink-0 text-2xl leading-none text-blue-800 transition group-open:rotate-45"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xl leading-none text-white transition group-open:rotate-45"
                   aria-hidden="true"
                 >
                   +
@@ -501,7 +524,7 @@ export default async function AvailabilityPage({
 
       {/* NEXT STEPS */}
 
-      <section className="border-t border-slate-200 bg-slate-50">
+      <section className="border-t-4 border-accent bg-primary text-white">
 
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-10 sm:px-8 lg:flex-row lg:items-center">
 
@@ -511,7 +534,7 @@ export default async function AvailabilityPage({
               Found Your Coverage Option?
             </h2>
 
-            <p className="mt-2 text-slate-600">
+            <p className="mt-2 text-white/90">
               Review service pricing or send us a request
               to confirm your appointment.
             </p>
@@ -522,14 +545,14 @@ export default async function AvailabilityPage({
 
             <Link
               href="/pricing"
-              className="rounded-xl border border-blue-800 px-6 py-3 text-center font-bold text-blue-900 hover:bg-blue-50"
+              className="rounded-xl border border-white/60 px-6 py-3 text-center font-bold text-white hover:bg-white/10"
             >
               View Service Pricing
             </Link>
 
             <Link
               href="/request"
-              className="rounded-xl bg-[#0b3574] px-6 py-3 text-center font-bold text-white hover:bg-[#164b98]"
+              className="rounded-xl bg-accent px-6 py-3 text-center font-bold text-white hover:bg-accent-dark"
             >
               Request Service
             </Link>

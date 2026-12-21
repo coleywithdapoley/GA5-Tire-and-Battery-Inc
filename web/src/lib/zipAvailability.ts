@@ -1,10 +1,18 @@
 import {
   inBoxZips,
   nearbyZips,
+  addressReviewZips,
+  poBoxZips,
   type ServiceZip,
 } from "@/content/availability";
 
-export type ZipCoverage = "in-box" | "nearby" | "outside" | "invalid";
+export type ZipCoverage =
+  | "in-box"
+  | "nearby"
+  | "address-review"
+  | "po-box"
+  | "outside"
+  | "invalid";
 
 export type ZipCheckResult = {
   coverage: ZipCoverage;
@@ -12,38 +20,64 @@ export type ZipCheckResult = {
   city: string | null;
 };
 
-const inBoxByZip = new Map(inBoxZips.map((entry) => [entry.zip, entry]));
-const nearbyByZip = new Map(nearbyZips.map((entry) => [entry.zip, entry]));
+const toMap = (items: readonly ServiceZip[]) =>
+  new Map(items.map((entry) => [entry.zip, entry]));
+
+const inBoxByZip = toMap(inBoxZips);
+const nearbyByZip = toMap(nearbyZips);
+const reviewByZip = toMap(addressReviewZips);
+const poBoxByZip = toMap(poBoxZips);
 
 export function normalizeZip(input: string): string | null {
-  const digits = input.replace(/\D/g, "");
-  if (digits.length === 5) return digits;
-  if (digits.length === 9) return digits.slice(0, 5);
-  return null;
+  const value = input.trim();
+
+  if (!/^\d{5}(?:[- ]?\d{4})?$/.test(value)) {
+    return null;
+  }
+
+  const zip = value.slice(0, 5);
+
+  return zip === "00000" ? null : zip;
 }
 
-function matchZip(
-  zip: string,
-  table: Map<string, ServiceZip>,
-): ServiceZip | undefined {
-  return table.get(zip);
-}
-
-export function checkZipAvailability(input: string): ZipCheckResult {
+export function checkZipAvailability(
+  input: string
+): ZipCheckResult {
   const zip = normalizeZip(input);
+
   if (!zip) {
-    return { coverage: "invalid", zip: null, city: null };
+    return {
+      coverage: "invalid",
+      zip: null,
+      city: null,
+    };
   }
 
-  const inBox = matchZip(zip, inBoxByZip);
-  if (inBox) {
-    return { coverage: "in-box", zip, city: inBox.city };
+  const tables: [
+    ZipCoverage,
+    Map<string, ServiceZip>
+  ][] = [
+    ["po-box", poBoxByZip],
+    ["in-box", inBoxByZip],
+    ["address-review", reviewByZip],
+    ["nearby", nearbyByZip],
+  ];
+
+  for (const [coverage, table] of tables) {
+    const entry = table.get(zip);
+
+    if (entry) {
+      return {
+        coverage,
+        zip,
+        city: entry.city,
+      };
+    }
   }
 
-  const nearby = matchZip(zip, nearbyByZip);
-  if (nearby) {
-    return { coverage: "nearby", zip, city: nearby.city };
-  }
-
-  return { coverage: "outside", zip, city: null };
+  return {
+    coverage: "outside",
+    zip,
+    city: null,
+  };
 }

@@ -158,10 +158,10 @@ export default function ServicesPage() {
   fill
   sizes="100vw"
   preload
-  className="-z-20 object-cover object-center"
+  className="-z-20 object-contain object-right"
 />
 
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061A30]/95 via-[#061A30]/75 to-[#061A30]/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061A30] via-[#061A30]/65 to-transparent" />
 
         <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:py-40">
           <div className="max-w-2xl text-white">

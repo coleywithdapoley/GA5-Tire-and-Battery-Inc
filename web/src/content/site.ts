@@ -8,9 +8,9 @@ export const site = {
   description:
     "GA5 Tire & Battery Inc. is an online tire and automotive battery retailer offering nationwide tire delivery and convenient mobile installation in select areas. Shop leading brands, explore manufacturer rebates, and enjoy the convenience of shopping from home.",
 
- locationLabel: "Dearborn, Michigan",
-baseCity: "Dearborn",
-baseZip: "",
+  locationLabel: "Dearborn, Michigan",
+  baseCity: "Dearborn",
+  baseZip: "",
 
   serviceArea:
     "The Box: I-275 on the west, I-94 on the south, M-39 on the east, I-96 on the north",
@@ -49,14 +49,13 @@ baseZip: "",
     "For invoice and deposit payments, please follow the payment instructions provided by GA5.",
 
   address: {
-   address: {
-  street: "",
-  city: "Dearborn",
-  state: "MI",
-  postalCode: "",
-  full: "Dearborn, Michigan",
-  mapsHref: "https://maps.google.com/?q=Dearborn,+MI",
-},
+    street: "",
+    city: "Dearborn",
+    state: "MI",
+    postalCode: "",
+    full: "Dearborn, Michigan",
+    mapsHref: "https://maps.google.com/?q=Dearborn,+MI",
+  },
 
   geo: {
     latitude: 42.2942,
@@ -85,16 +84,6 @@ baseZip: "",
     {
       label: "Shop Tires",
       href: "/shop/tires",
-      children: [
-        {
-          label: "Find Your Tires",
-          href: "/shop/tires",
-        },
-        {
-          label: "Deals & Rebates",
-          href: "/deals",
-        },
-      ],
     },
 
     {

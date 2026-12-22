@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  /* Navy + red — GA5 mobile Detroit brand */
+  /* GA5 brand colors */
+
   --primary: #0b1f3a;
   --primary-dark: #061526;
   --accent: #c8102e;
@@ -27,9 +28,22 @@
   --font-display: var(--font-barlow);
 }
 
+/* GLOBAL PAGE NAVIGATION */
+
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  scroll-padding-top: 8rem;
 }
+
+/* DESKTOP STICKY HEADER OFFSET */
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 9rem;
+  }
+}
+
+/* WEBSITE BODY */
 
 body {
   color: var(--foreground);
@@ -37,12 +51,20 @@ body {
   background-color: var(--background);
 }
 
+/* HEADINGS AND DISPLAY TYPOGRAPHY */
+
 h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+  font-family:
+    var(--font-display),
+    var(--font-body),
+    system-ui,
+    sans-serif;
 }
+
+/* BUTTON AND LINK TRANSITIONS */
 
 a,
 button {
@@ -54,6 +76,8 @@ button {
     box-shadow 0.2s ease,
     opacity 0.2s ease;
 }
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   html {

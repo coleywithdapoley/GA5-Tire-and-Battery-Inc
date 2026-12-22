@@ -2,7 +2,6 @@ import Link from "next/link";
 import { RequestForm } from "@/components/sections/request/RequestForm";
 import { RequestWhatNext } from "@/components/sections/request/RequestWhatNext";
 import { site } from "@/content/site";
-import { Section } from "@/components/ui/Section";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -51,29 +50,29 @@ export default async function RequestPage({
 
   return (
     <>
-      <div className="bg-[#e8eef5]" style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0px, transparent 23px, rgba(16,36,61,0.035) 23px, rgba(16,36,61,0.035) 25px), linear-gradient(120deg, #f7f9fc, #dce6f0)" }}>
+
       {/* REQUEST SERVICE HERO */}
 
-      <Section className="bg-transparent py-6 sm:py-8">
+      <section className="bg-[#082747] text-white"><div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
         <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-8">
 
           <div>
 
-            <p className="text-sm font-bold uppercase tracking-widest text-accent">
+            <p className="text-sm font-bold uppercase tracking-widest text-red-300">
               Let's Get You Scheduled
             </p>
 
-            <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-tight tracking-tight text-primary sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Professional Service
-              <span className="block text-accent">
+              <span className="block text-red-300">
                 Starts Here.
               </span>
             </h1>
 
             <div className="mt-5 h-1.5 w-20 rounded-full bg-accent" />
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               Tell us what your vehicle needs, check
               service availability and request an
               appointment. Our team will confirm pricing
@@ -98,7 +97,7 @@ export default async function RequestPage({
 
             </div>
 
-            <p className="mt-5 text-sm text-muted">
+            <p className="mt-5 text-sm text-white/80">
               Mobile service available in select
               Metro Detroit, Michigan communities.
             </p>
@@ -118,13 +117,13 @@ export default async function RequestPage({
 
         </div>
 
-      </Section>
+      </div></section>
 
       {/* BOOKING INFORMATION STRIP */}
 
-      <Section className="bg-transparent py-3 sm:py-4">
+      <section className="bg-[#D71930]"><div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
 
-        <div className="grid gap-4 rounded-xl bg-[#CF1235] px-4 py-4 text-center text-white shadow-sm sm:grid-cols-3">
+        <div className="grid gap-4 px-4 py-2 text-center text-white sm:grid-cols-3">
 
           <div className="sm:border-r sm:border-white/30 sm:px-4">
 
@@ -164,26 +163,26 @@ export default async function RequestPage({
 
         </div>
 
-      </Section>
+      </div></section>
 
       {/* SERVICE REQUEST FORM */}
 
       <div
         id="service-request"
-        className="scroll-mt-28"
+        className="scroll-mt-36 bg-[#082747]"
       >
 
-        <Section className="bg-transparent py-5 sm:py-7">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
           <div className="mb-5 max-w-3xl">
 
-            <h2 className="font-display text-3xl font-extrabold uppercase text-primary sm:text-4xl">
+            <h2 className="font-display text-3xl font-extrabold uppercase text-white sm:text-4xl">
               Request Your Appointment
             </h2>
 
             <div className="mt-4 h-1.5 w-16 rounded-full bg-accent" />
 
-            <p className="mt-4 text-base leading-relaxed text-muted">
+            <p className="mt-4 text-base leading-relaxed text-white/90">
               Complete the following steps to help our team
               understand your vehicle, service needs and
               appointment preferences.
@@ -210,13 +209,13 @@ export default async function RequestPage({
 
             <aside className="space-y-4">
 
-              <div className="rounded-2xl border-t-4 border-accent bg-primary p-6 text-white shadow-sm sm:p-8">
+              <div className="rounded-2xl border-t-4 border-accent bg-white p-6 text-[#082747] shadow-sm sm:p-8">
 
                 <h3 className="font-display text-2xl font-extrabold uppercase">
                   Before You Get Started
                 </h3>
 
-                <p className="mt-4 text-sm leading-relaxed text-white/90">
+                <p className="mt-4 text-sm leading-relaxed text-[#082747]">
                   Have the following information ready
                   when completing your service request.
                 </p>
@@ -282,10 +281,14 @@ export default async function RequestPage({
 
           </div>
 
-          <div className="mt-5 grid items-start gap-5 md:grid-cols-2">
+        </div>
+      </div>
+      <section className="bg-white"><div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <h2 className="mb-5 text-center font-display text-3xl font-extrabold uppercase text-[#082747]">Installation Specials</h2>
+          <div className="grid items-stretch gap-5 md:grid-cols-2">
               {/* BATTERY INSTALLATION PROMOTION */}
 
-              <div className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-primary/10 bg-[#082747] text-white shadow-sm">
 
                 <div className="bg-accent px-5 py-3 text-center text-xs font-extrabold uppercase tracking-widest text-white">
                   GA5 Special Offer
@@ -300,25 +303,25 @@ export default async function RequestPage({
 
                 <div className="p-6">
 
-                  <h3 className="font-display text-2xl font-extrabold uppercase text-accent">
+                  <h3 className="font-display text-2xl font-extrabold uppercase text-white">
                     Free Battery Installation
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                  <p className="mt-3 text-sm leading-relaxed text-white/90">
                     Receive free standard battery installation
-                    with a qualifying battery purchase
-                    from GA5.
+                    with a qualifying battery purchased through GA5,
+                    including Interstate Batteries.
                   </p>
 
-                  <div className="mt-5 rounded-xl bg-accent/5 p-4">
+                  <div className="mt-5 rounded-xl bg-white/10 p-4">
 
                     <div className="flex items-center justify-between gap-3 text-sm">
 
-                      <span className="text-muted">
+                      <span className="text-white/90">
                         Installation
                       </span>
 
-                      <span className="font-bold text-accent">
+                      <span className="font-bold text-red-300">
                         FREE
                       </span>
 
@@ -326,11 +329,11 @@ export default async function RequestPage({
 
                     <div className="mt-2 flex items-center justify-between gap-3 text-sm">
 
-                      <span className="text-muted">
+                      <span className="text-white/90">
                         Mobile service fee
                       </span>
 
-                      <span className="font-bold text-primary">
+                      <span className="font-bold text-white">
                         $25
                       </span>
 
@@ -338,11 +341,11 @@ export default async function RequestPage({
 
                     <div className="mt-3 border-t border-accent/20 pt-3">
 
-                      <p className="text-xs font-semibold text-muted">
+                      <p className="text-xs font-semibold text-white/90">
                         Starting service total
                       </p>
 
-                      <p className="mt-1 font-display text-3xl font-extrabold text-accent">
+                      <p className="mt-1 font-display text-3xl font-extrabold text-red-300">
                         $25
                       </p>
 
@@ -350,12 +353,12 @@ export default async function RequestPage({
 
                   </div>
 
-                  <p className="mt-4 text-sm font-bold text-primary">
+                  <p className="mt-4 text-sm font-bold text-white">
                     Battery sold separately.
                   </p>
 
-                  <p className="mt-2 text-xs leading-relaxed text-muted">
-                    Qualifying GA5 battery purchase required.
+                  <p className="mt-2 text-xs leading-relaxed text-white/90">
+                    Qualifying battery purchased through GA5 required.
                     Additional travel or specialty service
                     charges may apply.
                   </p>
@@ -373,41 +376,41 @@ export default async function RequestPage({
 
               {/* FOUR-TIRE INSTALLATION PROMOTION */}
 
-              <div className="rounded-2xl border border-primary/10 border-t-4 border-t-accent bg-white p-6 shadow-sm">
+              <div className="rounded-2xl border border-primary/10 border-t-4 border-t-[#082747] bg-[#D71930] p-6 text-white shadow-sm">
 
-                <h3 className="font-display text-2xl font-extrabold uppercase text-primary">
+                <h3 className="font-display text-2xl font-extrabold uppercase text-white">
                   Four-Tire Installation
                 </h3>
 
-                <p className="mt-3 font-display text-5xl font-extrabold text-accent">
+                <p className="mt-3 font-display text-5xl font-extrabold text-white">
                   $100
                 </p>
 
-                <p className="mt-2 text-sm text-muted">
+                <p className="mt-2 text-sm text-white/90">
                   Standard mounting, balancing and
                   installation of four tires.
                 </p>
 
-                <p className="mt-4 font-bold text-primary">
+                <p className="mt-4 font-bold text-white">
                   + $25 mobile service fee
                 </p>
 
-                <p className="mt-2 text-lg font-extrabold text-accent">
+                <p className="mt-2 text-lg font-extrabold text-white">
                   $125 starting service total
                 </p>
 
-                <p className="mt-3 text-sm font-bold text-primary">
+                <p className="mt-3 text-sm font-bold text-white">
                   Tires sold separately.
                 </p>
 
-                <p className="mt-2 text-xs text-muted">
+                <p className="mt-2 text-xs text-white/90">
                   Additional travel or specialty service
                   charges may apply.
                 </p>
 
                 <Link
                   href="/request?service=mount-balance&quantity=4#service-request"
-                  className="mt-5 flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-center text-sm font-bold text-white hover:bg-accent-dark"
+                  className="mt-5 flex min-h-12 w-full items-center justify-center rounded-lg bg-white px-5 py-3 text-center text-sm font-bold text-[#D71930] hover:bg-white/90"
                 >
                   Request Four-Tire Installation
                 </Link>
@@ -416,23 +419,19 @@ export default async function RequestPage({
 
           </div>
 
-        </Section>
-
-      </div>
-
-      </div>
+        </div></section>
 
       {/* APPOINTMENT PROCESS, PREPARATION AND FAQ */}
 
-      <div className="border-y border-[#cbd5e1] bg-[#e8eef5]" style={{ backgroundImage: "linear-gradient(135deg, #f5f8fc, #dce6f0)" }}>
+      <div className="bg-white">
         <RequestWhatNext />
       </div>
 
       {/* FINAL CUSTOMER ASSISTANCE */}
 
-      <Section className="bg-transparent py-6 sm:py-8">
+      <section className="bg-[#D71930]"><div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
-        <div className="rounded-2xl bg-accent px-6 py-10 text-center text-white shadow-md sm:p-14">
+        <div className="px-6 py-6 text-center text-white sm:py-8">
 
           <h2 className="font-display text-3xl font-extrabold uppercase sm:text-4xl">
             Need Immediate Assistance?
@@ -459,7 +458,7 @@ export default async function RequestPage({
 
         </div>
 
-      </Section>
+      </div></section>
     </>
   );
 }

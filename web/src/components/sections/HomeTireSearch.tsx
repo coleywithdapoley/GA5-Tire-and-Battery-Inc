@@ -5,11 +5,15 @@ import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
 export function HomeTireSearch() {
   return (
     <section className="bg-[#10243d] py-10 text-white lg:py-16">
+
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+
+        {/* TIRE SHOPPING INTRODUCTION */}
 
         <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
 
           <div>
+
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-red-400">
               Shop Tires Online
             </p>
@@ -23,33 +27,55 @@ export function HomeTireSearch() {
               current prices, available inventory and manufacturer rebates.
             </p>
 
-            <div className="relative mt-6 hidden h-[280px] overflow-hidden rounded-xl lg:block">
-              <Image
-               src="/images/Performance Tire Showcase.png"
-                alt="Selection of automotive tires" 
-                fill
-                sizes="50vw"
-                className="object-cover object-center"
-              />
-            </div>
+            <div className="mt-6 space-y-3 text-sm font-semibold sm:text-base">
 
-            <div className="mt-6 hidden space-y-3 text-base font-semibold lg:block">
               <p>✓ Shop leading tire brands</p>
-              <p>✓ Nationwide tire shipping</p>
+              <p>✓ Free nationwide tire shipping on eligible orders</p>
               <p>✓ Mobile installation in select areas</p>
               <p>✓ Current manufacturer rebates and offers</p>
+
             </div>
+
           </div>
 
-          <div className="min-w-0 w-full text-[#10243d]">
-            <TireSearchWidget />
+          {/* EXISTING TIRE PHOTOGRAPH */}
+
+          <div className="relative hidden h-[280px] overflow-hidden rounded-xl lg:block">
+
+            <Image
+              src="/images/Performance Tire Showcase.png"
+              alt="Selection of automotive tires"
+              fill
+              sizes="50vw"
+              className="object-cover object-center"
+            />
+
           </div>
 
         </div>
 
+      </div>
+
+      {/* FULL-WIDTH TIRE SEARCH WIDGET */}
+
+      <div className="mx-auto mt-8 w-full max-w-[1600px] px-2 sm:px-5 lg:mt-12 lg:px-8">
+
+        <div className="w-full min-w-0 rounded-xl bg-white p-2 text-[#10243d] sm:p-4">
+
+          <TireSearchWidget />
+
+        </div>
+
+      </div>
+
+      {/* TIRE DEALS AND REBATES */}
+
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+
         <div className="mt-8 flex flex-col gap-4 rounded-xl bg-accent px-5 py-6 text-white sm:flex-row sm:items-center sm:justify-between lg:mt-10 lg:px-8">
 
           <div>
+
             <h3 className="text-xl font-bold lg:text-2xl">
               Tire Deals &amp; Rebates
             </h3>
@@ -57,6 +83,7 @@ export function HomeTireSearch() {
             <p className="mt-2 text-sm text-white/90 lg:text-base">
               Save more with current manufacturer rebates and special offers.
             </p>
+
           </div>
 
           <Link
@@ -69,6 +96,7 @@ export function HomeTireSearch() {
         </div>
 
       </div>
+
     </section>
   );
 }

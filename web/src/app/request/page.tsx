@@ -283,143 +283,70 @@ export default async function RequestPage({
 
         </div>
       </div>
-      <section className="bg-white"><div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      {/* INSTALLATION SPECIALS */}
+      <section className="bg-white py-6 sm:py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-5 text-center font-display text-3xl font-extrabold uppercase text-[#082747]">Installation Specials</h2>
           <div className="grid items-stretch gap-5 md:grid-cols-2">
-              {/* BATTERY INSTALLATION PROMOTION */}
-
-              <div className="overflow-hidden rounded-2xl border border-primary/10 bg-[#082747] text-white shadow-sm">
-
-                <div className="bg-accent px-5 py-3 text-center text-xs font-extrabold uppercase tracking-widest text-white">
-                  GA5 Special Offer
+            {[
+              {
+                label: "GA5 Special Offer",
+                title: "Free Battery Installation",
+                image: "/images/pricing-battery-promo.png",
+                alt: "Professional automotive battery installation",
+                description: "Free standard installation with a qualifying battery purchased through GA5, including Interstate Batteries.",
+                labor: "FREE",
+                total: "$25",
+                terms: "Battery sold separately. Qualifying battery purchase through GA5 required.",
+                href: "/shop/batteries",
+                button: "Shop Batteries",
+                background: "bg-[#082747]",
+                strip: "bg-[#D71930]",
+                buttonStyle: "bg-[#D71930] text-white hover:bg-red-800",
+              },
+              {
+                label: "Four-Tire Service Special",
+                title: "Four-Tire Installation",
+                image: "/images/pricing-four-tires.png",
+                alt: "Four automotive tires ready for installation",
+                description: "Standard mounting, balancing and installation of four tires.",
+                labor: "$100",
+                total: "$125",
+                terms: "Tires sold separately.",
+                href: "/request?service=mount-balance&quantity=4#service-request",
+                button: "Request Four-Tire Installation",
+                background: "bg-[#D71930]",
+                strip: "bg-[#082747]",
+                buttonStyle: "bg-white text-[#D71930] hover:bg-white/90",
+              },
+            ].map((offer) => (
+              <article key={offer.title} className={`flex min-w-0 flex-col overflow-hidden rounded-2xl text-white shadow-md ${offer.background}`}>
+                <div className={`px-4 py-3 text-center text-xs font-extrabold uppercase tracking-widest text-white ${offer.strip}`}>
+                  {offer.label}
                 </div>
-
-                <img
-                  src="/images/pricing-battery-promo.png"
-                  alt="Professional automotive battery installation"
-                  className="aspect-[16/9] w-full object-cover"
-                  loading="lazy"
-                />
-
-                <div className="p-6">
-
-                  <h3 className="font-display text-2xl font-extrabold uppercase text-white">
-                    Free Battery Installation
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-white/90">
-                    Receive free standard battery installation
-                    with a qualifying battery purchased through GA5,
-                    including Interstate Batteries.
-                  </p>
-
-                  <div className="mt-5 rounded-xl bg-white/10 p-4">
-
-                    <div className="flex items-center justify-between gap-3 text-sm">
-
-                      <span className="text-white/90">
-                        Installation
-                      </span>
-
-                      <span className="font-bold text-red-300">
-                        FREE
-                      </span>
-
+                <img src={offer.image} alt={offer.alt} loading="lazy" className="aspect-[16/7] w-full object-cover" />
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="font-display text-2xl font-extrabold uppercase text-white">{offer.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/95 md:min-h-12">{offer.description}</p>
+                  <div className="mt-4 rounded-xl bg-white p-4 text-[#082747]">
+                    <div className="flex justify-between gap-3 text-sm"><span>Installation</span><strong>{offer.labor}</strong></div>
+                    <div className="mt-2 flex justify-between gap-3 text-sm"><span>Mobile service fee</span><strong>$25</strong></div>
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#082747]/15 pt-3">
+                      <span className="text-sm font-bold">Starting service total</span>
+                      <strong className="font-display text-3xl text-[#D71930]">{offer.total}</strong>
                     </div>
-
-                    <div className="mt-2 flex items-center justify-between gap-3 text-sm">
-
-                      <span className="text-white/90">
-                        Mobile service fee
-                      </span>
-
-                      <span className="font-bold text-white">
-                        $25
-                      </span>
-
-                    </div>
-
-                    <div className="mt-3 border-t border-accent/20 pt-3">
-
-                      <p className="text-xs font-semibold text-white/90">
-                        Starting service total
-                      </p>
-
-                      <p className="mt-1 font-display text-3xl font-extrabold text-red-300">
-                        $25
-                      </p>
-
-                    </div>
-
                   </div>
-
-                  <p className="mt-4 text-sm font-bold text-white">
-                    Battery sold separately.
-                  </p>
-
-                  <p className="mt-2 text-xs leading-relaxed text-white/90">
-                    Qualifying battery purchased through GA5 required.
-                    Additional travel or specialty service
-                    charges may apply.
-                  </p>
-
-                  <Link
-                    href="/shop/batteries"
-                    className="mt-5 flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-bold text-white hover:bg-accent-dark"
-                  >
-                    Shop Batteries
+                  <p className="mt-3 text-sm font-semibold text-white">{offer.terms}</p>
+                  <p className="mt-1 mb-4 text-xs leading-relaxed text-white/90">Additional travel or specialty service charges may apply.</p>
+                  <Link href={offer.href} className={`mt-auto flex min-h-12 w-full items-center justify-center rounded-lg px-4 py-3 text-center text-sm font-extrabold transition-colors ${offer.buttonStyle}`}>
+                    {offer.button}
                   </Link>
-
                 </div>
-
-              </div>
-
-              {/* FOUR-TIRE INSTALLATION PROMOTION */}
-
-              <div className="rounded-2xl border border-primary/10 border-t-4 border-t-[#082747] bg-[#D71930] p-6 text-white shadow-sm">
-
-                <h3 className="font-display text-2xl font-extrabold uppercase text-white">
-                  Four-Tire Installation
-                </h3>
-
-                <p className="mt-3 font-display text-5xl font-extrabold text-white">
-                  $100
-                </p>
-
-                <p className="mt-2 text-sm text-white/90">
-                  Standard mounting, balancing and
-                  installation of four tires.
-                </p>
-
-                <p className="mt-4 font-bold text-white">
-                  + $25 mobile service fee
-                </p>
-
-                <p className="mt-2 text-lg font-extrabold text-white">
-                  $125 starting service total
-                </p>
-
-                <p className="mt-3 text-sm font-bold text-white">
-                  Tires sold separately.
-                </p>
-
-                <p className="mt-2 text-xs text-white/90">
-                  Additional travel or specialty service
-                  charges may apply.
-                </p>
-
-                <Link
-                  href="/request?service=mount-balance&quantity=4#service-request"
-                  className="mt-5 flex min-h-12 w-full items-center justify-center rounded-lg bg-white px-5 py-3 text-center text-sm font-bold text-[#D71930] hover:bg-white/90"
-                >
-                  Request Four-Tire Installation
-                </Link>
-
-              </div>
-
+              </article>
+            ))}
           </div>
-
-        </div></section>
+        </div>
+      </section>
 
       {/* APPOINTMENT PROCESS, PREPARATION AND FAQ */}
 

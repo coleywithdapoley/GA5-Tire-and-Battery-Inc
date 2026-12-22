@@ -13,7 +13,7 @@ import { requestHref } from "@/lib/requestLinks";
 import { Section } from "@/components/ui/Section";
 
 const inputClass =
-  "mt-2 min-h-12 w-full rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm text-primary outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "mt-2 min-h-12 w-full rounded-lg border border-primary/20 bg-white px-4 py-3 text-sm text-primary outline-none focus:border-[#CF1235] focus:ring-2 focus:ring-[#CF1235]/20";
 
 export function PricingEstimator() {
   const [service, setService] = useState("mount-balance");
@@ -72,6 +72,7 @@ export function PricingEstimator() {
   };
 
   const validRequestZip =
+    zip.length === 5 &&
     zipResult.coverage !== "invalid" &&
     zipResult.coverage !== "po-box";
 
@@ -90,9 +91,9 @@ export function PricingEstimator() {
   });
 
   return (
-    <Section className="py-12 sm:py-20">
+    <Section className="bg-[#E3EAF2] py-12 sm:py-20">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-sm font-bold uppercase tracking-widest text-accent">
+        <p className="text-sm font-bold uppercase tracking-widest text-[#CF1235]">
           Plan Your Service
         </p>
 
@@ -117,12 +118,12 @@ export function PricingEstimator() {
             />
           </div>
 
-          <div className="mt-6 rounded-2xl bg-surface-muted p-6">
-            <h3 className="font-display text-xl font-extrabold uppercase text-primary">
+          <div className="mt-6 rounded-2xl border-t-4 border-[#CF1235] bg-[#0B1D35] p-6">
+            <h3 className="font-display text-xl font-extrabold uppercase text-white">
               Know Before You Book
             </h3>
 
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-primary">
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-white">
               <li>✓ Transparent service pricing</li>
               <li>✓ One standard mobile service fee per visit</li>
               <li>✓ No obligation to request an estimate</li>
@@ -130,7 +131,7 @@ export function PricingEstimator() {
               <li>✓ Final pricing confirmed before service</li>
             </ul>
 
-            <p className="mt-5 text-sm leading-relaxed text-muted">
+            <p className="mt-5 text-sm leading-relaxed text-[#DCE5F0]">
               GA5 brings professional tire and battery services
               directly to your location in eligible service areas.
             </p>
@@ -139,12 +140,12 @@ export function PricingEstimator() {
 
         {/* INTERACTIVE ESTIMATOR */}
 
-        <div className="rounded-2xl border border-primary/15 bg-white p-5 shadow-lg sm:p-8">
-          <h3 className="font-display text-2xl font-extrabold text-primary">
+        <div className="overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-lg">
+          <h3 className="bg-[#0B1D35] border-b-4 border-[#CF1235] px-5 py-5 font-display text-2xl font-extrabold text-white sm:px-8">
             Calculate Your Estimate
           </h3>
 
-          <div className="mt-6 space-y-5">
+          <div className="space-y-5 p-5 sm:p-8">
             {/* SERVICE SELECTION */}
 
             <div>
@@ -193,8 +194,8 @@ export function PricingEstimator() {
                       onClick={() => setQuantity(number)}
                       className={`min-h-14 rounded-lg border px-2 py-3 text-sm font-bold transition-colors ${
                         quantity === number
-                          ? "border-primary bg-primary text-white"
-                          : "border-primary/20 bg-white text-primary hover:bg-surface-muted"
+                          ? "border-[#CF1235] bg-[#CF1235] text-white"
+                          : "border-[#0B1D35]/30 bg-white text-primary hover:border-[#CF1235] hover:bg-[#FFF1F3]"
                       }`}
                     >
                       {number}
@@ -230,7 +231,7 @@ export function PricingEstimator() {
                   <option value="">Select purchase source</option>
 
                   <option value="ga5">
-                    Purchasing from GA5
+                    Purchasing through GA5
                   </option>
 
                   <option value="third-party">
@@ -247,15 +248,15 @@ export function PricingEstimator() {
             {/* BATTERY PROMOTION */}
 
             {qualifiesForBatteryPromo ? (
-              <div className="rounded-lg border border-green-200 bg-green-50 p-4">
-                <p className="font-bold text-green-800">
+              <div className="rounded-lg border-l-4 border-[#CF1235] bg-[#FFF1F3] p-4">
+                <p className="font-bold text-[#B91030]">
                   Free Standard Battery Installation
                 </p>
 
-                <p className="mt-1 text-sm leading-relaxed text-green-800">
-                  Available with a qualifying GA5 battery
-                  purchase. Battery price and mobile service
-                  fee are separate.
+                <p className="mt-1 text-sm leading-relaxed text-[#0B1D35]">
+                  Available with a qualifying automotive battery purchased
+                  through GA5, including Interstate Batteries. Battery price
+                  and mobile service fee are separate.
                 </p>
               </div>
             ) : null}
@@ -310,7 +311,7 @@ export function PricingEstimator() {
 
             {/* PRICE BREAKDOWN */}
 
-            <div className="rounded-xl border border-primary/10 bg-surface-muted p-5">
+            <div className="rounded-xl border border-[#CBD5E1] border-t-4 border-t-[#CF1235] bg-[#E3EAF2] p-5">
               <h4 className="font-display text-lg font-extrabold uppercase text-primary">
                 Your Estimated Cost
               </h4>
@@ -359,7 +360,7 @@ export function PricingEstimator() {
                   Estimated Starting Total
                 </p>
 
-                <p className="mt-1 font-display text-5xl font-extrabold text-primary">
+                <p className="mt-1 font-display text-5xl font-extrabold text-[#CF1235]">
                   ${total}
                   {variablePrice ||
                   (validRequestZip &&
@@ -389,7 +390,7 @@ export function PricingEstimator() {
             {validRequestZip ? (
               <Link
                 href={requestUrl}
-                className="flex min-h-14 w-full items-center justify-center rounded-lg bg-primary px-5 py-4 text-center text-base font-bold text-white transition-opacity hover:opacity-90"
+                className="flex min-h-14 w-full items-center justify-center rounded-lg bg-[#CF1235] px-5 py-4 text-center text-base font-bold text-white transition-colors hover:bg-[#B91030]"
               >
                 {zipResult.coverage === "in-box"
                   ? "Continue to Service Request"
@@ -399,7 +400,7 @@ export function PricingEstimator() {
               <button
                 type="button"
                 disabled
-                className="min-h-14 w-full cursor-not-allowed rounded-lg bg-primary/40 px-5 py-4 text-base font-bold text-white"
+                className="min-h-14 w-full cursor-not-allowed rounded-lg bg-[#64748B] px-5 py-4 text-base font-bold text-white"
               >
                 Enter a Valid Service ZIP Code
               </button>

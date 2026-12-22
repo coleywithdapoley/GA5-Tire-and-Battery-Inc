@@ -91,7 +91,7 @@ const bookingFaqs = [
   {
     question: "Can I supply my own tires or battery?",
     answer:
-      "Yes. GA5 can install compatible products purchased elsewhere, subject to vehicle compatibility and service requirements. Free standard battery installation requires a qualifying GA5 battery purchase. The $25 mobile service fee still applies.",
+      "Yes. GA5 can install compatible products purchased elsewhere, subject to vehicle compatibility and service requirements. Free standard battery installation requires a qualifying battery purchased through GA5, including Interstate Batteries. The $25 mobile service fee still applies.",
   },
   {
     question: "What if I need to reschedule my appointment?",
@@ -109,18 +109,19 @@ export function RequestWhatNext() {
   return (
     <>
       {/* APPOINTMENT PROCESS */}
+      <div style={{ backgroundColor: "#082747" }}> 
 
-      <Section className="bg-[#E3EAF2] bg-[linear-gradient(135deg,#F8FAFC_0%,#DCE6F0_100%)] border-y border-[#CBD5E1] py-6 sm:py-9">
+      <Section className="bg-transparent py-6 sm:py-9">
 
         <div className="mx-auto max-w-3xl text-center">
 
-          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl">
+          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">
             From Request to Appointment
           </h2>
 
           <div className="mx-auto mt-3 h-1.5 w-20 rounded-full bg-accent" />
 
-          <p className="mt-3 text-base leading-relaxed text-muted">
+          <p className="mt-3 text-base leading-relaxed text-white/90">
             Here is what you can expect after requesting
             service with GA5 Tire & Battery.
           </p>
@@ -154,13 +155,13 @@ export function RequestWhatNext() {
 
         {/* APPOINTMENT CONFIRMATION NOTICE */}
 
-        <div className="mt-5 rounded-xl border border-accent/20 bg-accent/5 p-5 sm:p-7">
+        <div className="mt-5 rounded-xl border border-white/20 bg-[#D71930] p-5 sm:p-7">
 
-          <p className="text-lg font-extrabold text-accent">
+          <p className="text-lg font-extrabold text-white">
             Important: Appointment Confirmation
           </p>
 
-          <p className="mt-2 text-sm leading-relaxed text-primary sm:text-base">
+          <p className="mt-2 text-sm leading-relaxed text-white sm:text-base">
             Your service request is not a confirmed appointment.
             Our team will contact you to coordinate scheduling,
             review service availability and confirm pricing.
@@ -169,16 +170,18 @@ export function RequestWhatNext() {
         </div>
 
       </Section>
+      </div>
 
       {/* APPOINTMENT PREPARATION */}
+      <div style={{ backgroundColor: "#D71930" }}> 
 
-      <Section className="bg-[#F1F5F9] bg-[repeating-linear-gradient(135deg,transparent_0px,transparent_24px,rgba(15,35,60,0.035)_24px,rgba(15,35,60,0.035)_26px)] py-6 sm:py-9">
+      <Section className="bg-transparent py-6 sm:py-9">
 
         <div className="grid items-stretch gap-5 lg:grid-cols-[1fr_2fr] lg:gap-6">
 
           {/* RED INFORMATION PANEL */}
 
-          <div className="flex flex-col rounded-2xl bg-accent p-6 text-white shadow-md sm:p-7">
+          <div className="flex flex-col rounded-2xl bg-[#082747] p-6 text-white shadow-md sm:p-7">
 
             <h2 className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-4xl">
               Preparing for Your Appointment
@@ -247,10 +250,12 @@ export function RequestWhatNext() {
         </div>
 
       </Section>
+      </div>
 
       {/* BOOKING FAQ */}
+      <div style={{ backgroundColor: "#FFFFFF" }}> 
 
-      <Section className="bg-[#DCE6F0] bg-[radial-gradient(ellipse_at_top_right,#FFFFFF_0%,#DCE6F0_65%)] border-t border-[#CBD5E1] py-6 sm:py-9">
+      <Section className="bg-transparent py-6 sm:py-9">
 
         <div className="mx-auto max-w-4xl">
 
@@ -326,6 +331,7 @@ export function RequestWhatNext() {
         </div>
 
       </Section>
+      </div>
     </>
   );
 }

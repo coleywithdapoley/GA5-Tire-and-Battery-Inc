@@ -669,12 +669,10 @@ export default function DealsPage() {
       {/* TIRE SEARCH SECTION */}
 
       <section
-        id="tire-search"
-        className="scroll-mt-48 px-5 py-16 lg:px-10"
+        className="w-full min-w-0 py-16"
         style={{ background: "#E3EAF2", color: "#0B1D35" }}
       >
-        <div className="mx-auto max-w-7xl">
-
+        <div className="mx-auto max-w-7xl px-5 lg:px-10">
           <div className="mb-10 text-center">
             <p className="text-sm font-black uppercase tracking-widest text-[#B91030]">
               FIND YOUR NEXT SET OF TIRES
@@ -691,8 +689,21 @@ export default function DealsPage() {
             </p>
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+        </div>
 
+        <div className="w-full min-w-0 max-w-none">
+            <div className="min-w-0 w-full">
+              <TireSearchWidget />
+
+              <p className="mt-5 text-center text-sm leading-relaxed text-[#34465B]">
+                Add your selected tires to your cart and
+                continue to checkout when you're ready.
+              </p>
+            </div>
+
+        </div>
+
+        <div className="mx-auto mt-10 max-w-3xl px-5 lg:px-10">
             <div>
               <img
                 src="/images/Glossy Trio of Performance Tires.png"
@@ -721,16 +732,6 @@ export default function DealsPage() {
               </Link>
             </div>
 
-            <div className="min-w-0 w-full">
-              <TireSearchWidget />
-
-              <p className="mt-5 text-center text-sm leading-relaxed text-[#34465B]">
-                Add your selected tires to your cart and
-                continue to checkout when you're ready.
-              </p>
-            </div>
-
-          </div>
         </div>
       </section>
 

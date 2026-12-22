@@ -19,7 +19,7 @@ export const pricingCopy = {
   boxPromoTitle: "Free Battery Installation",
 
   boxPromoBody:
-    "Purchase a qualifying battery from GA5 Tire & Battery and receive free standard battery installation. The $25 mobile service fee still applies.",
+    "Purchase a qualifying automotive battery through GA5, including Interstate Batteries, and receive free standard battery installation. The $25 mobile service fee still applies.",
 
   tireOffersEyebrow: "Tire Savings",
 
@@ -29,7 +29,7 @@ export const pricingCopy = {
     "Explore available manufacturer rebates and special offers on qualifying tires. Eligibility, purchase requirements and expiration dates vary by manufacturer.",
 
   disclaimer:
-    "All prices shown are starting rates. Tires, batteries, fuel and replacement parts are sold separately. Additional charges may apply depending on vehicle type, tire size, travel distance and service requirements.",
+    "All prices shown are starting rates for standard services. Tires, batteries, fuel and replacement parts are sold separately. Additional charges may apply depending on vehicle type, tire size, travel distance and service requirements. Final pricing is confirmed before service.",
 
   partsNote:
     "Product prices are separate from installation charges unless otherwise stated in a qualifying promotional offer.",
@@ -42,7 +42,7 @@ export const pricingCopy = {
   estimateTitle: "Estimate Your Service Cost",
 
   estimateIntro:
-    "Select your service and enter your vehicle location to review an estimated starting price before requesting an appointment.",
+    "Select your service and enter your service ZIP code to review an estimated starting price before requesting an appointment.",
 
 } as const;
 
@@ -108,7 +108,7 @@ export const pricingCategories = [
     id: "tires",
     title: "Tire & Wheel Services",
     description:
-      "Professional tire installation, repairs and wheel services at your location.",
+      "Professional tire installation, repairs and wheel services at your home, workplace or eligible service location.",
     image: "/images/tire-mounting.png",
     imageAlt: "Professional mobile tire mounting service",
   },
@@ -144,7 +144,7 @@ export const pricingItems = [
     price: "$50",
     comeOut: "$75",
     priceDetail: "$50 per tire + $25 mobile service fee",
-    note: "When the tire can be safely repaired",
+    note: "Available when the tire can be safely repaired.",
     icon: "repair",
     requestServiceId: "tire-repair",
   },
@@ -156,7 +156,7 @@ export const pricingItems = [
     price: "$45",
     comeOut: "$70",
     priceDetail: "$45 per tire + $25 mobile service fee",
-    note: "Installation of your usable spare tire",
+    note: "Installation of your usable spare tire.",
     icon: "tire",
     requestServiceId: "tire-change",
   },
@@ -168,7 +168,7 @@ export const pricingItems = [
     price: "$45",
     comeOut: "$70",
     priceDetail: "$45 per vehicle + $25 mobile service fee",
-    note: "Get your vehicle started again",
+    note: "Professional assistance when your vehicle battery needs a jump start.",
     icon: "jump",
     requestServiceId: "jump-starts",
   },
@@ -180,7 +180,7 @@ export const pricingItems = [
     price: "$35",
     comeOut: "$60",
     priceDetail: "$35 per battery + $25 mobile service fee",
-    note: "Check battery health before replacement",
+    note: "Check your automotive battery's condition before replacement.",
     icon: "test",
     requestServiceId: "batteries",
   },
@@ -189,10 +189,12 @@ export const pricingItems = [
     category: "batteries",
     name: "Battery Installation",
     labor: 60,
-    price: "$60+",
-    comeOut: "$85+",
-    priceDetail: "$60+ installation + $25 mobile service fee",
-    note: "Free standard installation with a qualifying GA5 battery purchase. Mobile service fee applies.",
+    price: "FREE or $60+",
+    comeOut: "$25 or $85+",
+    priceDetail:
+      "Purchased through GA5: FREE standard installation + $25 mobile service fee. Purchased elsewhere: $60+ installation + $25 mobile service fee.",
+    note:
+      "Free standard installation applies to qualifying automotive batteries purchased through GA5, including Interstate Batteries. Battery sold separately.",
     icon: "battery",
     requestServiceId: "batteries",
   },
@@ -204,7 +206,7 @@ export const pricingItems = [
     price: "$50",
     comeOut: "$75",
     priceDetail: "$50 per delivery + $25 mobile service fee",
-    note: "Cost of fuel is additional",
+    note: "Cost of fuel is additional.",
     icon: "fuel",
     requestServiceId: "fuel-delivery",
   },
@@ -216,7 +218,7 @@ export const pricingItems = [
     price: "$50",
     comeOut: "$75",
     priceDetail: "$50 per vehicle + $25 mobile service fee",
-    note: "Vehicle entry when keys are locked inside",
+    note: "Vehicle entry assistance when keys are locked inside.",
     icon: "lockout",
     requestServiceId: "lockouts",
   },
@@ -233,10 +235,13 @@ export const batteryInstallationPromo = {
   mobileFee: mobileServiceFeeAmount,
   total: mobileServiceFeeAmount,
   image: "/images/pricing-battery-promo.png",
+
   description:
-    "Purchase a qualifying automotive battery from GA5 and receive free standard installation.",
+    "Purchase a qualifying automotive battery through GA5, including Interstate Batteries, and receive free standard mobile battery installation.",
+
   terms:
-    "Battery purchase required. The $25 mobile service fee applies. Additional travel or nonstandard installation charges may apply.",
+    "Qualifying battery purchase through GA5 required. The battery is sold separately. The $25 mobile service fee applies once per visit. Additional travel or nonstandard installation charges may apply.",
+
 } as const;
 
 
@@ -249,6 +254,11 @@ export const pricingFaqs = [
     question: "What does the mobile service fee cover?",
     answer:
       "The $25 mobile service fee covers bringing our mobile service equipment and technician to your location within our standard service area. This fee applies once per visit, not per tire or individual service.",
+  },
+  {
+    question: "Do I pay the mobile service fee for each tire?",
+    answer:
+      "No. The standard $25 mobile service fee is charged once per visit. For example, installing four tires costs $100 for standard installation plus one $25 mobile service fee, for a starting service total of $125. Tires are sold separately.",
   },
   {
     question: "Can I purchase tires elsewhere and have GA5 install them?",
@@ -273,7 +283,27 @@ export const pricingFaqs = [
   {
     question: "Is battery installation really free?",
     answer:
-      "Standard battery installation is free when you purchase a qualifying battery from GA5. The $25 mobile service fee still applies. Additional charges may apply for nonstandard installation requirements.",
+      "Yes. Standard battery installation is free when you purchase a qualifying automotive battery through GA5, including Interstate Batteries. You are responsible for the battery purchase price and the $25 mobile service fee. Additional travel or nonstandard installation charges may apply.",
+  },
+  {
+    question: "Can GA5 install a battery I purchased elsewhere?",
+    answer:
+      "Yes, subject to vehicle compatibility and service requirements. Standard installation for a customer-supplied battery starts at $60, plus the $25 mobile service fee, for a starting service total of $85.",
+  },
+  {
+    question: "How do I redeem the free battery installation offer?",
+    answer:
+      "Visit our Shop Batteries page and complete the battery request form. GA5 will assist you with finding a compatible battery, confirming promotional eligibility and reviewing installation availability at your location.",
+  },
+  {
+    question: "Does GA5 offer free tire shipping?",
+    answer:
+      "GA5 offers free nationwide shipping on eligible tire orders. Mobile installation is a separate service available in select Metro Detroit, Michigan areas.",
+  },
+  {
+    question: "Are manufacturer rebates included in the advertised price?",
+    answer:
+      "Manufacturer rebates and promotional offers are subject to their individual terms, qualifying products, purchase requirements and expiration dates. Review the current offer details before purchasing.",
   },
   {
     question: "When am I required to pay a deposit?",

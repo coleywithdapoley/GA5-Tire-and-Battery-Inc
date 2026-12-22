@@ -51,11 +51,12 @@ export default async function RequestPage({
 
   return (
     <>
+      <div className="bg-[#e8eef5]" style={{ backgroundImage: "repeating-linear-gradient(135deg, transparent 0px, transparent 23px, rgba(16,36,61,0.035) 23px, rgba(16,36,61,0.035) 25px), linear-gradient(120deg, #f7f9fc, #dce6f0)" }}>
       {/* REQUEST SERVICE HERO */}
 
-      <Section className="bg-white py-10 sm:py-16">
+      <Section className="bg-transparent py-6 sm:py-8">
 
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="grid items-center gap-5 lg:grid-cols-2 lg:gap-8">
 
           <div>
 
@@ -121,9 +122,9 @@ export default async function RequestPage({
 
       {/* BOOKING INFORMATION STRIP */}
 
-      <Section className="bg-accent py-7 sm:py-9">
+      <Section className="bg-transparent py-3 sm:py-4">
 
-        <div className="grid gap-6 text-center text-white sm:grid-cols-3">
+        <div className="grid gap-4 rounded-xl bg-[#CF1235] px-4 py-4 text-center text-white shadow-sm sm:grid-cols-3">
 
           <div className="sm:border-r sm:border-white/30 sm:px-4">
 
@@ -172,9 +173,9 @@ export default async function RequestPage({
         className="scroll-mt-28"
       >
 
-        <Section className="bg-surface-muted py-12 sm:py-20">
+        <Section className="bg-transparent py-5 sm:py-7">
 
-          <div className="mb-10 max-w-3xl">
+          <div className="mb-5 max-w-3xl">
 
             <h2 className="font-display text-3xl font-extrabold uppercase text-primary sm:text-4xl">
               Request Your Appointment
@@ -190,11 +191,11 @@ export default async function RequestPage({
 
           </div>
 
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
 
             {/* INTERACTIVE REQUEST FORM */}
 
-            <div className="min-w-0">
+            <div className="min-w-0 rounded-2xl bg-white p-3 shadow-md sm:p-5">
 
               <RequestForm
                 initialService={initialService}
@@ -207,7 +208,7 @@ export default async function RequestPage({
 
             {/* CUSTOMER INFORMATION PANEL */}
 
-            <aside className="space-y-6">
+            <aside className="space-y-4">
 
               <div className="rounded-2xl border-t-4 border-accent bg-primary p-6 text-white shadow-sm sm:p-8">
 
@@ -277,6 +278,11 @@ export default async function RequestPage({
 
               </div>
 
+            </aside>
+
+          </div>
+
+          <div className="mt-5 grid items-start gap-5 md:grid-cols-2">
               {/* BATTERY INSTALLATION PROMOTION */}
 
               <div className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm">
@@ -408,21 +414,23 @@ export default async function RequestPage({
 
               </div>
 
-            </aside>
-
           </div>
 
         </Section>
 
       </div>
 
+      </div>
+
       {/* APPOINTMENT PROCESS, PREPARATION AND FAQ */}
 
-      <RequestWhatNext />
+      <div className="border-y border-[#cbd5e1] bg-[#e8eef5]" style={{ backgroundImage: "linear-gradient(135deg, #f5f8fc, #dce6f0)" }}>
+        <RequestWhatNext />
+      </div>
 
       {/* FINAL CUSTOMER ASSISTANCE */}
 
-      <Section className="bg-white py-10 sm:py-16">
+      <Section className="bg-transparent py-6 sm:py-8">
 
         <div className="rounded-2xl bg-accent px-6 py-10 text-center text-white shadow-md sm:p-14">
 

@@ -32,6 +32,7 @@ function applyBrandFilter(container: HTMLElement, brandId: number): boolean {
   const checkbox = container.querySelector<HTMLInputElement>(
     `input[data-key="brand"][value="${brandId}"]`,
   );
+
   if (!checkbox) return false;
 
   if (!checkbox.checked) {
@@ -53,8 +54,13 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
     const container = containerRef.current;
     const flow = (window as Window & { TireFlow?: { init?: () => void } }).TireFlow;
 
-    // Client navigation keeps the TireWeb script loaded, so initialize the new container.
-    if (container && container.childElementCount === 0 && typeof flow?.init === "function") {
+    // Client navigation keeps the TireWeb script loaded,
+    // so initialize the new container.
+    if (
+      container &&
+      container.childElementCount === 0 &&
+      typeof flow?.init === "function"
+    ) {
       flow.init();
     }
   }, []);
@@ -66,6 +72,7 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
     let timer: number | undefined;
     let cartTimer: number | undefined;
     let cartChecked = false;
+
     appliedResultsRef.current = null;
 
     const checkContent = () => {
@@ -101,6 +108,7 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
       }
 
       const key = resultsKey(el);
+
       if (!key) {
         appliedResultsRef.current = null;
         setBrandUnavailable(false);
@@ -108,6 +116,7 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
       }
 
       if (appliedResultsRef.current === key) return;
+
       appliedResultsRef.current = key;
       setBrandUnavailable(!applyBrandFilter(el, brandId));
     };
@@ -149,9 +158,11 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
         onError={() => setFailed(true)}
       />
 
+      {/* FULL-WIDTH TIREWEB CONTAINER */}
+
       <div
         id="tire-search"
-        className="mx-auto w-full min-w-0 max-w-6xl scroll-mt-24"
+        className="mx-auto w-full min-w-0 max-w-none scroll-mt-24"
       >
         {showLoading && (
           <div
@@ -208,7 +219,8 @@ export function TireSearchWidget({ brandId, brandName }: TireSearchWidgetProps) 
             role="status"
             className="mx-auto mb-4 max-w-2xl rounded-lg border border-primary/10 bg-white px-4 py-3 text-sm text-primary"
           >
-            {brandName} is not available in that size. Other tires for this search are shown below.
+            {brandName} is not available in that size.
+            Other tires for this search are shown below.
           </p>
         )}
 

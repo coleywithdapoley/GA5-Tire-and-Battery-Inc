@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -31,6 +30,7 @@ export function OrderRequestForm({
       : batteryQuantityOptions;
 
   const [install, setInstall] = useState(false);
+  const [coupon, setCoupon] = useState(false);
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -54,6 +54,9 @@ export function OrderRequestForm({
     const vehicle = String(form.get("vehicle") ?? "").trim();
     const zip = String(form.get("zip") ?? "").trim();
     const quantity = String(form.get("quantity") ?? "1");
+    const redeemCoupon = kind === "battery" && coupon;
+    const couponCode = redeemCoupon ? String(form.get("couponCode") ?? "").trim() : "";
+    const wantsInstall = install || redeemCoupon;
 
     const productId =
       String(form.get("productId") ?? "") ||
@@ -99,7 +102,8 @@ export function OrderRequestForm({
     }
 
     const fields: Record<string, string> = {
-      _subject: copy.subject,
+      _subject: redeemCoupon ? "GA5 Battery Coupon Redemption Request" : copy.subject,
+      ...(kind === "battery" ? { couponRedemption: redeemCoupon ? "yes" : "no", couponCode } : {}),
       formType: copy.formType,
       name,
       phone: phoneValid ? contact : "",
@@ -116,8 +120,8 @@ export function OrderRequestForm({
       quantity,
       location: zip,
       zip,
-      install: install ? "yes" : "no",
-      installLabel: install
+      install: wantsInstall ? "yes" : "no",
+      installLabel: wantsInstall
         ? "Mobile installation requested"
         : "Shipping requested",
       preferredDate: "",
@@ -127,7 +131,8 @@ export function OrderRequestForm({
         `Vehicle or product information: ${vehicle}`,
         `ZIP code: ${zip}`,
         `Quantity: ${quantity}`,
-        `Mobile installation: ${install ? "Yes" : "No"}`,
+        `Mobile installation: ${wantsInstall ? "Yes" : "No"}`,
+        ...(kind === "battery" ? [`Coupon redemption: ${redeemCoupon ? "Yes" : "No"}`, `Coupon code: ${couponCode || "Not provided"}`] : []),
       ].join("\n"),
     };
 
@@ -151,6 +156,7 @@ export function OrderRequestForm({
       setSubmitted(true);
       formElement.reset();
       setInstall(false);
+      setCoupon(false);
     } catch {
       setError(
         "Unable to send your request. Please try again or contact us."
@@ -339,7 +345,8 @@ export function OrderRequestForm({
           <label className="flex items-start gap-3 text-sm">
             <input
               type="checkbox"
-              checked={install}
+              checked={install || coupon}
+              disabled={coupon}
               onChange={(event) =>
                 setInstall(event.target.checked)
               }
@@ -350,6 +357,26 @@ export function OrderRequestForm({
               in eligible service areas.
             </span>
           </label>
+
+          {kind === "battery" && (
+            <div className="space-y-3 rounded-lg border border-accent p-4">
+              <h3 className="font-bold text-accent">GA5 Promotional Coupon</h3>
+              <label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" checked={coupon}
+                  onChange={(event) => setCoupon(event.target.checked)}
+                  className="mt-1" />
+                <span>I received a GA5 promotional coupon and would like to redeem it.</span>
+              </label>
+              {coupon && (
+                <div>
+                  <label htmlFor={fieldId("couponCode")} className="mb-1 block text-sm font-medium">Coupon code (if applicable)</label>
+                  <input id={fieldId("couponCode")} name="couponCode" maxLength={100}
+                    className={inputClassName} placeholder="Enter code if printed on your coupon" />
+                </div>
+              )}
+              <p className="text-xs text-muted">Free installation with a qualifying GA5 battery purchase. $25 mobile service fee applies. Additional travel charges may apply. GA5 will confirm eligibility.</p>
+            </div>
+          )}
 
           {!live && (
             <p className="text-sm text-muted">
@@ -371,7 +398,7 @@ export function OrderRequestForm({
           >
             {sending
               ? "Sending..."
-              : "Request Pricing & Availability"}
+              : coupon ? "Submit Coupon Request" : "Request Pricing & Availability"}
           </button>
 
           <p className="text-center text-xs text-muted">

@@ -110,7 +110,7 @@ export function RequestWhatNext() {
     <>
       {/* APPOINTMENT PROCESS */}
 
-      <Section className="bg-surface-muted py-12 sm:py-20">
+      <Section className="bg-[#E3EAF2] bg-[linear-gradient(135deg,#F8FAFC_0%,#DCE6F0_100%)] border-y border-[#CBD5E1] py-6 sm:py-9">
 
         <div className="mx-auto max-w-3xl text-center">
 
@@ -118,28 +118,28 @@ export function RequestWhatNext() {
             From Request to Appointment
           </h2>
 
-          <div className="mx-auto mt-4 h-1.5 w-20 rounded-full bg-accent" />
+          <div className="mx-auto mt-3 h-1.5 w-20 rounded-full bg-accent" />
 
-          <p className="mt-5 text-base leading-relaxed text-muted">
+          <p className="mt-3 text-base leading-relaxed text-muted">
             Here is what you can expect after requesting
             service with GA5 Tire & Battery.
           </p>
 
         </div>
 
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
           {appointmentSteps.map((item) => (
             <li
               key={item.number}
-              className="group h-full rounded-2xl border border-primary/10 border-t-4 border-t-accent bg-white p-6 shadow-sm transition-shadow hover:shadow-lg"
+              className="group h-full rounded-2xl border border-primary/10 border-t-4 border-t-accent bg-white p-5 shadow-sm transition-shadow hover:shadow-lg"
             >
 
               <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent font-display text-2xl font-extrabold text-white">
                 {item.number}
               </span>
 
-              <h3 className="mt-5 font-display text-xl font-extrabold text-primary">
+              <h3 className="mt-3 font-display text-xl font-extrabold text-primary">
                 {item.title}
               </h3>
 
@@ -154,7 +154,7 @@ export function RequestWhatNext() {
 
         {/* APPOINTMENT CONFIRMATION NOTICE */}
 
-        <div className="mt-8 rounded-xl border border-accent/20 bg-accent/5 p-5 sm:p-7">
+        <div className="mt-5 rounded-xl border border-accent/20 bg-accent/5 p-5 sm:p-7">
 
           <p className="text-lg font-extrabold text-accent">
             Important: Appointment Confirmation
@@ -172,13 +172,13 @@ export function RequestWhatNext() {
 
       {/* APPOINTMENT PREPARATION */}
 
-      <Section className="py-12 sm:py-20">
+      <Section className="bg-[#F1F5F9] bg-[repeating-linear-gradient(135deg,transparent_0px,transparent_24px,rgba(15,35,60,0.035)_24px,rgba(15,35,60,0.035)_26px)] py-6 sm:py-9">
 
-        <div className="grid items-stretch gap-8 lg:grid-cols-[1fr_2fr] lg:gap-10">
+        <div className="grid items-stretch gap-5 lg:grid-cols-[1fr_2fr] lg:gap-6">
 
           {/* RED INFORMATION PANEL */}
 
-          <div className="flex flex-col rounded-2xl bg-accent p-7 text-white shadow-md sm:p-9">
+          <div className="flex flex-col rounded-2xl bg-accent p-6 text-white shadow-md sm:p-7">
 
             <h2 className="font-display text-3xl font-extrabold uppercase leading-tight sm:text-4xl">
               Preparing for Your Appointment
@@ -186,12 +186,12 @@ export function RequestWhatNext() {
 
             <div className="mt-5 h-1 w-16 rounded-full bg-white" />
 
-            <p className="mt-5 text-base leading-relaxed text-white/95">
+            <p className="mt-3 text-base leading-relaxed text-white/95">
               A little preparation can help your technician
               complete your service more efficiently.
             </p>
 
-            <div className="mt-8 border-t border-white/30 pt-6">
+            <div className="mt-5 border-t border-white/30 pt-6">
 
               <p className="text-lg font-bold">
                 Questions about your appointment?
@@ -216,7 +216,7 @@ export function RequestWhatNext() {
 
           {/* PREPARATION CHECKLIST */}
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
 
             {preparationItems.map((item) => (
               <article
@@ -250,7 +250,7 @@ export function RequestWhatNext() {
 
       {/* BOOKING FAQ */}
 
-      <Section className="bg-surface-muted py-12 sm:py-20">
+      <Section className="bg-[#DCE6F0] bg-[radial-gradient(ellipse_at_top_right,#FFFFFF_0%,#DCE6F0_65%)] border-t border-[#CBD5E1] py-6 sm:py-9">
 
         <div className="mx-auto max-w-4xl">
 
@@ -260,16 +260,16 @@ export function RequestWhatNext() {
               Booking Questions
             </h2>
 
-            <div className="mx-auto mt-4 h-1.5 w-20 rounded-full bg-accent" />
+            <div className="mx-auto mt-3 h-1.5 w-20 rounded-full bg-accent" />
 
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted">
               Find answers to common questions about requesting,
               scheduling and preparing for mobile service.
             </p>
 
           </div>
 
-          <div className="mt-10 space-y-3">
+          <div className="mt-6 space-y-3">
 
             {bookingFaqs.map((faq) => (
               <details
@@ -305,7 +305,7 @@ export function RequestWhatNext() {
 
           </div>
 
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
 
             <Link
               href="/faq"

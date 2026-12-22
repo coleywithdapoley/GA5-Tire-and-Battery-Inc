@@ -295,16 +295,18 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* DESKTOP NAVIGATION */}
+      {/* CENTERED DESKTOP NAVIGATION */}
 
       <div className="hidden bg-primary lg:block">
+
         <NavLinks
           menus
-          className="mx-auto flex max-w-7xl items-stretch overflow-visible px-2"
-          linkClassName="shrink-0 px-3 py-3 text-[13px]"
+          className="mx-auto flex max-w-7xl items-stretch justify-center overflow-visible px-2"
+          linkClassName="shrink-0 px-4 py-3 text-[13px] xl:px-5 xl:text-sm"
           activeClassName="bg-accent text-white"
           inactiveClassName="text-white hover:bg-white/10"
         />
+
       </div>
 
       {/* MOBILE PROMOTIONAL INFORMATION */}

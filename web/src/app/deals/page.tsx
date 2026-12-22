@@ -413,10 +413,10 @@ export default function DealsPage() {
                 </div>
 
                 <Link
-                  href="/shop/batteries"
+                  href="/shop/batteries#battery-request"
                   className="mt-auto block rounded-lg bg-[#CF1235] px-6 py-4 text-center font-extrabold text-white hover:opacity-90"
                 >
-                  Shop Batteries
+                  Redeem Battery Offer
                 </Link>
                 <Link
                   href="/availability"
@@ -547,11 +547,11 @@ export default function DealsPage() {
               </ul>
 
               <Link
-                href="/shop/batteries"
+                href="/shop/batteries#battery-request"
                 className="mt-8 inline-block rounded-lg px-10 py-4 text-lg font-extrabold text-white hover:opacity-90"
                 style={{ background: "#CF1235" }}
               >
-                SHOP BATTERIES
+                REDEEM MY COUPON
               </Link>
             </div>
 
@@ -872,7 +872,7 @@ export default function DealsPage() {
             </Link>
 
             <Link
-              href="/shop/batteries"
+              href="/shop/batteries#battery-request"
               className="rounded-lg px-10 py-4 text-lg font-black text-white hover:opacity-90"
               style={{ background: "#0B1D35" }}
             >

@@ -4,11 +4,11 @@ import { TireSearchWidget } from "@/components/sections/shop/TireSearchWidget";
 
 export function HomeTireSearch() {
   return (
-    <section className="bg-[#10243d] py-10 text-white lg:py-16">
+    <section className="w-full bg-[#10243d] py-10 text-white lg:py-16">
+
+      {/* TIRE SHOPPING INTRODUCTION */}
 
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
-
-        {/* TIRE SHOPPING INTRODUCTION */}
 
         <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
 
@@ -56,11 +56,11 @@ export function HomeTireSearch() {
 
       </div>
 
-      {/* FULL-WIDTH TIRE SEARCH WIDGET */}
+      {/* MAXIMUM-WIDTH TIREWEB SHOPPING AREA */}
 
-      <div className="mx-auto mt-8 w-full max-w-[1600px] px-2 sm:px-5 lg:mt-12 lg:px-8">
+      <div className="mt-8 w-full min-w-0 max-w-none lg:mt-12">
 
-        <div className="w-full min-w-0 rounded-xl bg-white p-2 text-[#10243d] sm:p-4">
+        <div className="w-full min-w-0 max-w-none bg-white text-[#10243d]">
 
           <TireSearchWidget />
 

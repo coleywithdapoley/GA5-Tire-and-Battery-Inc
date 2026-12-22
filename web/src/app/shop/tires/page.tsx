@@ -161,13 +161,12 @@ export default async function ShopTiresPage({
       {/* TIRE SEARCH */}
 
       <section
-        id="tire-search"
-        className="scroll-mt-48 px-5 py-14 lg:px-10"
+        className="w-full min-w-0 px-0 py-14"
         style={{ background: "#E3EAF2", color: "#0B1D35" }}
       >
-        <div className="mx-auto max-w-7xl">
+        <div className="w-full min-w-0 max-w-none">
 
-          <div className="mb-10 text-center">
+          <div className="mb-10 px-5 text-center">
             <p className="text-sm font-black uppercase tracking-widest text-[#B91030]">
               FIND YOUR PERFECT FIT
             </p>
@@ -185,13 +184,13 @@ export default async function ShopTiresPage({
             </p>
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-10">
 
-            <div>
+            <div className="mx-auto w-full max-w-4xl px-5">
               <img
                 src="/images/Glossy%20Trio%20of%20Performance%20Tires.png"
                 alt="Selection of quality automotive tires"
-                className="w-full rounded-2xl object-cover"
+                className="w-full max-h-[240px] rounded-2xl object-cover"
               />
 
               <h3 className="mt-6 text-2xl font-black text-[#0B1D35]">
@@ -229,7 +228,7 @@ export default async function ShopTiresPage({
 
             {/* EXISTING TIREWEB WIDGET */}
 
-            <div className="min-w-0 w-full">
+            <div className="order-first w-full min-w-0 max-w-none bg-white">
               <TireSearchWidget
                 brandId={brand?.tireWebId}
                 brandName={brand?.name}
@@ -608,4 +607,3 @@ export default async function ShopTiresPage({
     </main>
   );
 }
-

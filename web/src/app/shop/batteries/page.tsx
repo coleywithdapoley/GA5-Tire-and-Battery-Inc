@@ -141,9 +141,9 @@ export default function ShopBatteriesPage() {
             </p>
 
             <h1 className="mt-4 text-4xl font-extrabold uppercase leading-tight sm:text-5xl lg:text-6xl">
-              Reliable Power.
+              Shop Automotive
               <span className="block text-red-400">
-                Wherever You Go.
+                Batteries.
               </span>
             </h1>
 
@@ -159,7 +159,7 @@ export default function ShopBatteriesPage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="#find-your-battery"
+                href="#battery-request"
                 className={button}
                 style={{ background: red, color: "#FFFFFF" }}
               >
@@ -227,6 +227,81 @@ export default function ShopBatteriesPage() {
         </div>
       </section>
 
+      {/* FREE BATTERY INSTALLATION PROMOTION */}
+      <section className="px-5 py-8" style={{ background: gray }}>
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center" style={{ borderLeft: `6px solid ${red}` }}>
+          <div>
+            <p className="text-sm font-extrabold uppercase tracking-widest" style={{ color: red }}>Special Offer</p>
+            <h2 className="mt-2 text-2xl font-extrabold uppercase sm:text-4xl">Free Battery Installation</h2>
+            <p className="mt-3 text-slate-700">With a qualifying battery purchase from GA5. A $25 mobile service fee applies in eligible local service areas. Additional travel charges may apply outside the standard service area.</p>
+          </div>
+          <Link href="#battery-request" className={`${button} w-full shrink-0 sm:w-auto`} style={{ background: red, color: "#FFFFFF" }}>
+            Request My Battery
+          </Link>
+        </div>
+      </section>
+
+      {/* ORDER REQUEST */}
+      <section
+        id="battery-request"
+        className="scroll-mt-32 px-5 py-8 lg:py-12"
+      >
+        <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
+
+          <div className="order-2 lg:order-1">
+            <p
+              style={{ color: red }}
+              className="font-bold uppercase tracking-widest"
+            >
+              Let's Get You Powered Up
+            </p>
+
+            <h2 className="mt-4 text-4xl font-extrabold uppercase sm:text-5xl">
+              Find Your Battery
+            </h2>
+
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+              Not sure which battery you need? Tell us about
+              your vehicle and our team can help confirm
+              the correct battery, pricing and availability.
+            </p>
+
+            <div
+              style={{ background: navy, color: "#FFFFFF" }}
+              className="mt-8 rounded-2xl p-7"
+            >
+              <h3 className="text-2xl font-extrabold">
+                How It Works
+              </h3>
+
+              <div className="mt-6 space-y-5">
+                <p>01. Submit your vehicle information.</p>
+                <p>02. We confirm battery compatibility.</p>
+                <p>03. Review pricing and availability.</p>
+                <p>04. Arrange your purchase and eligible installation or fulfillment.</p>
+              </div>
+            </div>
+
+            <p className="mt-6 text-slate-600">
+              Prefer to speak with someone?
+            </p>
+
+            <a
+              href="tel:+12484297615"
+              style={{ color: red }}
+              className="mt-2 inline-block text-2xl font-extrabold"
+            >
+              (248) 429-7615
+            </a>
+          </div>
+
+          <div className="order-1 rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8 lg:order-2">
+            <OrderRequestForm kind="battery" />
+          </div>
+
+        </div>
+      </section>
+
       {/* FEATURED BRAND */}
       <section className="px-5 py-14 lg:py-20">
         <div className="mx-auto max-w-5xl text-center">
@@ -251,7 +326,7 @@ export default function ShopBatteriesPage() {
           </p>
 
           <Link
-            href="#find-your-battery"
+            href="#battery-request"
             className={`${button} mt-7`}
             style={{ background: red, color: "#FFFFFF" }}
           >
@@ -305,7 +380,7 @@ export default function ShopBatteriesPage() {
                   </p>
 
                   <Link
-                    href="#find-your-battery"
+                    href="#battery-request"
                     className={`${button} mt-auto w-full`}
                     style={{ background: navy, color: "#FFFFFF" }}
                   >
@@ -528,67 +603,6 @@ export default function ShopBatteriesPage() {
         </div>
       </section>
 
-      {/* ORDER REQUEST */}
-      <section
-        id="find-your-battery"
-        className="scroll-mt-32 px-5 py-14 lg:py-20"
-      >
-        <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-2">
-
-          <div>
-            <p
-              style={{ color: red }}
-              className="font-bold uppercase tracking-widest"
-            >
-              Let's Get You Powered Up
-            </p>
-
-            <h2 className="mt-4 text-4xl font-extrabold uppercase sm:text-5xl">
-              Find Your Battery
-            </h2>
-
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              Not sure which battery you need? Tell us about
-              your vehicle and our team can help confirm
-              the correct battery, pricing and availability.
-            </p>
-
-            <div
-              style={{ background: navy, color: "#FFFFFF" }}
-              className="mt-8 rounded-2xl p-7"
-            >
-              <h3 className="text-2xl font-extrabold">
-                How It Works
-              </h3>
-
-              <div className="mt-6 space-y-5">
-                <p>01. Submit your vehicle information.</p>
-                <p>02. We confirm battery compatibility.</p>
-                <p>03. Review pricing and availability.</p>
-                <p>04. Arrange your purchase and eligible installation or fulfillment.</p>
-              </div>
-            </div>
-
-            <p className="mt-6 text-slate-600">
-              Prefer to speak with someone?
-            </p>
-
-            <a
-              href="tel:+12484297615"
-              style={{ color: red }}
-              className="mt-2 inline-block text-2xl font-extrabold"
-            >
-              (248) 429-7615
-            </a>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8">
-            <OrderRequestForm kind="battery" />
-          </div>
-
-        </div>
-      </section>
-
       {/* FAQ */}
       <section
         style={{ background: navy, color: "#FFFFFF" }}
@@ -650,7 +664,7 @@ export default function ShopBatteriesPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-4">
 
             <Link
-              href="#find-your-battery"
+              href="#battery-request"
               className={button}
               style={{ background: "#FFFFFF", color: red }}
             >
